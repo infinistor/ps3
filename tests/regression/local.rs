@@ -7,10 +7,10 @@
 use std::path::Path;
 use std::sync::{Arc, Mutex};
 
+use ps3_clients::LocalClient;
+use ps3_config::{EnumBucketTypes, UpDownClientConfig};
+use ps3_model::TestClient;
 use serde_json::{Value, json};
-use testrust_clients::LocalClient;
-use testrust_config::{EnumBucketTypes, UpDownClientConfig};
-use testrust_model::TestClient;
 use tracing::field::{Field, Visit};
 use tracing::{Event, Level, Subscriber};
 use tracing_subscriber::Layer;

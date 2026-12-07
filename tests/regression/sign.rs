@@ -6,9 +6,9 @@ use std::collections::BTreeMap;
 use std::path::Path;
 
 use chrono::{NaiveDateTime, TimeZone, Utc};
+use ps3_s3::signer::{Headers, SignError, X_AMZ_DATE};
+use ps3_s3::{AuthorizationHeaderSigner, DotnetUri};
 use serde_json::Value;
-use testrust_s3::signer::{Headers, SignError, X_AMZ_DATE};
-use testrust_s3::{AuthorizationHeaderSigner, DotnetUri};
 
 const FIXTURES: &[&str] = &[
     "get-tag-index",

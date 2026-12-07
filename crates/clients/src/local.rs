@@ -14,9 +14,9 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicI32, Ordering};
 
 use md5::{Digest, Md5};
+use ps3_config::{UpDownClientConfig, UtilError};
+use ps3_model::{QuitFlag, TestClient, TestStats};
 use rand::Rng;
-use testrust_config::{UpDownClientConfig, UtilError};
-use testrust_model::{QuitFlag, TestClient, TestStats};
 use tracing::{error, warn};
 
 use crate::file_util::file_etag;

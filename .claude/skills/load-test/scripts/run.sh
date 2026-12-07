@@ -1,5 +1,5 @@
 #!/bin/bash
-# TestRust 부하 테스트 실행·모니터링·결과 수집 오케스트레이터 (PC의 Git Bash에서 실행)
+# ps3 부하 테스트 실행·모니터링·결과 수집 오케스트레이터 (PC의 Git Bash에서 실행)
 #
 # 사용법:
 #   run.sh check   [--config FILE] [key=value ...]   접속·실행 환경 점검
@@ -19,17 +19,17 @@ RUNS_DIR="${TESTRUNS_DIR:-$(pwd)/.testruns}"
 SSH_OPTS=(-o BatchMode=yes -o ConnectTimeout=5 -o ServerAliveInterval=15 -o ServerAliveCountMax=3)
 
 KEYS="servers clients type size thread prefix thread_prefix client_prefix bucket count times read write delete
-testrust_cmd testrust_config testrust_workdir extra interval remote_dir result_dir collect_host keep_remote
+ps3_cmd ps3_config ps3_workdir extra interval remote_dir result_dir collect_host keep_remote
 poll heartbeat alert_iowait alert_mem alert_swap_mb"
 
 declare -A C=(
 	[client_prefix]=auto
 	[thread_prefix]=TH
-	[testrust_cmd]="/root/workspace/TestRust/TestRust"
-	[testrust_config]=/root/workspace/TestRust/config.ini
+	[ps3_cmd]="/root/workspace/ps3/ps3"
+	[ps3_config]=/root/workspace/ps3/config.ini
 	[interval]=2
-	[remote_dir]=/tmp/testrust-skill
-	[result_dir]=/root/testrust-results
+	[remote_dir]=/tmp/ps3-skill
+	[result_dir]=/root/ps3-results
 	[keep_remote]=0
 	[poll]=15
 	[heartbeat]=60
@@ -82,7 +82,7 @@ parse_args() {
 		esac
 	done
 	C[type]="${C[type]:-}"; C[type]="${C[type]#--test-}"
-	C[testrust_workdir]="${C[testrust_workdir]:-$(dirname "${C[testrust_config]}")}"
+	C[ps3_workdir]="${C[ps3_workdir]:-$(dirname "${C[ps3_config]}")}"
 }
 
 split_hosts() { echo "${1//,/ }"; }
@@ -132,7 +132,7 @@ build_cmd() {
 	local host="$1" idx="$2" tp="${C[thread_prefix]}"
 	local nclients; nclients=$(split_hosts "${C[clients]}" | wc -w)
 	if [ "${C[client_prefix]}" = auto ] && [ "$nclients" -gt 1 ]; then tp="${tp}-$(host_dir "$host")"; fi
-	local cmd="${C[testrust_cmd]} --test-${C[type]} -c $(printf %q "${C[testrust_config]}")"
+	local cmd="${C[ps3_cmd]} --test-${C[type]} -c $(printf %q "${C[ps3_config]}")"
 	cmd+=" --size ${C[size]} --thread ${C[thread]} -b $(printf %q "${C[bucket]}")"
 	cmd+=" --prefix $(printf %q "${C[prefix]}") --thread-prefix $(printf %q "$tp")"
 	[ -n "${C[count]:-}" ] && cmd+=" --count ${C[count]}"
@@ -157,11 +157,11 @@ cmd_check() {
 		mapfile -t f <<< "$out"
 		echo "[ OK ] $h ($role): hostname=${f[0]} cpu=${f[1]} mem=${f[2]}MB free(${C[remote_dir]%/*})=${f[3]}MB"
 		if is_client "$h"; then
-			local exe; exe="$(echo "${C[testrust_cmd]}" | awk '{print $1}')"
+			local exe; exe="$(echo "${C[ps3_cmd]}" | awk '{print $1}')"
 			out="$(rssh "$h" "command -v $exe >/dev/null && echo exe=ok || echo exe=missing;
-				[ -f '${C[testrust_config]}' ] && echo config=ok || echo config=missing;
-				[ -d '${C[testrust_workdir]}' ] && echo workdir=ok || echo workdir=missing" 2>&1)"
-			echo "       testrust: $(echo $out)"
+				[ -f '${C[ps3_config]}' ] && echo config=ok || echo config=missing;
+				[ -d '${C[ps3_workdir]}' ] && echo workdir=ok || echo workdir=missing" 2>&1)"
+			echo "       ps3: $(echo $out)"
 			[[ "$out" == *missing* ]] && ok=0
 		fi
 	done
@@ -187,7 +187,7 @@ cmd_start() {
 			rssh "$h" "setsid nohup bash $RDIR/sampler.sh $RDIR/metrics-server.csv ${C[interval]} $max >/dev/null 2>&1 </dev/null &"
 		fi
 		if is_client "$h"; then
-			rssh "$h" "setsid nohup bash $RDIR/sampler.sh $RDIR/metrics-client.csv ${C[interval]} $max $RDIR/testrust.pid >/dev/null 2>&1 </dev/null &"
+			rssh "$h" "setsid nohup bash $RDIR/sampler.sh $RDIR/metrics-client.csv ${C[interval]} $max $RDIR/ps3.pid >/dev/null 2>&1 </dev/null &"
 		fi
 	done
 	echo "[$(now)] 샘플러 시작: $(all_hosts | tr '\n' ' ')"
@@ -202,10 +202,10 @@ cmd_start() {
 		(
 			cat <<EOF | rssh "$h" "cat > $RDIR/launch.sh"
 #!/bin/bash
-cd $(printf %q "${C[testrust_workdir]}") || exit 1
+cd $(printf %q "${C[ps3_workdir]}") || exit 1
 date -u +%Y-%m-%dT%H:%M:%SZ > $RDIR/started_at
-$cmd </dev/null > $RDIR/testrust.log 2>&1 &
-echo \$! > $RDIR/testrust.pid
+$cmd </dev/null > $RDIR/ps3.log 2>&1 &
+echo \$! > $RDIR/ps3.pid
 wait \$!
 echo \$? > $RDIR/exitcode
 date -u +%Y-%m-%dT%H:%M:%SZ > $RDIR/finished_at
@@ -231,8 +231,8 @@ probe() {
 		[ -f metrics-server.csv ] && echo \"S|\$(tail -n1 metrics-server.csv)\"
 		[ -f metrics-client.csv ] && echo \"C|\$(tail -n1 metrics-client.csv)\"
 		if [ -f launch.sh ]; then
-			alive=0; [ -f testrust.pid ] && kill -0 \$(cat testrust.pid) 2>/dev/null && alive=1
-			echo \"T|\$alive|\$(cat exitcode 2>/dev/null)|\$(grep -a -c -E '(^| )ERROR ' testrust.log 2>/dev/null)|\$(grep -a -v -E '^[[:space:]-]*\$' testrust.log 2>/dev/null | tail -n1 | tr -d '\r' | cut -c1-200)\"
+			alive=0; [ -f ps3.pid ] && kill -0 \$(cat ps3.pid) 2>/dev/null && alive=1
+			echo \"T|\$alive|\$(cat exitcode 2>/dev/null)|\$(grep -a -c -E '(^| )ERROR ' ps3.log 2>/dev/null)|\$(grep -a -v -E '^[[:space:]-]*\$' ps3.log 2>/dev/null | tail -n1 | tr -d '\r' | cut -c1-200)\"
 		fi" 2>/dev/null
 }
 
@@ -240,7 +240,7 @@ fmt_metrics() {
 	# ts,epoch,cpu,wait,l1,l5,l15,mtot,mused,mpct,stot,sused,alive,pcpu,prss,pthr
 	echo "$1" | awk -F, '{
 		s = sprintf("cpu %s%% wait %s%% load %s/%s/%s mem %s%% swap %sMB", $3, $4, $5, $6, $7, $10, $12)
-		if ($13 == 1) s = s sprintf(" | TestRust cpu %s%% rss %sMB thr %s", $14, $15, $16)
+		if ($13 == 1) s = s sprintf(" | ps3 cpu %s%% rss %sMB thr %s", $14, $15, $16)
 		print s }'
 }
 
@@ -307,7 +307,7 @@ cmd_wait() {
 					T\|*)
 						IFS='|' read -r _ alive code errs last <<< "$line"
 						if [ "${errs:-0}" -gt 0 ] && [ -z "${alerted[$h:err]:-}" ]; then
-							echo "[$(now)] ALERT $h: TestRust 로그에 ERROR 발생 | $last"; alerted[$h:err]=1
+							echo "[$(now)] ALERT $h: ps3 로그에 ERROR 발생 | $last"; alerted[$h:err]=1
 						fi
 						if [ "$alive" = 1 ] || [ -z "$code" ]; then
 							running=$((running + 1)); hb_lines+=("  [test  ] $h: 로그 ERROR ${errs:-0}건 | $last")
@@ -336,7 +336,7 @@ cmd_abort() {
 	resolve_run "${1:-latest}"
 	local h
 	for h in $(split_hosts "${C[clients]}"); do
-		rssh "$h" "cd $RDIR || exit 0; [ -f testrust.pid ] || exit 0; p=\$(cat testrust.pid)
+		rssh "$h" "cd $RDIR || exit 0; [ -f ps3.pid ] || exit 0; p=\$(cat ps3.pid)
 			kill -INT \$p 2>/dev/null || { echo '이미 종료됨'; exit 0; }
 			for i in \$(seq 30); do kill -0 \$p 2>/dev/null || { echo 'SIGINT로 종료'; exit 0; }; sleep 1; done
 			kill -TERM \$p 2>/dev/null; echo 'SIGTERM 전송'" | sed "s/^/$h: /"
@@ -352,7 +352,7 @@ cmd_collect() {
 
 	if [ $force -eq 0 ]; then
 		for h in $(split_hosts "${C[clients]}"); do
-			if rssh "$h" "[ -f $RDIR/testrust.pid ] && kill -0 \$(cat $RDIR/testrust.pid) 2>/dev/null"; then
+			if rssh "$h" "[ -f $RDIR/ps3.pid ] && kill -0 \$(cat $RDIR/ps3.pid) 2>/dev/null"; then
 				die "$h에서 테스트가 아직 실행 중입니다. 종료를 기다리거나 abort 후 다시 수집하세요(강제: --force)."
 			fi
 		done

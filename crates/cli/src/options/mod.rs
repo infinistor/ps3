@@ -5,8 +5,8 @@ mod definitions;
 mod help;
 mod parser;
 
-use testrust_config::EnumBucketTypes;
-use testrust_s3::ChecksumAlgorithm;
+use ps3_config::EnumBucketTypes;
+use ps3_s3::ChecksumAlgorithm;
 
 use crate::menu::MenuList;
 

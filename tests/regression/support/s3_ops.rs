@@ -23,10 +23,10 @@ use aws_sdk_s3::types::{
     StorageClassAnalysis, StorageClassAnalysisDataExport, StorageClassAnalysisSchemaVersion, Tag,
     Tagging, TopicConfiguration, Transition, TransitionStorageClass, Type, WebsiteConfiguration,
 };
+use ps3_s3::S3Client;
+use ps3_s3::S3Error;
+use ps3_s3::s3_client::{PartETag, PutBody, S3_MAX_KEYS};
 use serde_json::Value;
-use testrust_s3::S3Client;
-use testrust_s3::S3Error;
-use testrust_s3::s3_client::{PartETag, PutBody, S3_MAX_KEYS};
 
 /// 성공 결과: HTTP 상태 코드와, 상태 코드만으로 비교할 수 없는 값(내려받은 내용 등).
 #[derive(Debug, Default)]
@@ -37,7 +37,7 @@ pub struct OpOk {
 
 pub type OpResult = Result<OpOk, S3Error>;
 
-fn status<T>(result: Result<testrust_s3::S3Response<T>, S3Error>) -> OpResult {
+fn status<T>(result: Result<ps3_s3::S3Response<T>, S3Error>) -> OpResult {
     result.map(|r| OpOk {
         status: Some(r.status),
         detail: None,

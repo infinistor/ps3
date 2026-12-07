@@ -1,7 +1,7 @@
 //! 원본 `Util/Utility.cs` 중 시나리오가 쓰는 것(다른 크레이트에 없는 것만).
 //!
-//! 이미 옮긴 것: `CreateRandomFile`·`GetETag(path)`·`GetMD5` → `testrust_clients::file_util`,
-//! `RandomTextLong` → `testrust_config::util::random_text_long`, `GetFileSizeUint` → `testrust_model::units`,
+//! 이미 옮긴 것: `CreateRandomFile`·`GetETag(path)`·`GetMD5` → `ps3_clients::file_util`,
+//! `RandomTextLong` → `ps3_config::util::random_text_long`, `GetFileSizeUint` → `ps3_model::units`,
 //! `GetFileList`·`SaveFile` → [`crate::files`].
 //!
 //! 원본 `S3Client`는 `GetAwaiter().GetResult()`로 기다려 예외를 그대로 던진다. 그래서 원본 곳곳의
@@ -10,8 +10,8 @@
 use std::path::Path;
 
 use md5::{Digest, Md5};
+use ps3_s3::S3Client;
 use rand::Rng;
-use testrust_s3::S3Client;
 use tracing::error;
 
 use crate::ScenarioError;
@@ -101,7 +101,7 @@ pub fn compare_dir_md5(source: &str, target: &str) -> Result<bool, ScenarioError
 /// 원본 `GetETag(fileName)`: 파일 MD5의 소문자 16진수. 파일이 없으면 `FileNotFoundException`.
 pub fn file_etag(path: &str) -> Result<String, ScenarioError> {
     let full = crate::input::full_path_of(path);
-    testrust_clients::file_util::file_etag(Path::new(&full))
+    ps3_clients::file_util::file_etag(Path::new(&full))
         .map_err(|e| crate::input::io_error(&full, &e))
 }
 

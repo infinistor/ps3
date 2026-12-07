@@ -17,7 +17,7 @@
 //! UTF-8로 읽는다. 네트워크 오류 메시지는 운영체제·런타임마다 다르다.
 
 use http::Method;
-use testrust_common::dotnet_http::status_name;
+use ps3_common::dotnet_http::status_name;
 
 use crate::http::{HTTP_TIMEOUT, Transport, TransportError};
 use crate::json::{FromJson, JsonError, ReadOptions, deserialize};

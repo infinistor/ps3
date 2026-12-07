@@ -8,14 +8,14 @@ use std::path::Path;
 use std::pin::Pin;
 use std::sync::{Arc, Mutex};
 
+use ps3_clients::up_down::UpDownClient;
+use ps3_config::{MainConfig, UpDownConfig};
+use ps3_model::UpDownResult;
+use ps3_scenarios::ScenarioError;
+use ps3_scenarios::run_control::RunControl;
+use ps3_scenarios::up_down::UpDownTest;
+use ps3_scenarios::util::dummy_file_name;
 use sha2::{Digest, Sha256};
-use testrust_clients::up_down::UpDownClient;
-use testrust_config::{MainConfig, UpDownConfig};
-use testrust_model::UpDownResult;
-use testrust_scenarios::ScenarioError;
-use testrust_scenarios::run_control::RunControl;
-use testrust_scenarios::up_down::UpDownTest;
-use testrust_scenarios::util::dummy_file_name;
 use tokio_util::sync::CancellationToken;
 
 use crate::contracts::TestRequest;
@@ -289,12 +289,7 @@ mod tests {
     fn identity_matches_system_text_json() {
         let request = TestRequest {
             worker_id: Some("driver1".into()),
-            user: Some(testrust_config::UserData::new(
-                "http://h:9/?a=b+c",
-                "",
-                "",
-                "",
-            )),
+            user: Some(ps3_config::UserData::new("http://h:9/?a=b+c", "", "", "")),
             workload: Some(crate::contracts::WorkloadSettings {
                 bucket_name: Some("b<ucket>".into()),
                 file_size: 1024,

@@ -16,8 +16,8 @@ use ::zeromq::{Endpoint, RepSocket, Socket, SocketRecv, SocketSend};
 use client_harness::{
     actual_logs, case_names, expected_logs, read_json, regression_root, with_logs,
 };
+use ps3_clients::zeromq as client;
 use serde_json::Value;
-use testrust_clients::zeromq as client;
 
 /// REP 서버를 띄워 요청 하나를 받고 `reply`로 응답한다. (포트, 받은 프레임 태스크)
 async fn start_server(reply: String) -> (u16, tokio::task::JoinHandle<String>) {

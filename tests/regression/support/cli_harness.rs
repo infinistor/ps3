@@ -238,7 +238,7 @@ impl CliOutcome {
     }
 }
 
-/// 출력 인코딩. TestCore.exe와 TestRust 모두 UTF-8로 쓴다(시스템 코드 페이지로 쓰는 프로그램을 비교할 때만 `Cp949`).
+/// 출력 인코딩. TestCore.exe와 ps3 모두 UTF-8로 쓴다(시스템 코드 페이지로 쓰는 프로그램을 비교할 때만 `Cp949`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[allow(dead_code)]
 pub enum OutputEncoding {

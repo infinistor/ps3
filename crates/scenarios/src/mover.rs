@@ -19,15 +19,15 @@
 
 use std::time::Duration;
 
-use testrust_clients::file_util::create_random_file;
-use testrust_clients::mover::{
+use ps3_clients::file_util::create_random_file;
+use ps3_clients::mover::{
     MoverClient, MoverError, MoverStatus, RequestMoverStart, SourceConfig, TargetConfig,
 };
-use testrust_common::dotnet_http::status_name;
-use testrust_config::{MainConfig, MoverConfig, UserData};
-use testrust_model::TimeWatcher;
-use testrust_s3::S3Client;
-use testrust_s3::s3_client::PutBody;
+use ps3_common::dotnet_http::status_name;
+use ps3_config::{MainConfig, MoverConfig, UserData};
+use ps3_model::TimeWatcher;
+use ps3_s3::S3Client;
+use ps3_s3::s3_client::PutBody;
 use tracing::{error, info};
 
 use crate::ScenarioError;

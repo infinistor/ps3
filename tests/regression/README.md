@@ -19,5 +19,5 @@
 
 동작을 의도해서 바꿨을 때만 기준 출력을 다시 만들고, 바뀐 기준 출력의 diff를 검토해 의도한 변경만 들어갔는지 확인한 뒤 함께 커밋한다.
 
--   명령행 실행 사례: `cargo test -p testrust-cli --test regression_cli_run -- --ignored generate` (`CLI_RUN_FILTER`에 이름 일부를 주면 그 사례만 다시 만든다)
+-   명령행 실행 사례: `cargo test -p ps3-cli --test regression_cli_run -- --ignored generate` (`CLI_RUN_FILTER`에 이름 일부를 주면 그 사례만 다시 만든다)
 -   그 밖의 기준 출력은 생성기가 없으므로 해당 JSON을 직접 고친다.

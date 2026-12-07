@@ -4,10 +4,10 @@
 
 use std::sync::{Arc, Mutex};
 
+use ps3_clients::curl::{CurlClient, CurlError};
+use ps3_clients::khttp::KHttpClient;
+use ps3_clients::portal::PortalResponse;
 use rustls::pki_types::{PrivateKeyDer, PrivatePkcs8KeyDer};
-use testrust_clients::curl::{CurlClient, CurlError};
-use testrust_clients::khttp::KHttpClient;
-use testrust_clients::portal::PortalResponse;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpListener;
 use tokio_rustls::TlsAcceptor;

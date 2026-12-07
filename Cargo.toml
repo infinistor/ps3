@@ -5,17 +5,17 @@ members = ["crates/*"]
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
-repository = "https://github.com/infinistor/TestRust"
+repository = "https://github.com/infinistor/ps3"
 publish = false
 
 [workspace.dependencies]
-testrust-common = { path = "crates/common" }
-testrust-config = { path = "crates/config" }
-testrust-model = { path = "crates/model" }
-testrust-s3 = { path = "crates/s3" }
-testrust-clients = { path = "crates/clients" }
-testrust-scenarios = { path = "crates/scenarios" }
-testrust-distributed = { path = "crates/distributed" }
+ps3-common = { path = "crates/common" }
+ps3-config = { path = "crates/config" }
+ps3-model = { path = "crates/model" }
+ps3-s3 = { path = "crates/s3" }
+ps3-clients = { path = "crates/clients" }
+ps3-scenarios = { path = "crates/scenarios" }
+ps3-distributed = { path = "crates/distributed" }
 
 anyhow = "1"
 thiserror = "2"

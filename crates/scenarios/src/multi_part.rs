@@ -17,12 +17,12 @@
 use std::io::{Read, Seek, SeekFrom};
 use std::sync::Arc;
 
-use testrust_common::dotnet_format::decimal_text;
-use testrust_common::dotnet_http::status_name;
-use testrust_config::UserData;
-use testrust_model::TimeWatcher;
-use testrust_s3::s3_client::{PartETag, PutBody};
-use testrust_s3::{S3Client, S3Error};
+use ps3_common::dotnet_format::decimal_text;
+use ps3_common::dotnet_http::status_name;
+use ps3_config::UserData;
+use ps3_model::TimeWatcher;
+use ps3_s3::s3_client::{PartETag, PutBody};
+use ps3_s3::{S3Client, S3Error};
 use tokio::sync::Semaphore;
 use tokio::task::JoinHandle;
 use tracing::{error, info};

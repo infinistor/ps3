@@ -18,8 +18,8 @@ pub mod model;
 use bytes::Bytes;
 use chrono::Utc;
 use http::Method;
+use ps3_config::UserData;
 use sha2::{Digest, Sha256};
-use testrust_config::UserData;
 
 pub use error::KsanError;
 pub use model::{

@@ -3,8 +3,8 @@
 
 use std::time::Duration;
 
-use testrust_config::{EnumBucketTypes, MainConfig, UpDownConfig, UserData};
-use testrust_scenarios::up_down::UpDownTest;
+use ps3_config::{EnumBucketTypes, MainConfig, UpDownConfig, UserData};
+use ps3_scenarios::up_down::UpDownTest;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpListener;
 use tokio_util::sync::CancellationToken;

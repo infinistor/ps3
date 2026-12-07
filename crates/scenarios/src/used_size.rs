@@ -33,13 +33,13 @@ use std::time::Duration;
 
 use mysql_async::prelude::Queryable;
 use mysql_async::{Conn, OptsBuilder};
-use testrust_common::dotnet_format::fixed;
-use testrust_common::dotnet_http::status_name;
-use testrust_config::util::random_text_long;
-use testrust_config::{DbConfig, UsedSizeConfig, UserData};
-use testrust_model::TimeWatcher;
-use testrust_s3::s3_client::{PartETag, PutBody};
-use testrust_s3::{S3Client, S3Error};
+use ps3_common::dotnet_format::fixed;
+use ps3_common::dotnet_http::status_name;
+use ps3_config::util::random_text_long;
+use ps3_config::{DbConfig, UsedSizeConfig, UserData};
+use ps3_model::TimeWatcher;
+use ps3_s3::s3_client::{PartETag, PutBody};
+use ps3_s3::{S3Client, S3Error};
 use tracing::{error, info};
 
 use crate::ScenarioError;

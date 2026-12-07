@@ -4,8 +4,8 @@ use std::time::Instant;
 
 use aws_sdk_s3::types::Object;
 use chrono::Local;
+use ps3_s3::s3_client::ListVersions;
 use rust_decimal::Decimal;
-use testrust_s3::s3_client::ListVersions;
 use tracing::info;
 
 use super::{S3Result, bucket_name};
@@ -40,7 +40,7 @@ impl ObjectData {
 
     /// 원본 `SizeToString`(`Utility.GetFileSizeUint(Size)`).
     fn size_to_string(&self) -> String {
-        testrust_model::units::file_size_unit(Decimal::from(self.size), false, false)
+        ps3_model::units::file_size_unit(Decimal::from(self.size), false, false)
     }
 }
 

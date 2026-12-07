@@ -2,10 +2,10 @@
 
 use std::path::Path;
 
+use ps3_cli::options::{OPTIONS, option_names, write_option_descriptions};
+use ps3_cli::usage;
+use ps3_common::dotnet_json::NEW_LINE;
 use serde_json::Value;
-use testrust_cli::options::{OPTIONS, option_names, write_option_descriptions};
-use testrust_cli::usage;
-use testrust_common::dotnet_json::NEW_LINE;
 
 fn baseline(name: &str) -> String {
     let path = Path::new(env!("CARGO_MANIFEST_DIR"))

@@ -1,6 +1,6 @@
 # 운영 절차
 
-TestRust의 빌드·배포, 릴리스, 기준 출력 갱신, 성능 측정 절차를 정리한다.
+ps3의 빌드·배포, 릴리스, 기준 출력 갱신, 성능 측정 절차를 정리한다.
 
 ## 빌드와 배포
 
@@ -12,22 +12,22 @@ PowerShell에서 실행한다(Git Bash의 `/usr/bin/link`가 MSVC `link.exe`를 
 cargo build --release
 ```
 
-산출물은 `target\release\TestRust.exe`다. 이 파일 하나와 `config.ini`만 옮기면 되고 .NET 런타임은 필요 없다.
+산출물은 `target\release\ps3.exe`다. 이 파일 하나와 `config.ini`만 옮기면 되고 .NET 런타임은 필요 없다.
 
 ### Linux (정적 musl 바이너리)
 
 Windows 실행 파일(`.exe`)은 Linux에서 쓸 수 없다. Docker Desktop이 있는 Windows에서 저장소 루트의 `build-linux.ps1`(TESTCore `build.ps1`·`upload.ps1`과 같은 흐름)을 실행하면 `rust:alpine` 컨테이너에서 `x86_64-unknown-linux-musl` 정적 바이너리를 만들고 배포까지 한다. 대상 장비의 glibc 버전과 무관하게 실행되고 런타임 설치도 필요 없다.
 
 ```powershell
-pwsh ./build-linux.ps1                 # 빌드 후 기본 대상(root@192.168.11.156:/root/workspace/TestRust)에 배포
+pwsh ./build-linux.ps1                 # 빌드 후 기본 대상(root@192.168.11.156:/root/workspace/ps3)에 배포
 pwsh ./build-linux.ps1 -SkipDeploy     # 빌드만
-pwsh ./build-linux.ps1 -Targets root@192.168.31.103:/root/workspace/TestRust, root@192.168.31.104:/root/workspace/TestRust
+pwsh ./build-linux.ps1 -Targets root@192.168.31.103:/root/workspace/ps3, root@192.168.31.104:/root/workspace/ps3
 ```
 
-1.  정리: `dist/linux/TestRust/`와 이전 압축 파일을 지운다(빌드 캐시 `target/linux`는 남긴다).
+1.  정리: `dist/linux/ps3/`와 이전 압축 파일을 지운다(빌드 캐시 `target/linux`는 남긴다).
 2.  빌드: 버전은 `태그_커밋수_해시`다(컨테이너에 `git`을 설치해 계산한다). 할당기는 musl 기본 할당기 대신 mimalloc을 쓴다(`v1.0.1`부터, [성능 분석](perf/2026-10-08-s3gw-155.md#put-분석)).
 3.  추가 파일: `sample.ini`, `controller.sample.ini`, `worker.sample.ini`를 함께 둔다.
-4.  압축: `dist/linux/TestRust_<버전>.tar.gz`(실행 권한 포함).
+4.  압축: `dist/linux/ps3_<버전>.tar.gz`(실행 권한 포함).
 5.  배포: 대상마다 디렉터리가 없으면 만들고(`mkdir -p`), 파일을 올리고, 실행 권한을 준 뒤 `--version`으로 확인한다. 대상 장비의 `config.ini`는 올리지도 덮어쓰지도 않으므로 장비마다 직접 둔다. ssh 키 인증(`BatchMode`)이 되어 있어야 한다.
 
 컨테이너 안에서 직접 만들 때는 다음과 같다.
@@ -50,8 +50,8 @@ cargo test --workspace
 버전 문자열은 `태그_커밋수_해시`(예: `v1.0.0_101_289204a`)이며 `--version`으로 확인한다. 태그가 없으면 `v0.0.0`으로 나온다.
 
 1.  변경 후 검증(위)을 통과시키고 커밋한다.
-2.  주석 태그를 단다: `git tag -a vX.Y.Z -m "TestRust X.Y.Z: <요약>"`
-3.  `pwsh ./build-linux.ps1`로 빌드·배포한다. 압축본은 `dist/linux/TestRust_<버전>.tar.gz`다. Windows용은 `cargo build --release`.
+2.  주석 태그를 단다: `git tag -a vX.Y.Z -m "ps3 X.Y.Z: <요약>"`
+3.  `pwsh ./build-linux.ps1`로 빌드·배포한다. 압축본은 `dist/linux/ps3_<버전>.tar.gz`다. Windows용은 `cargo build --release`.
 4.  원격 저장소에 커밋과 태그를 올린다: `git push origin main vX.Y.Z`
 
 | 버전 | 커밋 | 내용 |

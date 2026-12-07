@@ -19,11 +19,11 @@ use client_harness::{
     expected_requests, mask_local_regdate_in_outcome, read_json, regression_root, with_logs,
 };
 use http_capture::{CannedResponse, CaptureServer};
+use ps3_clients::portal::{PortalError, PortalManager};
+use ps3_common::to_dotnet_json;
+use ps3_config::PortalConfig;
 use serde::Serialize;
 use serde_json::Value;
-use testrust_clients::portal::{PortalError, PortalManager};
-use testrust_common::to_dotnet_json;
-use testrust_config::PortalConfig;
 
 /// 객체 결과는 `ToJsonString` 문자열로, 없으면 `null`.
 fn as_json<T: Serialize>(value: Option<T>) -> Value {

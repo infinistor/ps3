@@ -9,11 +9,11 @@ use aws_sdk_s3::primitives::DateTime;
 use aws_sdk_s3::types::{
     ObjectIdentifier, ObjectLockLegalHold, ObjectLockLegalHoldStatus, Tag, Tagging,
 };
-use testrust_common::DotnetDateTime;
-use testrust_common::json::{
+use ps3_common::DotnetDateTime;
+use ps3_common::json::{
     Deserializer, FromJson, JsonError, ReadOptions, Token, deserialize, list_type_name,
 };
-use testrust_s3::S3Error;
+use ps3_s3::S3Error;
 
 use crate::dispatch::CommandError;
 
@@ -196,15 +196,11 @@ impl TaggingInput {
             .flatten()
             .map(|tag| {
                 Tag::builder()
-                    .key(
-                        tag.key
-                            .clone()
-                            .unwrap_or_else(|| testrust_s3::UNSET.to_string()),
-                    )
+                    .key(tag.key.clone().unwrap_or_else(|| ps3_s3::UNSET.to_string()))
                     .value(
                         tag.value
                             .clone()
-                            .unwrap_or_else(|| testrust_s3::UNSET.to_string()),
+                            .unwrap_or_else(|| ps3_s3::UNSET.to_string()),
                     )
                     .build()
                     .map_err(|e| S3Error::Request(e.to_string()))

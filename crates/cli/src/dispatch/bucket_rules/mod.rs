@@ -35,10 +35,10 @@ use std::path::Path;
 use std::time::Instant;
 
 use aws_sdk_s3::types::BucketLifecycleConfiguration;
-use testrust_common::dotnet_http::status_name;
-use testrust_common::json::{FromJson, ReadOptions, deserialize};
-use testrust_common::to_dotnet_json;
-use testrust_s3::{S3Error, S3Response};
+use ps3_common::dotnet_http::status_name;
+use ps3_common::json::{FromJson, ReadOptions, deserialize};
+use ps3_common::to_dotnet_json;
+use ps3_s3::{S3Error, S3Response};
 use tracing::{error, info};
 
 use self::dto::{

@@ -31,9 +31,9 @@ use std::time::Instant;
 
 use aws_sdk_s3::error::BuildError;
 use aws_sdk_s3::types::{BucketLoggingStatus, CorsConfiguration, WebsiteConfiguration};
-use testrust_common::dotnet_http::status_name;
-use testrust_common::json::FromJson;
-use testrust_s3::{S3Error, S3Response};
+use ps3_common::dotnet_http::status_name;
+use ps3_common::json::FromJson;
+use ps3_s3::{S3Error, S3Response};
 use tracing::{error, info};
 
 use super::output::print_json;

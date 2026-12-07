@@ -11,12 +11,12 @@
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicI32, Ordering};
 
-use testrust_common::dotnet_http::status_name;
-use testrust_config::enum_bucket_types::DEFAULT_DIVISION_COUNT;
-use testrust_config::{MultiSystemClientConfig, UtilError};
-use testrust_model::QuitFlag;
-use testrust_s3::s3_client::{PartETag, PutBody};
-use testrust_s3::{S3Client, S3Error};
+use ps3_common::dotnet_http::status_name;
+use ps3_config::enum_bucket_types::DEFAULT_DIVISION_COUNT;
+use ps3_config::{MultiSystemClientConfig, UtilError};
+use ps3_model::QuitFlag;
+use ps3_s3::s3_client::{PartETag, PutBody};
+use ps3_s3::{S3Client, S3Error};
 use tracing::error;
 
 use crate::file_util::{bytes_etag, file_md5_base64};

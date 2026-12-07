@@ -2,13 +2,13 @@
 
 use std::time::Instant;
 
-use testrust_config::{CompareConfig, CopyConfig};
-use testrust_scenarios::clear::ClearTest;
-use testrust_scenarios::compare::CompareTest;
-use testrust_scenarios::copy::CopyTest;
-use testrust_scenarios::duplicate::DuplicateTest;
-use testrust_scenarios::lifecycle::LifecycleTest;
-use testrust_scenarios::mover::MoverTest;
+use ps3_config::{CompareConfig, CopyConfig};
+use ps3_scenarios::clear::ClearTest;
+use ps3_scenarios::compare::CompareTest;
+use ps3_scenarios::copy::CopyTest;
+use ps3_scenarios::duplicate::DuplicateTest;
+use ps3_scenarios::lifecycle::LifecycleTest;
+use ps3_scenarios::mover::MoverTest;
 use tracing::{error, info};
 
 use super::super::{CommandContext, CommandResult};

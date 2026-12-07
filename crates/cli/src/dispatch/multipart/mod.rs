@@ -22,10 +22,10 @@ use super::input::blank;
 use std::path::{Path, PathBuf};
 use std::time::Instant;
 
-use testrust_common::dotnet_http::status_name;
-use testrust_common::json::{ReadOptions, deserialize};
-use testrust_s3::S3Error;
-use testrust_s3::s3_client::PutBody;
+use ps3_common::dotnet_http::status_name;
+use ps3_common::json::{ReadOptions, deserialize};
+use ps3_s3::S3Error;
+use ps3_s3::s3_client::PutBody;
 use tracing::{error, info};
 
 use super::bucket::format;

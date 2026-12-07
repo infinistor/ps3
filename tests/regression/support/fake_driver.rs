@@ -3,8 +3,8 @@
 
 use std::sync::{Arc, Mutex};
 
-use testrust_common::{DotnetDateTimeOffset, to_web_json};
-use testrust_distributed::contracts::{RunResult, RunSnapshot, WorkerStatus};
+use ps3_common::{DotnetDateTimeOffset, to_web_json};
+use ps3_distributed::contracts::{RunResult, RunSnapshot, WorkerStatus};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::{TcpListener, TcpStream};
 

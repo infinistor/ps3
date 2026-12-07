@@ -116,7 +116,7 @@ def main():
         start, end = parse_utc(read_text(d / "started_at") or ""), parse_utc(read_text(d / "finished_at") or "")
         if start: starts.append(start)
         if end: ends.append(end)
-        log = read_text(d / "testrust.log") or ""
+        log = read_text(d / "ps3.log") or ""
         entry = {
             "exit_code": read_text(d / "exitcode"),
             "started_at": read_text(d / "started_at"),
@@ -239,7 +239,7 @@ def main():
                   f"{fmt_stat(u['baseline']['cpu_used_pct'], '%')} | {fmt_stat(u['baseline']['mem_used_mb'], 'MB')} |")
 
     md += ["", "## 클라이언트 자원 (테스트 구간 평균 / 최대)", "",
-           "| 클라이언트 | TestRust CPU | TestRust RSS | 스레드 | 시스템 CPU used | CPU wait | load1 | 메모리 used | swap used |",
+           "| 클라이언트 | ps3 CPU | ps3 RSS | 스레드 | 시스템 CPU used | CPU wait | load1 | 메모리 used | swap used |",
            "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for h, u in client_usage.items():
         if not u:
@@ -249,7 +249,7 @@ def main():
         md.append(f"| {h} | {fmt_stat(pr['cpu_pct'], '%')} | {fmt_stat(pr['rss_mb'], 'MB')} | {fmt_stat(pr['threads'])} | "
                   f"{fmt_stat(u['cpu_used_pct'], '%')} | {fmt_stat(u['cpu_wait_pct'], '%')} | {fmt_stat(u['load1'])} | "
                   f"{fmt_stat(u['mem_used_mb'], 'MB')} | {fmt_stat(u['swap_used_mb'], 'MB')} |")
-    md += ["", "> TestRust CPU는 코어 1개 = 100% 기준(멀티코어 사용 시 100% 초과). 원시 지표: `hosts/<호스트>/metrics-*.csv`", ""]
+    md += ["", "> ps3 CPU는 코어 1개 = 100% 기준(멀티코어 사용 시 100% 초과). 원시 지표: `hosts/<호스트>/metrics-*.csv`", ""]
 
     (run_dir / "summary.md").write_text("\n".join(md), encoding="utf-8")
     print(f"summary: {run_dir / 'summary.md'}")

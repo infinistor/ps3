@@ -9,7 +9,7 @@
 //! `dispatch::is_ported`가 `false`인 메뉴(원본 디스패처에 `case`가 없는 메뉴)의 사례는 건너뛴다.
 //!
 //! 기준 출력 다시 만들기(동작을 의도해서 바꿨을 때만, 결과 diff를 반드시 검토한다):
-//! `cargo test -p testrust-cli --test regression_cli_run -- --ignored generate`
+//! `cargo test -p ps3-cli --test regression_cli_run -- --ignored generate`
 //! (`CLI_RUN_FILTER`에 이름 일부를 주면 그 사례만 다시 만든다)
 
 #[path = "support/cli_harness.rs"]
@@ -25,10 +25,10 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use cli_harness::{CliCase, CliOutcome, OutputEncoding, diff, run_case};
+use ps3_cli::dispatch::is_ported;
+use ps3_cli::menu::MenuList;
+use ps3_cli::options::{Action, OPTIONS, option_names, parse};
 use serde_json::Value;
-use testrust_cli::dispatch::is_ported;
-use testrust_cli::menu::MenuList;
-use testrust_cli::options::{Action, OPTIONS, option_names, parse};
 
 fn regression_dir() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/regression")
@@ -178,7 +178,7 @@ fn enabled(case: &CliCase) -> bool {
 
 #[tokio::test(flavor = "multi_thread")]
 async fn cli_run_matches_dotnet() {
-    let exe = Path::new(env!("CARGO_BIN_EXE_TestRust"));
+    let exe = Path::new(env!("CARGO_BIN_EXE_ps3"));
     let mut expected = BTreeMap::new();
     let mut cases = Vec::new();
     for (group, group_cases) in auto_cases() {
@@ -238,7 +238,7 @@ async fn cli_run_matches_dotnet() {
 #[tokio::test(flavor = "multi_thread")]
 #[ignore = "수동 실행: 기준 출력 갱신"]
 async fn generate() {
-    let exe = Path::new(env!("CARGO_BIN_EXE_TestRust")).to_path_buf();
+    let exe = Path::new(env!("CARGO_BIN_EXE_ps3")).to_path_buf();
     let filter = std::env::var("CLI_RUN_FILTER").unwrap_or_default();
     for (group, group_cases) in auto_cases() {
         let path = baseline_path(Some(group), "");

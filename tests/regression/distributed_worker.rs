@@ -12,22 +12,22 @@ use chrono::Utc;
 use http_body_util::{BodyExt, Full};
 use hyper_util::client::legacy::Client;
 use hyper_util::rt::TokioExecutor;
-use sha2::{Digest, Sha256};
-use testrust_common::{DotnetDateTimeOffset, to_web_json};
-use testrust_config::UserData;
-use testrust_distributed::contracts::{
+use ps3_common::{DotnetDateTimeOffset, to_web_json};
+use ps3_config::UserData;
+use ps3_distributed::contracts::{
     RunSnapshot, StartRequest, TestRequest, WorkerStatus, WorkloadSettings,
 };
-use testrust_distributed::diagnostics;
-use testrust_distributed::runner::{
+use ps3_distributed::diagnostics;
+use ps3_distributed::runner::{
     BoxFuture, DistributedTestRunner, RunnerFactory, UpDownRunner, dataset_identity, dataset_name,
 };
-use testrust_distributed::settings::DistributedSettings;
-use testrust_distributed::worker::{self, WorkerManager};
-use testrust_model::UpDownResult;
-use testrust_s3::s3_client::error::full_path;
-use testrust_scenarios::ScenarioError;
-use testrust_scenarios::run_control::RunControl;
+use ps3_distributed::settings::DistributedSettings;
+use ps3_distributed::worker::{self, WorkerManager};
+use ps3_model::UpDownResult;
+use ps3_s3::s3_client::error::full_path;
+use ps3_scenarios::ScenarioError;
+use ps3_scenarios::run_control::RunControl;
+use sha2::{Digest, Sha256};
 use tokio_util::sync::CancellationToken;
 
 const WORKER_INI: &str = "[worker]\nname = driver1\nurl = http://127.0.0.1:0/driver\nWorkPath = work\nResultPath = worker-results\nLeaseTimeoutSeconds = 3\n";
@@ -750,7 +750,7 @@ async fn http_api() {
     let body = to_web_json(&req);
     let accepted = call("POST", &format!("{base}/runs"), Some(&body)).await;
     assert_eq!(accepted.status, 202);
-    let snapshot: RunSnapshot = testrust_common::from_web_json(&accepted.body).unwrap();
+    let snapshot: RunSnapshot = ps3_common::from_web_json(&accepted.body).unwrap();
     assert_eq!(snapshot.run_id.as_deref(), Some(id(&req)));
     assert_eq!(snapshot.worker_id.as_deref(), Some("driver1"));
     let again = call("POST", &format!("{base}/runs"), Some(&body)).await;
@@ -783,7 +783,7 @@ async fn http_api() {
         assert!(reply.body.is_empty());
     }
     let status = call("GET", &format!("{base}/status"), None).await;
-    let status: WorkerStatus = testrust_common::from_web_json(&status.body).unwrap();
+    let status: WorkerStatus = ps3_common::from_web_json(&status.body).unwrap();
     assert!(!status.available);
     assert_eq!(status.run_id.as_deref(), Some(id(&req)));
 
@@ -836,7 +836,7 @@ async fn http_api() {
     assert_eq!((scheduled.status, scheduled.body.as_str()), (200, ""));
     until(|| manager.status().available).await;
     let done = call("GET", &format!("{base}/runs/{}", id(&req)), None).await;
-    let done: RunSnapshot = testrust_common::from_web_json(&done.body).unwrap();
+    let done: RunSnapshot = ps3_common::from_web_json(&done.body).unwrap();
     assert_eq!(done.state.as_deref(), Some("Completed"));
     assert_eq!(done.result.unwrap().write, 1);
     let stop = call("POST", &format!("{base}/runs/{}/stop", id(&req)), None).await;

@@ -12,8 +12,8 @@ use aws_sdk_s3::types::{
     InventoryFrequency, InventoryIncludedObjectVersions, InventoryOptionalField,
     InventoryS3BucketDestination, InventorySchedule, Sses3,
 };
-use testrust_common::json::{Deserializer, FromJson, JsonError, Token};
-use testrust_s3::UNSET;
+use ps3_common::json::{Deserializer, FromJson, JsonError, Token};
+use ps3_s3::UNSET;
 
 use super::jsonutil::read_list;
 use super::{CommandError, built, null_reference, required_id};

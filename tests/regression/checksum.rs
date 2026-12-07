@@ -4,8 +4,8 @@
 use std::collections::BTreeMap;
 use std::path::Path;
 
-use testrust_s3::ChecksumAlgorithm;
-use testrust_s3::checksum::{calculate_checksum, checksum_bytes};
+use ps3_s3::ChecksumAlgorithm;
+use ps3_s3::checksum::{calculate_checksum, checksum_bytes};
 
 const FIXTURES: &[&str] = &[
     "empty.bin",

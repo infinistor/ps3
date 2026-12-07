@@ -7,16 +7,16 @@ use aws_sdk_s3::operation::get_object::GetObjectOutput;
 use aws_sdk_s3::operation::head_object::HeadObjectOutput;
 use aws_sdk_s3::types::ChecksumMode;
 use chrono::{Duration, Utc};
-use testrust_common::dotnet_http::status_name;
-use testrust_s3::checksum::{ChecksumAlgorithm, ChecksumError, calculate_checksum};
-use testrust_s3::s3_client::HttpVerb;
+use ps3_common::dotnet_http::status_name;
+use ps3_s3::checksum::{ChecksumAlgorithm, ChecksumError, calculate_checksum};
+use ps3_s3::s3_client::HttpVerb;
 use tokio::io::AsyncWriteExt;
 use tracing::{error, info};
 
 use super::{S3Result, bucket_name, key_name};
 use crate::dispatch::output::print_json;
 use crate::dispatch::{CommandContext, CommandError, CommandResult};
-use testrust_scenarios::files::{full_path, io_error, read_error, save_file};
+use ps3_scenarios::files::{full_path, io_error, read_error, save_file};
 
 pub(super) async fn get_object(ctx: &CommandContext) -> CommandResult {
     let o = &ctx.options;

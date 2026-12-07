@@ -4,11 +4,11 @@
 
 use std::path::Path;
 
+use ps3_common::to_dotnet_json;
+use ps3_config::UserData;
+use ps3_s3::s3_client::error::full_path;
+use ps3_scenarios::ScenarioError;
 use serde::Serialize;
-use testrust_common::to_dotnet_json;
-use testrust_config::UserData;
-use testrust_s3::s3_client::error::full_path;
-use testrust_scenarios::ScenarioError;
 
 use crate::contracts::{TestRequest, WorkloadSettings};
 use crate::settings::DistributedSettings;

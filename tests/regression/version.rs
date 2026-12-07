@@ -2,13 +2,10 @@
 
 use std::process::{Command, Output};
 
-const BIN: &str = env!("CARGO_BIN_EXE_TestRust");
+const BIN: &str = env!("CARGO_BIN_EXE_ps3");
 
 fn run(args: &[&str]) -> Output {
-    Command::new(BIN)
-        .args(args)
-        .output()
-        .expect("TestRust 실행")
+    Command::new(BIN).args(args).output().expect("ps3 실행")
 }
 
 fn git(args: &[&str]) -> Option<String> {

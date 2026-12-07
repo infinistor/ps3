@@ -1,4 +1,4 @@
-# TestRust
+# ps3
 
 S3 Compatible 스토리지 기능·성능 검증 CLI. TESTCore(.NET)를 Rust로 옮겨 `v1.0.0`에서 이식을 마쳤고, 2026-12-05부터 TESTCore와 별개로 개발한다. 이식 당시 계획과 단계는 [RUST_MIGRATION.md](RUST_MIGRATION.md)(읽기 전용 기록)에 있다.
 
@@ -10,7 +10,7 @@ S3 Compatible 스토리지 기능·성능 검증 CLI. TESTCore(.NET)를 Rust로 
 
 ## 구조
 
--   cargo workspace. 크레이트는 `crates/<이름>`에 두고 패키지 이름은 `testrust-<이름>`으로 한다.
+-   cargo workspace. 크레이트는 `crates/<이름>`에 두고 패키지 이름은 `ps3-<이름>`으로 한다.
 -   비동기 런타임은 `tokio`, 취소는 `tokio_util::sync::CancellationToken`으로 통일한다.
 -   라이브러리 크레이트의 오류는 `thiserror`, 바이너리는 `anyhow`를 쓴다.
 -   `unsafe`는 쓰지 않는다(`unsafe_code = "deny"`). 예외는 `crates/cli/src/main.rs`의 Linux(musl) 할당기 옵션 설정 한 곳뿐이다.

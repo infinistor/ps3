@@ -17,10 +17,10 @@ use client_harness::{
     expected_requests, read_json, regression_root, with_logs,
 };
 use http_capture::{CannedResponse, CaptureServer};
+use ps3_clients::mover::{MoverClient, MoverError, RequestMoverStart};
+use ps3_common::to_dotnet_json;
 use serde::Serialize;
 use serde_json::Value;
-use testrust_clients::mover::{MoverClient, MoverError, RequestMoverStart};
-use testrust_common::to_dotnet_json;
 
 fn as_json<T: Serialize>(value: Option<T>) -> Value {
     value.map_or(Value::Null, |v| Value::String(to_dotnet_json(&v)))

@@ -10,7 +10,7 @@ use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
 use chrono::Utc;
-use testrust_common::DotnetDateTimeOffset;
+use ps3_common::DotnetDateTimeOffset;
 use tokio::sync::watch;
 use tokio_util::sync::CancellationToken;
 

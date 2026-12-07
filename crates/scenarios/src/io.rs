@@ -26,8 +26,8 @@
 use std::path::Path;
 use std::time::Duration;
 
-use testrust_config::UserData;
-use testrust_s3::S3Client;
+use ps3_config::UserData;
+use ps3_s3::S3Client;
 use tracing::error;
 
 use crate::ScenarioError;

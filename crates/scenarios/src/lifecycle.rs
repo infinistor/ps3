@@ -26,7 +26,7 @@
 use aws_sdk_s3::primitives::DateTime as SdkTime;
 use aws_sdk_s3::types::{LifecycleExpiration, LifecycleRuleFilter};
 use chrono::{Duration, Utc};
-use testrust_s3::{S3Client, S3Error};
+use ps3_s3::{S3Client, S3Error};
 use tracing::{error, info};
 
 use crate::ScenarioError;

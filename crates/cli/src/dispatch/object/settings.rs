@@ -8,13 +8,13 @@ use aws_sdk_s3::types::{
     ObjectLockRetentionMode, ObjectLockRule,
 };
 use chrono::{DateTime, Local, NaiveDate, NaiveDateTime, TimeZone, Utc};
-use testrust_common::dotnet_http::status_name;
+use ps3_common::dotnet_http::status_name;
 use tracing::{error, info};
 
 use super::input::{LegalHold, TaggingInput, parse};
 use super::{S3Result, bucket_name, key_name};
 use crate::dispatch::{CommandContext, CommandResult};
-use testrust_scenarios::files::read_all_text;
+use ps3_scenarios::files::read_all_text;
 
 pub(super) async fn put_object_legal_hold(ctx: &CommandContext) -> CommandResult {
     let (bucket, key) = (bucket_name(ctx), key_name(ctx));

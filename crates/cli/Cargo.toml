@@ -1,6 +1,6 @@
 [package]
-name = "testrust-cli"
-description = "TestRust 실행 파일: 옵션 파서와 명령 디스패치 (TESTCore Program.cs, Cli/*, Commands/*)"
+name = "ps3-cli"
+description = "ps3 실행 파일: 옵션 파서와 명령 디스패치 (TESTCore Program.cs, Cli/*, Commands/*)"
 version.workspace = true
 edition.workspace = true
 repository.workspace = true
@@ -11,7 +11,7 @@ build = "build.rs"
 path = "src/lib.rs"
 
 [[bin]]
-name = "TestRust"
+name = "ps3"
 path = "src/main.rs"
 
 [[test]]
@@ -35,13 +35,13 @@ name = "regression_distributed_e2e"
 path = "../../tests/regression/distributed_e2e.rs"
 
 [dependencies]
-testrust-clients.workspace = true
-testrust-common.workspace = true
-testrust-config.workspace = true
-testrust-distributed.workspace = true
-testrust-model.workspace = true
-testrust-s3.workspace = true
-testrust-scenarios.workspace = true
+ps3-clients.workspace = true
+ps3-common.workspace = true
+ps3-config.workspace = true
+ps3-distributed.workspace = true
+ps3-model.workspace = true
+ps3-s3.workspace = true
+ps3-scenarios.workspace = true
 aws-sdk-s3.workspace = true
 serde.workspace = true
 serde_json.workspace = true

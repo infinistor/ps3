@@ -23,9 +23,9 @@
 
 use aws_sdk_s3::types::{ChecksumType, Tag};
 use chrono::{DateTime, Utc};
-use testrust_config::{CompareConfig, UserData};
-use testrust_s3::S3Client;
-use testrust_s3::s3_client::ListVersions;
+use ps3_config::{CompareConfig, UserData};
+use ps3_s3::S3Client;
+use ps3_s3::s3_client::ListVersions;
 use tracing::{error, info};
 
 use crate::ScenarioError;
@@ -38,7 +38,7 @@ fn client_of(user: &UserData) -> S3Client {
 
 /// .NET `DateTime.ToString()`(ko-KR, `yyyy-MM-dd tt h:mm:ss`). 시각은 UTC 그대로.
 pub(crate) fn ko_kr_datetime(time: DateTime<Utc>) -> String {
-    testrust_common::dotnet_format::ko_kr_datetime(&time)
+    ps3_common::dotnet_format::ko_kr_datetime(&time)
 }
 
 /// SDK 시각을 [`ko_kr_datetime`]으로. `DateTime?`가 `null`이면 빈 문자열(문자열 보간).

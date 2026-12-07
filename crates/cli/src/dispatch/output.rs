@@ -9,8 +9,8 @@
 use std::fmt::Debug;
 
 use chrono::{DateTime, Utc};
+use ps3_common::to_dotnet_json;
 use serde::ser::{Serialize, SerializeMap, SerializeSeq, Serializer};
-use testrust_common::to_dotnet_json;
 
 /// 원본 `LINE`(74자).
 pub const LINE: &str = "--------------------------------------------------------------------------";
@@ -61,7 +61,7 @@ pub fn invariant_time(time: &aws_sdk_s3::primitives::DateTime) -> String {
 /// ko-KR `DateTime.ToString()`: `yyyy-MM-dd tt h:mm:ss`(`tt`는 오전/오후, UTC).
 pub fn ko_kr_time(time: &aws_sdk_s3::primitives::DateTime) -> String {
     utc_time(time).map_or_else(String::new, |t| {
-        testrust_common::dotnet_format::ko_kr_datetime(&t)
+        ps3_common::dotnet_format::ko_kr_datetime(&t)
     })
 }
 
