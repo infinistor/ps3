@@ -29,7 +29,7 @@ S3 Compatible 스토리지 기능·성능 검증 CLI. TESTCore(.NET)를 Rust로 
 
 ## 빌드·배포
 
--   Linux 실행 파일은 `pwsh ./build-linux.ps1`로 만든다(Docker `rust:alpine`, musl 정적 바이너리). 기본 대상 장비에 배포까지 하며, 빌드만 할 때는 `-SkipDeploy`.
+-   Linux 실행 파일과 RPM은 `pwsh ./build-linux.ps1`로 만든다(Docker `rust:alpine`, musl 정적 바이너리, 컨테이너 안 절차는 `packaging/linux-build.sh`). 기본 대상 장비에 배포까지 하며, 빌드만 할 때는 `-SkipDeploy`. RPM 구성은 `crates/cli/Cargo.toml`의 `[package.metadata.generate-rpm]`.
 -   릴리스는 주석 태그 `vX.Y.Z`를 단 뒤 빌드한다. 버전 문자열은 `태그_커밋수_해시`다. 절차는 [docs/operations.md](docs/operations.md#릴리스).
 
 ## 개발 환경

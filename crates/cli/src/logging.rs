@@ -37,12 +37,23 @@ pub fn init() {
         .try_init();
 }
 
-/// log4net은 상대 경로를 애플리케이션 기준 디렉터리(실행 파일 위치)에서 해석한다.
+/// 로그 디렉터리.
+///
+/// - 환경 변수 `PS3_LOG_DIR`가 있으면 그 경로
+/// - RPM으로 `/usr/bin`에 설치했으면 `/var/log/ps3`
+/// - 그 밖에는 실행 파일 옆의 `logs` (log4net이 상대 경로를 실행 파일 위치에서 해석하는 것과 같다)
 fn log_dir() -> PathBuf {
-    std::env::current_exe()
+    if let Some(dir) = std::env::var_os("PS3_LOG_DIR").filter(|dir| !dir.is_empty()) {
+        return PathBuf::from(dir);
+    }
+    let exe_dir = std::env::current_exe()
         .ok()
-        .and_then(|exe| exe.parent().map(|dir| dir.join("logs")))
-        .unwrap_or_else(|| PathBuf::from("logs"))
+        .and_then(|exe| exe.parent().map(PathBuf::from));
+    match exe_dir {
+        Some(dir) if dir == std::path::Path::new("/usr/bin") => PathBuf::from("/var/log/ps3"),
+        Some(dir) => dir.join("logs"),
+        None => PathBuf::from("logs"),
+    }
 }
 
 fn level_name(level: &Level) -> &'static str {

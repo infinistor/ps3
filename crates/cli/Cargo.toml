@@ -66,3 +66,22 @@ quick-xml.workspace = true
 regex.workspace = true
 tempfile.workspace = true
 
+# RPM 패키지(cargo-generate-rpm). build-linux.ps1이 musl 빌드와 자동완성 스크립트 생성 뒤에 만든다.
+# `target/release/`는 cargo-generate-rpm이 --target-dir 기준 경로로 바꾼다. 버전·릴리스는 빌드 스크립트가 git 태그로 정한다.
+[package.metadata.generate-rpm]
+name = "ps3"
+summary = "S3 compatible storage functional and performance test CLI"
+license = "Proprietary"
+url = "https://github.com/infinistor/ps3"
+auto-req = "no"
+post_install_script = "mkdir -p /var/log/ps3"
+assets = [
+    { source = "target/release/ps3", dest = "/usr/bin/ps3", mode = "755" },
+    { source = "target/release/completions/ps3.bash", dest = "/usr/share/bash-completion/completions/ps3", mode = "644" },
+    { source = "target/release/completions/_ps3", dest = "/usr/share/zsh/site-functions/_ps3", mode = "644" },
+    { source = "target/release/completions/ps3.fish", dest = "/usr/share/fish/vendor_completions.d/ps3.fish", mode = "644" },
+    { source = "../../sample.ini", dest = "/etc/ps3/config.ini", mode = "644", config = "noreplace" },
+    { source = "../../sample.ini", dest = "/usr/share/doc/ps3/sample.ini", mode = "644", doc = true },
+    { source = "../../controller.sample.ini", dest = "/usr/share/doc/ps3/controller.sample.ini", mode = "644", doc = true },
+    { source = "../../worker.sample.ini", dest = "/usr/share/doc/ps3/worker.sample.ini", mode = "644", doc = true },
+]

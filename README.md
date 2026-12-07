@@ -52,7 +52,7 @@ ps3 controller -c controller.ini prepare
 
 ### 셸 자동완성
 
-`ps3 completion <셸>`이 자동완성 스크립트를 출력한다(bash는 `bash-completion` 패키지가 있어야 한다).
+RPM으로 설치하면 bash·zsh·fish 자동완성이 함께 설치된다(bash는 `bash-completion` 패키지가 있어야 하며, 설치 뒤 새 셸에서 적용된다). 직접 설치할 때는 다음과 같다.
 
 ```bash
 ps3 completion bash > /etc/bash_completion.d/ps3     # 또는 ~/.local/share/bash-completion/completions/ps3
@@ -62,9 +62,25 @@ ps3 completion fish > ~/.config/fish/completions/ps3.fish
 
 PowerShell은 `ps3 completion powershell | Out-String | Invoke-Expression`을 프로필에 넣는다.
 
+## 설치 (RPM)
+
+`pwsh ./build-linux.ps1`이 만든 `dist/linux/ps3-<버전>-<릴리스>.x86_64.rpm`을 설치한다(정적 바이너리라 의존 패키지가 없다).
+
+```bash
+rpm -Uvh ps3-1.0.1-115.g20629ea.x86_64.rpm
+```
+
+| 경로 | 내용 |
+| --- | --- |
+| `/usr/bin/ps3` | 실행 파일 |
+| `/etc/ps3/config.ini` | 설정 파일(`sample.ini`). 업그레이드해도 고친 내용은 보존된다 |
+| `/usr/share/bash-completion/completions/ps3` 등 | bash·zsh·fish 자동완성 |
+| `/usr/share/doc/ps3/` | `sample.ini`, `controller.sample.ini`, `worker.sample.ini` |
+| `/var/log/ps3/` | 로그(`yyyy-MM-dd.log`). root가 아니면 `PS3_LOG_DIR`로 쓸 수 있는 경로를 지정한다 |
+
 ## 설정 파일
 
-기본적으로 현재 디렉터리의 `config.ini`를 읽고, 없으면 `/etc/ps3/config.ini`를 읽는다. `-c, --config <경로>`로 변경할 수 있으며, **설정 파일을 읽지 못하면 실행이 중단된다.** `sample.ini`를 복사해서 사용한다.
+기본적으로 현재 디렉터리의 `config.ini`를 읽고, 없으면 `/etc/ps3/config.ini`(RPM 설치)를 읽는다. `-c, --config <경로>`로 변경할 수 있으며, **설정 파일을 읽지 못하면 실행이 중단된다.** `sample.ini`를 복사해서 사용한다.
 
 ### 사용자 섹션
 

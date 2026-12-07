@@ -25,10 +25,12 @@ pwsh ./build-linux.ps1 -Targets root@192.168.31.103:/root/workspace/ps3, root@19
 ```
 
 1.  정리: `dist/linux/ps3/`와 이전 압축 파일을 지운다(빌드 캐시 `target/linux`는 남긴다).
-2.  빌드: 버전은 `태그_커밋수_해시`다(컨테이너에 `git`을 설치해 계산한다). 할당기는 musl 기본 할당기 대신 mimalloc을 쓴다(`v1.0.1`부터, [성능 분석](perf/2026-10-08-s3gw-155.md#put-분석)).
+2.  빌드·RPM: 컨테이너 안에서 `packaging/linux-build.sh`를 실행한다. 버전은 `태그_커밋수_해시`다(컨테이너에 `git`을 설치해 계산한다). 할당기는 musl 기본 할당기 대신 mimalloc을 쓴다(`v1.0.1`부터, [성능 분석](perf/2026-10-08-s3gw-155.md#put-분석)). 빌드한 실행 파일로 bash·zsh·fish 자동완성 스크립트를 만들고 `cargo-generate-rpm`(처음 한 번 `target/linux/tools`에 설치)으로 `dist/linux/ps3-<태그>-<커밋수>.g<해시>.x86_64.rpm`을 만든다. RPM 구성은 `crates/cli/Cargo.toml`의 `[package.metadata.generate-rpm]`에 있다.
 3.  추가 파일: `sample.ini`, `controller.sample.ini`, `worker.sample.ini`를 함께 둔다.
 4.  압축: `dist/linux/ps3_<버전>.tar.gz`(실행 권한 포함).
-5.  배포: 대상마다 디렉터리가 없으면 만들고(`mkdir -p`), 파일을 올리고, 실행 권한을 준 뒤 `--version`으로 확인한다. 대상 장비의 `config.ini`는 올리지도 덮어쓰지도 않으므로 장비마다 직접 둔다. ssh 키 인증(`BatchMode`)이 되어 있어야 한다.
+5.  배포: tar.gz 내용(RPM 아님)을 올린다. 대상마다 디렉터리가 없으면 만들고(`mkdir -p`), 파일을 올리고, 실행 권한을 준 뒤 `--version`으로 확인한다. 대상 장비의 `config.ini`는 올리지도 덮어쓰지도 않으므로 장비마다 직접 둔다. ssh 키 인증(`BatchMode`)이 되어 있어야 한다.
+
+RPM으로 설치할 때는 RPM 파일을 장비에 복사한 뒤 `rpm -Uvh ps3-*.rpm`으로 설치한다. `/usr/bin/ps3`, `/etc/ps3/config.ini`(업그레이드 때 보존), 자동완성이 설치되고 로그는 `/var/log/ps3/`에 쌓인다([README](../README.md#설치-rpm)).
 
 컨테이너 안에서 직접 만들 때는 다음과 같다.
 
