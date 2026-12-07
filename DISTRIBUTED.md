@@ -120,16 +120,6 @@ MIX 최종 콘솔 결과에는 `Read Average`, `Write Average`, `Total Average`�
 
 최종 JSON은 실제 시작부터 마지막 요청 정리 완료까지의 총 경과 시간을 사용합니다. 준비·예약 대기 시간은 부하 시간에 포함하지 않습니다. 실패·취소된 실행도 부분 결과를 저장합니다. CSV 기록이 실패하면 전체 테스트를 중단하고 가능한 최종 JSON을 저장합니다.
 
-## 혼합 구성
-
-.NET(TESTCore)과 Rust(TestRust) 구현은 같은 통신 계약을 쓰므로 섞어서 운영할 수 있습니다.
-
--   .NET Controller + Rust Worker
--   Rust Controller + .NET Worker
-
-`tests/parity/distributed_e2e.rs`가 상태 있는 가짜 S3와 Worker 2개로 Prepare → Get(ETag) → Put → Mix → Delete를 실행해 두 혼합 구성의 결과 JSON 구조와 S3 객체를 비교합니다(.NET 빌드 경로를 `TESTCORE_BIN`에 지정해야 .NET 쪽이 포함됩니다). 계약 JSON(TestRequest·WorkloadSettings·WorkerStatus·StartRequest·RunSnapshot)은 `tests/parity/distributed.rs`가 .NET 출력과 글자 단위로 비교합니다. 자세한 내용은 [docs/design/distributed.md](docs/design/distributed.md)를 참고하세요.
-
-알려진 차이는 [README](README.md#알려진-차이)에 있습니다. Worker를 하나씩 교체하는 순서는 [운영 절차](docs/operations.md)를 참고하세요.
 
 ## 검증
 
@@ -138,3 +128,7 @@ cargo test --workspace
 ```
 
 회귀 검사는 임시 디렉터리, 루프백 HTTP 서버, 가짜 S3로 수행하며 실제 S3 자격 증명이 필요 없습니다. 설정·예약 시작·중복 요청·lease·CSV, Worker 2개와 가짜 S3를 연결한 실행을 검증합니다. 운영 S3의 성능·시계 동기화·방화벽 구성은 별도 환경에서 확인해야 합니다.
+
+## 검증
+
+`tests/regression/distributed_e2e.rs`가 상태 있는 가짜 S3와 Worker 2개로 Prepare → Get(ETag) → Put → Mix → Delete를 실행해 결과 JSON과 S3 객체를 확인합니다. 계약 JSON(TestRequest·WorkloadSettings·WorkerStatus·StartRequest·RunSnapshot)은 `tests/regression/distributed.rs`가 기준 출력과 글자 단위로 비교합니다. 자세한 내용은 [docs/design/distributed.md](docs/design/distributed.md)를 참고하세요.

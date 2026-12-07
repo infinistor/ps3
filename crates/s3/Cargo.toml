@@ -36,24 +36,24 @@ serde_json.workspace = true
 tempfile.workspace = true
 
 [[test]]
-name = "parity_checksum"
-path = "../../tests/parity/checksum.rs"
+name = "regression_checksum"
+path = "../../tests/regression/checksum.rs"
 
 [[test]]
-name = "parity_uri"
-path = "../../tests/parity/uri.rs"
+name = "regression_uri"
+path = "../../tests/regression/uri.rs"
 
 [[test]]
-name = "parity_sign"
-path = "../../tests/parity/sign.rs"
+name = "regression_sign"
+path = "../../tests/regression/sign.rs"
 
 [[test]]
-name = "parity_ksan"
-path = "../../tests/parity/ksan.rs"
+name = "regression_ksan"
+path = "../../tests/regression/ksan.rs"
 
 [[test]]
-name = "parity_s3_client"
-path = "../../tests/parity/s3_client.rs"
+name = "regression_s3_client"
+path = "../../tests/regression/s3_client.rs"
 
 [lints]
 workspace = true

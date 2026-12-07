@@ -17,12 +17,12 @@ thiserror.workspace = true
 tracing.workspace = true
 
 [[test]]
-name = "parity_ini"
-path = "../../tests/parity/ini.rs"
+name = "regression_ini"
+path = "../../tests/regression/ini.rs"
 
 [[test]]
-name = "parity_config"
-path = "../../tests/parity/config.rs"
+name = "regression_config"
+path = "../../tests/regression/config.rs"
 
 [lints]
 workspace = true

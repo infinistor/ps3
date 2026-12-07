@@ -39,8 +39,8 @@ TESTCore `Test/*.cs`를 옮긴 크레이트다. 원본 클래스 하나를 모�
 
 ## 비교 테스트
 
--   사례: `tests/parity/cli/run/scenarios/<시나리오>/*.json`. 사례 옵션(`stats`, `ignore_body`, `drop_lines`, `dirs`, `outputs`, `delays`, `mask`, `db_rows`)은 [cli-dispatch.md](cli-dispatch.md)에 있다.
--   UsedSizeTest는 가짜 MySQL 서버(`tests/parity/support/fake_mysql.rs`)로 사용량 조회까지 비교한다. DB는 `mysql_async`(TLS 없음)로 붙는다. .NET은 `SslMode=Preferred`다.
+-   사례: `tests/regression/cli/run/scenarios/<시나리오>/*.json`. 사례 옵션(`stats`, `ignore_body`, `drop_lines`, `dirs`, `outputs`, `delays`, `mask`, `db_rows`)은 [cli-dispatch.md](cli-dispatch.md)에 있다.
+-   UsedSizeTest는 가짜 MySQL 서버(`tests/regression/support/fake_mysql.rs`)로 사용량 조회까지 비교한다. DB는 `mysql_async`(TLS 없음)로 붙는다. .NET은 `SslMode=Preferred`다.
 -   시간으로 끝나는 시나리오는 `Times=1`과 응답 지연(`delays`)으로 요청 수를 정한다. 통계 숫자는 가린다.
 -   MultiDownloadTest의 65,536개 디렉터리 미리 만들기는 사례에서 첫 디렉터리가 바로 실패하게 해 건너뛴다. 생성 로직은 단위 테스트로 확인한다.
 

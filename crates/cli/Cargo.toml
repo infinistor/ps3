@@ -15,24 +15,24 @@ name = "TestRust"
 path = "src/main.rs"
 
 [[test]]
-name = "parity_version"
-path = "../../tests/parity/version.rs"
+name = "regression_version"
+path = "../../tests/regression/version.rs"
 
 [[test]]
-name = "parity_cli_parse"
-path = "../../tests/parity/cli_parse.rs"
+name = "regression_cli_parse"
+path = "../../tests/regression/cli_parse.rs"
 
 [[test]]
-name = "parity_cli_help"
-path = "../../tests/parity/cli_help.rs"
+name = "regression_cli_help"
+path = "../../tests/regression/cli_help.rs"
 
 [[test]]
-name = "parity_cli_run"
-path = "../../tests/parity/cli_run.rs"
+name = "regression_cli_run"
+path = "../../tests/regression/cli_run.rs"
 
 [[test]]
-name = "parity_distributed_e2e"
-path = "../../tests/parity/distributed_e2e.rs"
+name = "regression_distributed_e2e"
+path = "../../tests/regression/distributed_e2e.rs"
 
 [dependencies]
 testrust-clients.workspace = true

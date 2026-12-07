@@ -22,7 +22,7 @@
 //! - 하위 디렉터리 생성이 실패하면 오류 한 줄만 남기고 나머지는 만들지 않는다.
 //! - 다운로드 저장(`SaveFile`)이 실패해도 `TotalSize`에는 `ContentLength`가 더해진다.
 //!
-//! 실행 비교 사례(`tests/parity/cli/run/scenarios/multi_download/`)는 다운로드 폴더에 `00`이라는 파일을 미리 두어
+//! 실행 비교 사례(`tests/regression/cli/run/scenarios/multi_download/`)는 다운로드 폴더에 `00`이라는 파일을 미리 두어
 //! 첫 하위 디렉터리(`00/00`) 생성이 바로 실패하게 한다. 65,536개를 실제로 만들면 원본 기준으로도 수 분이 걸린다.
 
 use std::collections::VecDeque;

@@ -1,19 +1,19 @@
 # parity 픽스처와 기준 출력은 줄 끝·BOM까지 원본 그대로 보관한다.
-tests/parity/ini/** -text
-tests/parity/baseline/** -text
-tests/parity/checksum/** -text
-tests/parity/sign/** -text
-tests/parity/uri/** -text
-tests/parity/config/** -text
-tests/parity/ksan/** -text
-tests/parity/json/** -text
-tests/parity/s3/** -text
-tests/parity/stats/** -text
-tests/parity/updown/** -text
-tests/parity/local/** -text
-tests/parity/multisystem/** -text
-tests/parity/portal/** -text
-tests/parity/mover/** -text
-tests/parity/zeromq/** -text
-tests/parity/cli/** -text
+tests/regression/ini/** -text
+tests/regression/baseline/** -text
+tests/regression/checksum/** -text
+tests/regression/sign/** -text
+tests/regression/uri/** -text
+tests/regression/config/** -text
+tests/regression/ksan/** -text
+tests/regression/json/** -text
+tests/regression/s3/** -text
+tests/regression/stats/** -text
+tests/regression/updown/** -text
+tests/regression/local/** -text
+tests/regression/multisystem/** -text
+tests/regression/portal/** -text
+tests/regression/mover/** -text
+tests/regression/zeromq/** -text
+tests/regression/cli/** -text
 *.sh text eol=lf

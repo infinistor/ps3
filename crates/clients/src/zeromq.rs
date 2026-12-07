@@ -10,7 +10,7 @@
 //!   `zeromq` 크레이트도 연결을 계속 다시 시도한다). 호출자가 취소(퓨처 drop)해야 한다.
 //!
 //! NetMQ 서버와 통신하려면 REQ 소켓이 핸드셰이크에 `Identity`(임의 식별자)를 실어야 한다. `zeromq` 크레이트는 기본으로
-//! 보내지 않아 NetMQ REP가 죽으므로 항상 지정한다(`tests/parity/zeromq.rs`의 `interop_*`로 확인).
+//! 보내지 않아 NetMQ REP가 죽으므로 항상 지정한다(이식할 때 실제 NetMQ와 통신해 확인).
 //!
 //! 다른 점: NetMQ가 던지는 예외(주소 형식 오류 등) 대신 [`ZeroMqError`]를 돌려주며 메시지가 다르다.
 //! 응답이 여러 프레임이면 `ReceiveFrameString`처럼 첫 프레임만 쓴다.

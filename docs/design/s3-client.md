@@ -32,7 +32,7 @@ TESTCore `Client/S3Client.cs`(AWSSDK.S3 래퍼)를 `crates/s3/src/s3_client/`로
 
 ## 비교하지 않는 차이
 
-`tests/parity/s3_client.rs`에서 다음은 SDK 차이로 보고 비교하지 않는다. 서버의 요청 해석과 서명 검증에는 영향이 없다.
+`tests/regression/s3_client.rs`에서 다음은 SDK 차이로 보고 비교하지 않는다. 서버의 요청 해석과 서명 검증에는 영향이 없다.
 
 -   `User-Agent`, `x-amz-user-agent`, `amz-sdk-invocation-id`, `amz-sdk-request`
 -   `Expect: 100-continue`(.NET만 보냄)
@@ -44,7 +44,7 @@ Rust SDK가 붙이는 `x-id=<연산 이름>` 쿼리 매개변수는 서명 전�
 
 ## 기준 데이터
 
-`tools/dotnet-oracle`의 `s3` 명령이 로컬 캡처 서버로 .NET `S3Client`의 요청을 모두 기록한다(`tests/parity/s3/`, `tests/parity/baseline/s3/`). 사례 JSON의 `routes`(요청 줄에 `contains`가 들어 있으면 해당 응답)로 멀티파트처럼 요청마다 응답이 다른 흐름도 재현한다. `Program.cs`의 `S3Probe`가 기본 op를, `S3Ops.cs`가 나머지 op(설정 객체는 실제 쓰는 값)를 맡고, Rust 쪽은 `tests/parity/support/s3_ops.rs`가 같은 이름·같은 값으로 호출한다.
+이식할 때 .NET 오라클의 `s3` 명령이 로컬 캡처 서버로 .NET `S3Client`의 요청을 모두 기록한다(`tests/regression/s3/`, `tests/regression/baseline/s3/`). 사례 JSON의 `routes`(요청 줄에 `contains`가 들어 있으면 해당 응답)로 멀티파트처럼 요청마다 응답이 다른 흐름도 재현한다. `Program.cs`의 `S3Probe`가 기본 op를, `S3Ops.cs`가 나머지 op(설정 객체는 실제 쓰는 값)를 맡고, Rust 쪽은 `tests/regression/support/s3_ops.rs`가 같은 이름·같은 값으로 호출한다.
 
 ## 모듈 구성
 
@@ -100,7 +100,7 @@ Rust SDK가 기본으로 보내지 않지만 .NET이 항상 보내는 헤더는 
 -   만료가 7일을 넘으면 .NET은 서명 V2(`AWSAccessKeyId`, `Expires`, `Signature`)를 만든다. HMAC-SHA1로 같은 방식으로 직접 계산했고, 고정 시각 사례(`presign-v2-*`)는 서명까지 같다.
 -   다른 점: 이미 지난 시각은 .NET이 음수 `X-Amz-Expires`로 URL을 만들지만 Rust는 오류. 사용자 주소가 없을 때의 V2 URL은 `http://{버킷}.s3.ap-northeast-2.amazonaws.com/...` 형식(검증하지 못함). `DateTime.Kind`가 `Unspecified`면 .NET은 로컬 시간으로 보지만 Rust는 항상 UTC.
 
-## 요청 본문 비교 규칙(`tests/parity/s3_client.rs`)
+## 요청 본문 비교 규칙(`tests/regression/s3_client.rs`)
 
 -   XML 본문은 SDK마다 요소 순서(.NET 이름순, Rust SDK 모델 순서)가 달라 바이트 비교가 실패하면 형제 요소를 이름순(같은 이름은 원래 순서 유지)으로 정렬해 다시 비교한다. 이때 본문에서 계산되는 `Content-Length`, `x-amz-content-sha256`, `x-amz-checksum-crc32`, `Content-MD5`는 각 요청의 본문과 맞는지 검증한 뒤 자리표시자로 바꾼다. 이 방식으로 비교한 사례는 테스트 출력(`--nocapture`)에 표시된다.
 -   `UseChunkEncoding = true` 업로드가 섞인 사례(`STRIP_TRAILER_CASES`)는 Rust 요청에서 CRC32 트레일러 두 줄, `x-amz-trailer`, `x-amz-sdk-checksum-algorithm`을 걷어내고(`Content-Length`와 `x-amz-content-sha256`는 트레일러 없는 형식으로 바꿔) 비교한다.

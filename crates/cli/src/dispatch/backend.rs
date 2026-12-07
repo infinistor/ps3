@@ -11,7 +11,7 @@
 //!
 //! - 주소를 해석하지 못할 때 .NET은 `System.Net.Sockets.SocketException`(OS 언어로 된 메시지)을, 여기서는
 //!   `NetMQ.NetMQException` 형식의 `zeromq` 크레이트 오류 메시지를 낸다. 하네스는 ZeroMQ 상대를 만들지 못하므로
-//!   성공·`OK!` 아닌 응답·연결 실패 경로는 실행 비교를 하지 않는다(`tests/parity/zeromq.rs`가 클라이언트 단위로 확인한다).
+//!   성공·`OK!` 아닌 응답·연결 실패 경로는 실행 비교를 하지 않는다(`tests/regression/zeromq.rs`가 클라이언트 단위로 확인한다).
 
 use super::input::blank;
 use std::time::Instant;

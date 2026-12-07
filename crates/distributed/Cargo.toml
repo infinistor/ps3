@@ -38,16 +38,16 @@ tempfile.workspace = true
 tracing-subscriber.workspace = true
 
 [[test]]
-name = "parity_distributed"
-path = "../../tests/parity/distributed.rs"
+name = "regression_distributed"
+path = "../../tests/regression/distributed.rs"
 
 [[test]]
-name = "parity_distributed_controller"
-path = "../../tests/parity/distributed_controller.rs"
+name = "regression_distributed_controller"
+path = "../../tests/regression/distributed_controller.rs"
 
 [[test]]
-name = "parity_distributed_worker"
-path = "../../tests/parity/distributed_worker.rs"
+name = "regression_distributed_worker"
+path = "../../tests/regression/distributed_worker.rs"
 
 [lints]
 workspace = true

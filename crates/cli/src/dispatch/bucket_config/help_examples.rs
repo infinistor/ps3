@@ -1,4 +1,4 @@
-//! `JsonSerializer.Serialize(example, jsonOptions)`가 만든 도움말 예제 JSON. .NET 출력(`tests/parity/baseline/cli-run/help.json`) 그대로다.
+//! `JsonSerializer.Serialize(example, jsonOptions)`가 만든 도움말 예제 JSON. .NET 출력(`tests/regression/baseline/cli-run/help.json`) 그대로다.
 
 /// `AnalyticsConfig`
 pub(super) const PUT_BUCKET_ANALYTICS_EXAMPLE: &[&str] = &[

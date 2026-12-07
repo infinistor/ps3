@@ -47,12 +47,12 @@ TESTCore `Util/TestCoreApplication.cs`, `Util/ConfigBootstrapper.cs`, `Commands/
 -   공용 입력 처리(`IsNullOrWhiteSpace`, `File.ReadAllText`, 파일 예외, `NullReferenceException`)는 `dispatch::input`.
 -   원본 버그는 고치지 않는다. 모듈 문서 주석에 적는다.
 
-## 실행 비교 (`tests/parity/cli_run.rs`)
+## 실행 비교 (`tests/regression/cli_run.rs`)
 
 `support/cli_harness.rs`가 사례마다 캡처 서버와 임시 작업 디렉터리(`config.ini`, 입력 파일)를 만들고 실행 파일을 자식 프로세스로 돌린다. 표준 출력·오류(로그 시각, `Nms`, 서버 주소, 작업 디렉터리, 스택 추적 줄 정규화), 종료 코드, 서버가 받은 요청(메서드·경로·쿼리·`x-` 헤더·본문)을 비교한다.
 
 -   자동 사례: `baseline/cli-run/top.json`(최상위 흐름), `help.json`(메뉴마다 `--X --help`), `bare.json`(S3·KSAN 메뉴를 인자 없이 실행).
--   파일 사례: `tests/parity/cli/run/<모듈>/<이름>.json` → 기준 출력 `tests/parity/baseline/cli-run/<모듈>/<이름>.json`.
+-   파일 사례: `tests/regression/cli/run/<모듈>/<이름>.json` → 기준 출력 `tests/regression/baseline/cli-run/<모듈>/<이름>.json`.
 
 ```json
 {
@@ -82,13 +82,12 @@ TESTCore `Util/TestCoreApplication.cs`, `Util/ConfigBootstrapper.cs`, `Commands/
 -   `stats` 사례는 비교할 때 `<N>`이 든 줄의 연속 공백을 하나로 본다(값 길이에 따라 맞춤 공백이 달라진다).
 -   요청 경로·출력의 시각 키(`2026/10/07/16/03/`, `2026/10/07/`)는 `<YYYY/MM/DD/HH/mm>/`, `<YYYY/MM/DD>/`로 가린다(AWSTest 등).
 
-기준 출력 만들기(TESTCore HEAD 빌드, `tests/parity/README.md`):
+기준 출력 갱신(동작을 의도해서 바꿨을 때만, `tests/regression/README.md`). 바뀐 기준 출력의 diff를 검토한다.
 
 ```powershell
-$env:TESTCORE_BIN = pwsh tools/dotnet-oracle/build-testcore.ps1 | Select-Object -Last 1
 $env:CLI_RUN_FILTER = "bucket/"   # 내 모듈 사례만 (자동 사례 묶음은 건드리지 않는다)
-cargo test -p testrust-cli --test parity_cli_run -- --ignored generate
-cargo test -p testrust-cli --test parity_cli_run
+cargo test -p testrust-cli --test regression_cli_run -- --ignored generate
+cargo test -p testrust-cli --test regression_cli_run
 ```
 
 원본 디스패처의 `case`는 모두 옮겼다. `PORTED`에 없는 메뉴는 원본에도 `case`가 없는 것(`ReplicationTest`, `GetTestAll`, `AccessKey`·`SecretKey`·`URL`·`MaxCount`)뿐이다. `dispatch::is_ported`가 `false`인 메뉴의 사례는 비교하지 않으므로, 메뉴를 새로 추가하면 해당 모듈의 `PORTED`에도 넣는다.

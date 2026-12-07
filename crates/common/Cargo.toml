@@ -14,8 +14,8 @@ serde_json.workspace = true
 thiserror.workspace = true
 
 [[test]]
-name = "parity_json"
-path = "../../tests/parity/json.rs"
+name = "regression_json"
+path = "../../tests/regression/json.rs"
 
 [lints]
 workspace = true

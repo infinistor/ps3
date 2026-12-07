@@ -24,7 +24,7 @@ TESTCore `Distributed/*`를 옮겼다. `--controller`가 여러 `--worker`에 �
     -   `DateTimeOffset`은 `DotnetDateTimeOffset`을 쓴다. JSON에서는 소수 끝의 0을 지우고 `+00:00`을 붙인다. CSV에서는 `"O"`(소수 7자리)로 쓴다.
     -   `DateTime`은 `DotnetDateTime::to_json_text`를 쓴다.
     -   System.Text.Json은 날짜를 인코더 없이 쓰므로 `+`를 이스케이프하지 않는다.
--   `tests/parity/distributed.rs`는 `tools/dotnet-oracle contracts`가 만든 .NET JSON과 글자 단위로 비교한다(직렬화와 왕복).
+-   `tests/regression/distributed.rs`는 이식할 때 수집한 .NET JSON(`baseline/distributed/contracts.json`)과 글자 단위로 비교한다(직렬화와 왕복).
 
 ## Worker와 UpDownTest
 
@@ -43,12 +43,12 @@ TESTCore `Distributed/*`를 옮겼다. `--controller`가 여러 `--worker`에 �
 
 ## 비교 테스트
 
--   `parity_distributed`: 계약 JSON.
--   `parity_distributed_worker`: DistributedChecks의 Worker 쪽 검사와 HTTP API를 비교한다. `TESTCORE_BIN`이 있으면 .NET Worker와 같은 요청 순서로 비교한다.
--   `parity_distributed_controller`: .NET ResultWriter 출력(`baseline/distributed/writer.json`)과 비교하고, 가짜 Worker로 Controller 흐름을 확인한다.
--   `parity_distributed_e2e`(cli)
+-   `regression_distributed`: 계약 JSON.
+-   `regression_distributed_worker`: DistributedChecks의 Worker 쪽 검사와 HTTP API를 비교한다.
+-   `regression_distributed_controller`: .NET ResultWriter 출력(`baseline/distributed/writer.json`)과 비교하고, 가짜 Worker로 Controller 흐름을 확인한다.
+-   `regression_distributed_e2e`(cli)
     -   상태 있는 가짜 S3(`support/mock_s3.rs`)를 쓴다. Worker 2개와 Controller 프로세스로 Prepare → Get(ETag) → Put → Mix → Delete를 실행한다.
-    -   Rust 단독은 항상 돌린다. `TESTCORE_BIN`이 있으면 .NET 단독, .NET Controller + Rust Worker, Rust Controller + .NET Worker도 돌려 결과 JSON 구조와 S3 객체를 비교한다.
+    -   결과 JSON 건수와 Prepare 뒤 S3 객체 수를 확인한다.
 -   `cli/run/distributed/`: 인자·설정·상태 확인 오류 경로의 실행 비교.
 
 ## 원본 특이점(그대로 둔다)

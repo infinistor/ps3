@@ -1,6 +1,6 @@
 //! TESTCore `Data/Usage.cs`: 옵션 이름, 오류 문구, 메뉴별 사용법 문자열.
 //!
-//! 상수 값은 원본 빌드에서 리플렉션으로 뽑은 값(`DotnetOracle cli-usage`, `tests/parity/baseline/cli/usage.json`)을
+//! 상수 값은 원본 빌드에서 리플렉션으로 뽑은 값(`tests/regression/baseline/cli/usage.json`)을
 //! 그대로 옮겼다. 원본의 조합 문자열(`Config.USAGE_*` 연결, `SubFlag` 호출 결과)도 최종 값으로 둔다.
 //! 원본 버그(`USAGE_BUCKET_NAME`이 설명을 형식 자리에 넘김)도 그대로다.
 #![allow(dead_code)]

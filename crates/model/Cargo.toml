@@ -19,8 +19,8 @@ chrono.workspace = true
 serde_json.workspace = true
 
 [[test]]
-name = "parity_stats"
-path = "../../tests/parity/stats.rs"
+name = "regression_stats"
+path = "../../tests/regression/stats.rs"
 
 [lints]
 workspace = true

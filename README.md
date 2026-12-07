@@ -4,7 +4,7 @@ Controller·Worker 분산 부하 테스트와 CSV 통계 수집은 [분산 테�
 
 Claude Code에서 부하 테스트 실행·서버 모니터링·결과 수집을 자동화하려면 [부하 테스트 스킬](#claude-code-부하-테스트-스킬-load-test)을 참고하세요.
 
-S3 Compatible 스토리지에 접근하고 기능·성능을 검증하기 위한 CLI 도구. 기존 .NET 기반 TESTCore를 Rust로 옮긴 것으로, `v1.0.0`에서 이식을 마쳤다(.NET 기준 구현은 TESTCore 태그 `v1.1.0`). 이식 당시 계획은 [RUST_MIGRATION.md](RUST_MIGRATION.md)에 있다.
+S3 Compatible 스토리지에 접근하고 기능·성능을 검증하기 위한 CLI 도구. 기존 .NET 기반 TESTCore를 Rust로 옮긴 것으로, 지금은 이 저장소에서 독립적으로 개발한다([이력](#이력과-회귀-테스트)).
 
 ## 용도
 
@@ -466,35 +466,14 @@ TestRust --help
                              로컬 파일시스템 멀티파트 PutGet 테스트
 ```
 
-## TESTCore와의 관계
+## 이력과 회귀 테스트
 
-TestRust는 TESTCore(.NET)와 같은 계약을 지키도록 만들었다. 실행 파일 이름(`TestRust`)만 다르고, 아래는 같다.
-
--   CLI 옵션 이름과 `config.ini` 형식
--   콘솔 출력, CSV·JSON 결과 파일
--   Controller·Worker HTTP 계약
--   통계 측정 구간, 체크섬·서명 결과
-
-두 구현의 출력은 `tests/parity/`의 비교 테스트로 확인한다([tests/parity/README.md](tests/parity/README.md)). 모듈별 설계와 원본 동작 규칙은 다음 문서에 있다.
+TESTCore(.NET)를 Rust로 옮겨 `v1.0.0`에서 이식을 마쳤고, 2026-12-05부터 TESTCore와 별개로 개발한다(TESTCore와의 CLI·출력 호환은 더 이상 지키지 않는다). 이식할 때 .NET으로 수집한 기준 출력은 `tests/regression/`의 회귀 테스트로 남아 있다([tests/regression/README.md](tests/regression/README.md)). 모듈별 설계와 동작 규칙은 다음 문서에 있다.
 
 -   [CLI·디스패처](docs/design/cli-dispatch.md)
 -   [S3 클라이언트](docs/design/s3-client.md)
 -   [테스트 시나리오](docs/design/scenarios.md)
 -   [분산 실행](docs/design/distributed.md)
-
-### TESTCore에서 함께 고친 원본 버그
-
-원본에 있던 버그는 사용자 결정으로 TESTCore와 이식본을 함께 고쳤다. 기준 출력은 이 커밋으로 만든 빌드에서 만든다.
-
--   `c83e35f`: 시나리오 테스트의 목록 marker, 다운로드 경로, 접근 IP 해제, 다중 시스템 목록 검증(CompareTest·FindTagTest, MultiDownloadTest, AccessIpsTest, MultiSystemTest `ListCore`)
--   `3c4b0ea`: RangeReadCopy 파트 업로드 실패(크기가 0보다 큰 오브젝트가 항상 복사에 실패하던 문제)
--   `ec427f2`: 분산 실행의 결과 저장 순서(`WorkerJob` 마무리), `--not-empty` 무작위 업로드 파일, 결과 파일 생성 실패 시 정리
-
-### 알려진 차이
-
--   CompareTest 메타데이터 비교: .NET은 서버가 보낸 `x-amz-meta-*` 헤더 이름의 대소문자를 그대로 두지만 Rust(hyper)는 소문자로 바꾼다. 대문자가 섞인 메타데이터 헤더는 로그의 이름과 비교 순서가 다를 수 있다(S3는 소문자로 보낸다).
--   분산 CSV: 실수의 `1E+15` 이상 지수 표기는 다루지 않는다(통계 값이 그만큼 커지지 않는다).
--   분산 Worker: 닫힌 S3 포트로 제출 직후 중단하면, 시작 속도에 따라 .NET은 Cancelled, Rust는 Failed로 끝날 수 있다. 두 경로 모두 원본 코드에 있다.
 
 ## 알려진 이슈 (원본 동작을 그대로 옮긴 것)
 
@@ -504,6 +483,6 @@ TestRust는 TESTCore(.NET)와 같은 계약을 지키도록 만들었다. 실행
 ## 참고 문서
 
 -   [DISTRIBUTED.md](DISTRIBUTED.md): Controller·Worker 분산 부하 테스트
--   [docs/operations.md](docs/operations.md): 빌드·배포, TESTCore에서의 전환, 성능 비교, 롤백
--   [docs/perf/](docs/perf/2026-10-08-ksan.md): TESTCore와의 성능 비교 결과(사내 KSAN)
+-   [docs/operations.md](docs/operations.md): 빌드·배포, 릴리스, 기준 출력 갱신, 성능 측정
+-   [docs/perf/](docs/perf/2026-10-08-ksan.md): 이식 당시 TESTCore와의 성능 비교 결과(기록)
 -   [RUST_MIGRATION.md](RUST_MIGRATION.md): 이식 당시의 전환 계획과 단계(기록)

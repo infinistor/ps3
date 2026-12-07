@@ -39,28 +39,28 @@ tokio-rustls.workspace = true
 tracing-subscriber.workspace = true
 
 [[test]]
-name = "parity_updown"
-path = "../../tests/parity/updown.rs"
+name = "regression_updown"
+path = "../../tests/regression/updown.rs"
 
 [[test]]
-name = "parity_local"
-path = "../../tests/parity/local.rs"
+name = "regression_local"
+path = "../../tests/regression/local.rs"
 
 [[test]]
-name = "parity_multisystem"
-path = "../../tests/parity/multisystem.rs"
+name = "regression_multisystem"
+path = "../../tests/regression/multisystem.rs"
 
 [[test]]
-name = "parity_portal"
-path = "../../tests/parity/portal.rs"
+name = "regression_portal"
+path = "../../tests/regression/portal.rs"
 
 [[test]]
-name = "parity_mover"
-path = "../../tests/parity/mover.rs"
+name = "regression_mover"
+path = "../../tests/regression/mover.rs"
 
 [[test]]
-name = "parity_zeromq"
-path = "../../tests/parity/zeromq.rs"
+name = "regression_zeromq"
+path = "../../tests/regression/zeromq.rs"
 
 [lints]
 workspace = true

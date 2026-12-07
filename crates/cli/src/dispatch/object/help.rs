@@ -1,4 +1,4 @@
-//! 메뉴별 도움말(원본 `if (help)` 분기). 예제 JSON은 .NET 출력(`tests/parity/baseline/cli-run/help.json`)을 그대로 쓴다.
+//! 메뉴별 도움말(원본 `if (help)` 분기). 예제 JSON은 .NET 출력(`tests/regression/baseline/cli-run/help.json`)을 그대로 쓴다.
 
 use crate::menu::MenuList;
 use crate::usage;
