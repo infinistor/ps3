@@ -25,8 +25,8 @@ poll heartbeat alert_iowait alert_mem alert_swap_mb"
 declare -A C=(
 	[client_prefix]=auto
 	[thread_prefix]=TH
-	[ps3_cmd]="/root/workspace/ps3/ps3"
-	[ps3_config]=/root/workspace/ps3/config.ini
+	[ps3_cmd]=/usr/bin/ps3
+	[ps3_config]=/etc/ps3/config.ini
 	[interval]=2
 	[remote_dir]=/tmp/ps3-skill
 	[result_dir]=/root/ps3-results

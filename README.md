@@ -23,7 +23,7 @@ cargo build --release
 
 -   요구 사항: Rust stable. Windows에서는 Visual Studio Build Tools의 C++ 워크로드(MSVC 타깃 `x86_64-pc-windows-msvc`)가 필요하며, cargo는 PowerShell에서 실행한다(Git Bash의 `/usr/bin/link`가 MSVC `link.exe`를 가려 링크가 실패한다).
 -   Release 빌드 산출물: `target/release/ps3`(Windows는 `ps3.exe`). 런타임 설치는 필요 없다.
--   Windows 실행 파일(`.exe`)은 Linux에서 쓸 수 없다. Linux용 정적 바이너리(musl)는 Docker Desktop이 있으면 `pwsh ./build-linux.ps1`로 빌드·압축하고 테스트 장비에 배포한다(기본 대상 `root@192.168.11.156:/root/workspace/ps3`, `-SkipDeploy`면 빌드만, 대상은 `-Targets`로 지정. [운영 절차](docs/operations.md#linux-정적-musl-바이너리) 참고). `rust:alpine` 컨테이너에서 직접 만들 때는 다음과 같다.
+-   Windows 실행 파일(`.exe`)은 Linux에서 쓸 수 없다. Linux용 정적 바이너리(musl)는 Docker Desktop이 있으면 `pwsh ./build-linux.ps1`로 빌드해 RPM으로 묶고 테스트 장비에 설치한다(기본 대상 `root@192.168.11.156`, `-SkipDeploy`면 빌드만, 대상은 `-Targets`로 지정. [운영 절차](docs/operations.md#linux-정적-musl-바이너리) 참고). `rust:alpine` 컨테이너에서 직접 만들 때는 다음과 같다.
     ```bash
     cargo build --release --target x86_64-unknown-linux-musl
     ```
@@ -64,7 +64,7 @@ PowerShell은 `ps3 completion powershell | Out-String | Invoke-Expression`을 �
 
 ## 설치 (RPM)
 
-`pwsh ./build-linux.ps1`이 만든 `dist/linux/ps3-<버전>-<릴리스>.x86_64.rpm`을 설치한다(정적 바이너리라 의존 패키지가 없다).
+`pwsh ./build-linux.ps1`이 만든 `dist/linux/ps3-<버전>-<릴리스>.x86_64.rpm`을 설치한다(정적 바이너리라 의존 패키지가 없다). RedHat 계열 x86_64 대상이며 CentOS 7.9, Rocky 8.10, Rocky 10.1에서 확인했다. `pwsh ./build-linux.ps1`을 `-SkipDeploy` 없이 실행하면 대상 장비에 올려 설치까지 한다.
 
 ```bash
 rpm -Uvh ps3-1.0.1-115.g20629ea.x86_64.rpm
@@ -170,7 +170,7 @@ Claude Code에서 `/load-test`로 Linux 클라이언트의 ps3 부하 테스트�
 -   필수 입력: `servers`, `clients`(ssh 별칭·IP·user@host, 쉼표 구분), `type`(prepare/put/get/delete/mix 등), `size`, `thread`(클라이언트 1대당), `prefix`, `bucket`
 -   종류별 필수: prepare·get은 `count`, put·get·mix는 `times`(초). mix 비율은 `read`/`write`/`delete`
 -   설정 파일 형식과 기본값은 [run.conf.sample](.claude/skills/load-test/templates/run.conf.sample)을 참고한다. 명령행 값이 설정 파일보다 우선한다.
--   S3 접속 정보는 클라이언트의 `ps3_config`(기본 `/root/workspace/ps3/config.ini`)에서 읽는다.
+-   S3 접속 정보는 클라이언트의 `ps3_config`(기본 `/etc/ps3/config.ini`)에서 읽는다.
 
 수집 항목
 
@@ -187,7 +187,7 @@ Claude Code에서 `/load-test`로 Linux 클라이언트의 ps3 부하 테스트�
 
 -   PC에서 모든 서버·클라이언트로 ssh 키 인증(비밀번호 없이, known_hosts 등록 완료) 접속이 가능해야 한다.
 -   PC에 Git Bash(또는 bash)와 `python`이 필요하다.
--   클라이언트에 ps3 실행 파일과 설정 파일이 있어야 한다(기본 `/root/workspace/ps3/ps3`, `/root/workspace/ps3/config.ini`. `pwsh ./build-linux.ps1`의 기본 배포 경로와 같다). 경로가 다르면 `ps3_cmd`, `ps3_config`로 지정한다.
+-   클라이언트에 ps3 RPM이 설치되어 있어야 한다(기본 `/usr/bin/ps3`, `/etc/ps3/config.ini`. `pwsh ./build-linux.ps1`이 배포할 때 설치하는 경로다). 경로가 다르면 `ps3_cmd`, `ps3_config`로 지정한다.
 -   클라이언트가 2대 이상이면 객체 이름 충돌을 막기 위해 thread prefix 뒤에 `-<호스트>`가 붙는다. prepare와 get은 같은 클라이언트 목록으로 실행해야 한다.
 
 ## 명령 목록

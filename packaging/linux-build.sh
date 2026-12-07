@@ -27,11 +27,14 @@ mkdir -p "$COMPLETIONS"
 if [ ! -x "$TOOLS_DIR/bin/cargo-generate-rpm" ]; then
     cargo install --locked --root "$TOOLS_DIR" cargo-generate-rpm
 fi
+# CentOS 7(rpm 4.11)은 zstd 압축을 읽지 못하므로 gzip으로 묶는다. 메타데이터의 payload_compress는
+# 명령행 기본값(zstd)에 밀려 적용되지 않으므로 명령행으로 준다.
 rm -rf "$TARGET_DIR/rpm"
 mkdir -p "$TARGET_DIR/rpm"
 PATH="$PATH:$TOOLS_DIR/bin" cargo generate-rpm \
     -p crates/cli \
     --target-dir "$TARGET_DIR" \
+    --payload-compress gzip \
     --set-metadata "version = \"$RPM_VERSION\"" \
     --set-metadata "release = \"$RPM_RELEASE\"" \
     -o "$TARGET_DIR/rpm/"

@@ -23,8 +23,8 @@ write =
 delete =
 
 # ---- 클라이언트의 ps3 (S3 접속 정보는 클라이언트의 ps3_config에서 읽음) ----
-ps3_cmd = /root/workspace/ps3/ps3
-ps3_config = /root/workspace/ps3/config.ini
+ps3_cmd = /usr/bin/ps3
+ps3_config = /etc/ps3/config.ini
 # 실행 디렉터리 (기본: ps3_config 디렉터리)
 ps3_workdir =
 # 그 밖의 ps3 옵션을 그대로 추가 (예: --md5sum --bucket-type 4)
