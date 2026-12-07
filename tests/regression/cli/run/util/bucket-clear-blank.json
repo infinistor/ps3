@@ -1,6 +1,9 @@
 {
    "args" : [
-      "--bucket-clear="
-   ],
+    "bucket",
+    "clear",
+    "-b",
+    ""
+  ],
    "unordered" : true
 }

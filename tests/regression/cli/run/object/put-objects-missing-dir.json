@@ -1,9 +1,10 @@
 {
    "args" : [
-      "--put-objects",
-      "-b",
-      "bucket1",
-      "-p",
-      "nodir"
-   ]
+    "object",
+    "put-dir",
+    "-b",
+    "bucket1",
+    "-f",
+    "nodir"
+  ]
 }

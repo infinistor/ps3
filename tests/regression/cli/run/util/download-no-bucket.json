@@ -1,6 +1,7 @@
 {
   "args" : [
-    "--download",
+    "object",
+    "download",
     "-k",
     "obj.txt",
     "-f",

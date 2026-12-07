@@ -1,6 +1,8 @@
 {
   "args" : [
-    "--put-bucket-tagging",
+    "bucket",
+    "tagging",
+    "put",
     "-b",
     "bucket1",
     "-f",

@@ -60,7 +60,7 @@ fn is_version(text: &str) -> bool {
 #[test]
 fn version_matches_dotnet_format() {
     let baseline = normalize(include_str!("baseline/version.txt"));
-    for flag in ["--version", "-v"] {
+    for flag in ["--version", "-v", "version"] {
         let output = run(&[flag]);
         assert_eq!(output.status.code(), Some(0), "{flag}");
         let stdout = String::from_utf8(output.stdout).unwrap();

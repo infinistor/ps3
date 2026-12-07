@@ -19,14 +19,6 @@ name = "regression_version"
 path = "../../tests/regression/version.rs"
 
 [[test]]
-name = "regression_cli_parse"
-path = "../../tests/regression/cli_parse.rs"
-
-[[test]]
-name = "regression_cli_help"
-path = "../../tests/regression/cli_help.rs"
-
-[[test]]
 name = "regression_cli_run"
 path = "../../tests/regression/cli_run.rs"
 
@@ -43,6 +35,8 @@ ps3-model.workspace = true
 ps3-s3.workspace = true
 ps3-scenarios.workspace = true
 aws-sdk-s3.workspace = true
+clap.workspace = true
+clap_complete.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true
@@ -71,3 +65,4 @@ md-5.workspace = true
 quick-xml.workspace = true
 regex.workspace = true
 tempfile.workspace = true
+

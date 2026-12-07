@@ -1,6 +1,8 @@
 {
   "args" : [
-    "--put-object-lock",
+    "bucket",
+    "object-lock",
+    "put",
     "-b",
     "bucket1",
     "--days",

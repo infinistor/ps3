@@ -1,6 +1,8 @@
 {
   "args" : [
-    "--get-object-retention",
+    "object",
+    "retention",
+    "get",
     "-b",
     "bucket1"
   ]

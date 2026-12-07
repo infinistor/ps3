@@ -1,6 +1,8 @@
 {
   "args" : [
-    "--delete-object-tagging",
+    "object",
+    "tagging",
+    "delete",
     "-b",
     "bucket1",
     "-k",

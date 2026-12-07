@@ -1,10 +1,13 @@
 {
-  "exitCode": 0,
+  "exitCode": 2,
   "requests": [],
-  "stderr": [],
-  "stdout": [
-    "INFO  <TIME> : Main start",
-    "--versioning 값을 입력해야 합니다.",
-    "INFO  <TIME> : Main complete time = <N>ms"
-  ]
+  "stderr": [
+    "error: the following required arguments were not provided:",
+    "  --versioning <STATE>",
+    "",
+    "Usage: ps3 bucket versioning put --versioning <STATE> --bucket <NAME>",
+    "",
+    "For more information, try '--help'."
+  ],
+  "stdout": []
 }

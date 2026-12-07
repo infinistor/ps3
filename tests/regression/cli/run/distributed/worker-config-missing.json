@@ -1,6 +1,6 @@
 {
   "args": [
-    "--worker",
+    "worker",
     "-c",
     "nope.ini"
   ]

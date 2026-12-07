@@ -1,6 +1,9 @@
 {
    "args" : [
-      "--noncurrent-clear="
-   ],
+    "bucket",
+    "clear-noncurrent",
+    "-b",
+    ""
+  ],
    "unordered" : true
 }

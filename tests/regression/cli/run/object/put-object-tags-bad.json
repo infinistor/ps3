@@ -1,6 +1,7 @@
 {
   "args" : [
-    "--put-object",
+    "object",
+    "put",
     "-b",
     "bucket1",
     "-k",

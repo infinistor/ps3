@@ -1,6 +1,8 @@
 {
   "args" : [
-    "--get-bucket-inventory",
+    "bucket",
+    "inventory",
+    "get",
     "-b",
     "bucket1"
   ],

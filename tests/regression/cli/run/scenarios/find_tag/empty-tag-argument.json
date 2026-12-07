@@ -1,6 +1,9 @@
 {
   "args": [
-    "--test-find-tag=",
+    "test",
+    "find-tag",
+    "--tag",
+    "",
     "-b",
     "ft"
   ]

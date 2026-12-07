@@ -17,11 +17,11 @@ use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::process::{Child, Command};
 
 const TESTS: [(&str, &str); 5] = [
-    ("Prepare", "--test-prepare"),
-    ("Get", "--test-get"),
-    ("Put", "--test-put"),
-    ("Mix", "--test-mix"),
-    ("Delete", "--test-delete"),
+    ("Prepare", "prepare"),
+    ("Get", "get"),
+    ("Put", "put"),
+    ("Mix", "mix"),
+    ("Delete", "delete"),
 ];
 
 const CSV_HEADER: &str = "RunId,SampleId,TestType,Scope,WorkerId,CollectedAtUtc,WorkerSampleAtUtc,ElapsedSeconds,IntervalSeconds,State,Available,IsFinal,Error,ReadSuccess,ReadFailed,ReadOpsPerSecond,WriteSuccess,WriteFailed,WriteOpsPerSecond,HeadSuccess,HeadFailed,HeadOpsPerSecond,DeleteSuccess,DeleteFailed,DeleteOpsPerSecond,ListSuccess,ListFailed,ListOpsPerSecond,EstimatedReadBytesPerSecond,EstimatedWriteBytesPerSecond,ExpectedWorkers,ReportedWorkers";
@@ -84,7 +84,7 @@ async fn run_configuration(name: &str, controller: &Path, workers: [&Path; 2]) -
         .unwrap();
         children.push(
             Command::new(exe)
-                .args(["--worker", "-c"])
+                .args(["worker", "-c"])
                 .arg(&ini)
                 .current_dir(root)
                 .stdin(Stdio::null())
@@ -122,7 +122,7 @@ async fn run_configuration(name: &str, controller: &Path, workers: [&Path; 2]) -
         let output = tokio::time::timeout(
             Duration::from_secs(90),
             Command::new(controller)
-                .args(["--controller", "-c", ini, flag, "-s", &save])
+                .args(["controller", "-c", ini, "-s", &save, flag])
                 .current_dir(root)
                 .stdin(Stdio::null())
                 .output(),

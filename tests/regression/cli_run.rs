@@ -2,8 +2,8 @@
 //! 기준 출력은 TESTCore(.NET)로 처음 수집했고, 이후 의도한 동작 변경은 `generate`로 다시 만든다.
 //!
 //! 사례
-//! - 자동 사례(`baseline/cli-run/top.json`, `help.json`, `bare.json`): 최상위 흐름, 메뉴마다 `--X --help`,
-//!   S3·KSAN 메뉴를 인자 없이 실행(필수 값 검증 문구).
+//! - 자동 사례(`baseline/cli-run/top.json`, `help.json`, `bare.json`): 최상위 흐름과 파싱 오류, 명령마다
+//!   `--help`, bucket·object·multipart 명령을 인자 없이 실행(필수 값 검증).
 //! - 파일 사례(`cli/run/**/*.json` → `baseline/cli-run/<같은 경로>.json`): 서버 응답을 정한 실제 실행.
 //!
 //! `dispatch::is_ported`가 `false`인 메뉴(원본 디스패처에 `case`가 없는 메뉴)의 사례는 건너뛴다.
@@ -25,9 +25,9 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use cli_harness::{CliCase, CliOutcome, OutputEncoding, diff, run_case};
+use ps3_cli::cli::{Invocation, leaves, parse};
 use ps3_cli::dispatch::is_ported;
 use ps3_cli::menu::MenuList;
-use ps3_cli::options::{Action, OPTIONS, option_names, parse};
 use serde_json::Value;
 
 fn regression_dir() -> PathBuf {
@@ -39,62 +39,44 @@ fn auto_cases() -> Vec<(&'static str, Vec<CliCase>)> {
     let top = vec![
         CliCase::args("no-args", &[]),
         CliCase::args("help", &["--help"]),
-        CliCase::args("worker-help", &["--worker", "--help"]),
+        CliCase::args("worker-help", &["worker", "--help"]),
+        CliCase::args("controller-help", &["controller", "--help"]),
         CliCase::args("invalid-option", &["--foo"]),
-        CliCase::args("invalid-extra", &["foo", "--list-buckets", "bar"]),
-        CliCase::args("bad-int", &["--part-number=x"]),
-        CliCase::args("bad-bool", &["--print=yes"]),
-        CliCase::args("missing-value", &["--bucket"]),
-        CliCase::args("missing-value-short", &["--list-buckets", "-b"]),
-        CliCase::args("bundle-error", &["-vx"]),
+        CliCase::args("invalid-command", &["foo"]),
+        CliCase::args("group-only", &["bucket"]),
+        CliCase::args("option-of-other-command", &["bucket", "list", "--key", "x"]),
+        CliCase::args("missing-required", &["object", "get"]),
+        CliCase::args("missing-value", &["bucket", "list", "--prefix"]),
+        CliCase::args("bad-int", &["object", "list", "--max-keys", "x"]),
+        CliCase::args("bad-bool", &["object", "list", "--print", "yes"]),
+        CliCase::args("bad-size", &["object", "get", "-k", "x", "--size", "abc"]),
         CliCase::args(
             "checksum-type-bad",
-            &["--put-object", "--checksum-type=md5"],
+            &["object", "put", "-k", "x", "--checksum-type", "md5"],
         ),
-        CliCase::args("size-format", &["--put-object", "--size=abc"]),
-        CliCase::args("size-overflow", &["--size=99999999999999999999"]),
-        CliCase::args("range-list-null", &["--range-list-"]),
-        CliCase::args("config-missing", &["--list-buckets", "-c", "nope.ini"]),
-        CliCase::args(
-            "config-missing-help",
-            &["--list-buckets", "--help", "-c", "nope.ini"],
-        ),
-        CliCase::args("bool-plus-int", &["--port+"]),
+        CliCase::args("config-missing", &["bucket", "list", "-c", "nope.ini"]),
     ];
 
     let mut help = Vec::new();
     let mut bare = Vec::new();
-    let mut in_api = false;
-    for def in OPTIONS {
-        let name = option_names(def).last().unwrap();
-        match def.action {
-            Action::Menu(_) => {
-                if name == "abort-multipart-upload" {
-                    in_api = true;
-                }
-                help.push(CliCase::args(name, &[&format!("--{name}"), "--help"]));
-                if in_api {
-                    bare.push(CliCase::args(name, &[&format!("--{name}")]));
-                }
-                if name == "put-bucket-tagindex" {
-                    in_api = false;
-                }
-            }
-            // 값을 받으면서 메뉴를 정하는 옵션(`--pause=`, `--clear=` 등).
-            Action::Text(_) | Action::Bool(_) if menu_of(&[format!("--{name}=true")]).is_some() => {
-                help.push(CliCase::args(name, &[&format!("--{name}=true"), "--help"]));
-            }
-            _ => {}
+    for (path, _) in leaves() {
+        let name = path.join(" ");
+        let mut args: Vec<&str> = path.clone();
+        if matches!(path[0], "bucket" | "object" | "multipart") {
+            bare.push(CliCase::args(&name, &args));
         }
+        args.push("--help");
+        help.push(CliCase::args(&name, &args));
     }
     vec![("top", top), ("help", help), ("bare", bare)]
 }
 
+/// 실행할 메뉴(S3·로컬 명령이 아니거나 파싱 오류면 `None`).
 fn menu_of(args: &[String]) -> Option<MenuList> {
-    parse(args)
-        .ok()
-        .map(|r| r.options.menu)
-        .filter(|m| *m != MenuList::None)
+    match parse(args) {
+        Ok(Invocation::Run(options)) => Some(options.menu),
+        _ => None,
+    }
 }
 
 /// `cli/run/**/*.json` 사례. 이름은 `cli/run` 기준 상대 경로(확장자 제외, `/` 구분).

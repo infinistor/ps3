@@ -1,9 +1,12 @@
 {
   "args" : [
-    "--get-bucket-logging",
+    "bucket",
+    "logging",
+    "get",
     "-b",
     "bucket1",
-    "--print=false"
+    "--print",
+    "false"
   ],
   "default" : {
     "responseBody" : "<BucketLoggingStatus><LoggingEnabled><TargetBucket>log-bucket</TargetBucket><TargetPrefix>logs/</TargetPrefix><TargetGrants><Grant><Grantee xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:type=\"CanonicalUser\"><ID>abc123</ID><DisplayName>owner</DisplayName></Grantee><Permission>READ</Permission></Grant></TargetGrants></LoggingEnabled></BucketLoggingStatus>",

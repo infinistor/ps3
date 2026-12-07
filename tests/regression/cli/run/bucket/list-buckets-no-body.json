@@ -1,6 +1,7 @@
 {
   "args" : [
-    "--list-buckets"
+    "bucket",
+    "list"
   ],
   "default" : {
     "status" : 200

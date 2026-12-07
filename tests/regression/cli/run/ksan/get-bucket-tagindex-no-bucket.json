@@ -1,6 +1,8 @@
 {
   "args" : [
-    "--get-bucket-tagindex"
+    "bucket",
+    "tag-index",
+    "get"
   ],
   "routes" : [
     {

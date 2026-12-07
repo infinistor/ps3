@@ -1,10 +1,13 @@
 {
-  "exitCode": -1,
+  "exitCode": 2,
   "requests": [],
-  "stderr": [],
-  "stdout": [
-    "INFO  <TIME> : Main start",
-    "INFO  <TIME> : PutBucketInventory Start",
-    "ERROR <TIME> : Amazon.S3.AmazonS3Exception: Request object does not have required field InventoryId set"
-  ]
+  "stderr": [
+    "error: the following required arguments were not provided:",
+    "  --id <ID>",
+    "",
+    "Usage: ps3 bucket inventory put --id <ID> --file <PATH> --bucket <NAME>",
+    "",
+    "For more information, try '--help'."
+  ],
+  "stdout": []
 }

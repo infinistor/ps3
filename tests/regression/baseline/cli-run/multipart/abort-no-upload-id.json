@@ -1,10 +1,13 @@
 {
-  "exitCode": 0,
+  "exitCode": 2,
   "requests": [],
-  "stderr": [],
-  "stdout": [
-    "INFO  <TIME> : Main start",
-    "--upload-id 업로드 아이디를 입력해야 합니다.",
-    "INFO  <TIME> : Main complete time = <N>ms"
-  ]
+  "stderr": [
+    "error: the following required arguments were not provided:",
+    "  --upload-id <ID>",
+    "",
+    "Usage: ps3 multipart abort --key <KEY> --upload-id <ID> --bucket <NAME>",
+    "",
+    "For more information, try '--help'."
+  ],
+  "stdout": []
 }

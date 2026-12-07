@@ -28,21 +28,43 @@ cargo build --release
     cargo build --release --target x86_64-unknown-linux-musl
     ```
 
+### 명령 형식
+
+`ps3 <분류> [<하위 분류>] <명령> [옵션]` 형식이다(`aws s3api`와 비슷하다).
+
 ```bash
-ps3 --list-buckets
-ps3 --put-object -b test-bucket -k test.txt -f ./test.txt
-ps3 --test-prepare --thread 10 --count 1000 --size 1M
+ps3 bucket list
+ps3 object put -b test-bucket -k test.txt -f ./test.txt
+ps3 bucket cors put -b test-bucket -f cors.json
+ps3 test prepare --thread 10 --count 1000 --size 1M
+ps3 controller -c controller.ini prepare
 ```
 
--   각 명령의 세부 사용법은 해당 명령과 `-?`, `-h`, `--help`를 함께 지정하면 출력된다.
+-   어느 단계에서든 `-h, --help`를 붙이면 그 단계의 하위 명령이나 옵션이 출력된다. 명령마다 쓰는 옵션만 보이고, 필수 옵션이 빠지면 실행 전에 오류로 알려 준다. 설정 파일 항목 설명과 JSON 입력 예제도 명령 도움말 끝에 나온다.
     ```bash
-    ps3 --put-object --help
+    ps3 --help
+    ps3 bucket --help
+    ps3 object put --help
     ```
--   옵션 없이 `--help`만 지정하면 아래 [전체 옵션](#전체-옵션) 목록이 출력된다.
+-   공통 옵션(`-c, --config`, `--user`, `--url`, `--access-key`, `--secret-key`, `--admin`, `--debug`)은 어느 명령에나 붙일 수 있다.
+-   버전: `ps3 --version`(또는 `-v`, `ps3 version`).
+-   전체 명령은 아래 [명령 목록](#명령-목록)에 있다. 옛 옵션식 명령(`--list-objects`, `--test-put` 등)은 v1.0.x까지만 쓸 수 있다.
+
+### 셸 자동완성
+
+`ps3 completion <셸>`이 자동완성 스크립트를 출력한다(bash는 `bash-completion` 패키지가 있어야 한다).
+
+```bash
+ps3 completion bash > /etc/bash_completion.d/ps3     # 또는 ~/.local/share/bash-completion/completions/ps3
+ps3 completion zsh > "${fpath[1]}/_ps3"
+ps3 completion fish > ~/.config/fish/completions/ps3.fish
+```
+
+PowerShell은 `ps3 completion powershell | Out-String | Invoke-Expression`을 프로필에 넣는다.
 
 ## 설정 파일
 
-기본적으로 실행 디렉터리의 `config.ini`를 읽는다. `-c, --config=<경로>`로 변경할 수 있으며, **설정 파일을 읽지 못하면 실행이 중단된다.** `sample.ini`를 복사해서 사용한다.
+기본적으로 현재 디렉터리의 `config.ini`를 읽고, 없으면 `/etc/ps3/config.ini`를 읽는다. `-c, --config <경로>`로 변경할 수 있으며, **설정 파일을 읽지 못하면 실행이 중단된다.** `sample.ini`를 복사해서 사용한다.
 
 ### 사용자 섹션
 
@@ -51,7 +73,7 @@ ps3 --test-prepare --thread 10 --count 1000 --size 1M
 | `[Main User]` | `URL`, `AccessKey`, `SecretKey`, `RegionName` | 기본 대상 사용자 |
 | `[Alt User]` | `URL`, `AccessKey`, `SecretKey`, `RegionName` | 비교/복제 테스트의 상대 사용자 |
 
-`--user=<섹션 이름>`을 지정하면 해당 이름의 섹션을 Main User 대신 사용한다. 따라서 사용자 섹션은 임의의 이름으로 여러 개 정의할 수 있다.
+`--user <섹션 이름>`을 지정하면 해당 이름의 섹션을 Main User 대신 사용한다. 따라서 사용자 섹션은 임의의 이름으로 여러 개 정의할 수 있다.
 
 ### 기능별 섹션
 
@@ -111,15 +133,14 @@ ps3 --test-prepare --thread 10 --count 1000 --size 1M
 
 | 분류 | 설명 |
 | --- | --- |
-| S3 API | `--put-object`, `--get-object`, `--list-objects-v2` 등 단건 API 호출 |
-| KSAN 확장 | `--put-bucket-tagindex`, `--get-bucket-tagindex`, `--delete-bucket-tagindex`, `--list-bucket-tagsearch`, `--admin` |
-| 부하 테스트 | `--test-prepare`, `--test-put`, `--test-get`, `--test-delete`, `--test-mix`, `--test-all` 등 |
-| 기능 테스트 | `--test-compare`, `--test-replication`, `--test-used-size`, `--test-access-ips`, `--test-duplicate` 등 |
-| 로컬 파일시스템 | `--test-local-*` (S3 없이 로컬 I/O 성능 측정) |
-| 다중 시스템 | `--test-multi-system-*` |
-| 정리 | `--clear`, `--bucket-clear`, `--current-clear`, `--noncurrent-clear`, `--marker-clear` |
-| 외부 연동 | `--test-mover`(ifsMover), `--pause` / `--resume`(S3backend 제어) |
-| 분산 | `--worker`, `--controller` ([DISTRIBUTED.md](DISTRIBUTED.md)) |
+| `ps3 bucket` | 버킷 API와 버킷 설정(`bucket cors get` 등), 정리(`bucket clear`, `clear-current`, `clear-noncurrent`, `clear-markers`, `clear-all`), KSAN 태그 인덱스(`bucket tag-index`) |
+| `ps3 object` | 객체 API와 객체 설정(`object tagging put` 등), 상위 API 업로드·다운로드 |
+| `ps3 multipart` | 멀티파트 업로드 API |
+| `ps3 backend` | S3backend 서비스 일시정지·재개 |
+| `ps3 test` | 부하 테스트(`prepare`, `put`, `get`, `delete`, `mix`, `all` 등)와 기능 테스트(`compare`, `replication`, `used-size`, `mover` 등) |
+| `ps3 local` | 로컬 파일시스템 I/O 테스트(S3 없이) |
+| `ps3 controller` / `ps3 worker` | 분산 부하 테스트 ([DISTRIBUTED.md](DISTRIBUTED.md)) |
+| `ps3 completion` | 셸 자동완성 스크립트 출력 |
 
 ## Claude Code 부하 테스트 스킬 (`/load-test`)
 
@@ -153,318 +174,207 @@ Claude Code에서 `/load-test`로 Linux 클라이언트의 ps3 부하 테스트�
 -   클라이언트에 ps3 실행 파일과 설정 파일이 있어야 한다(기본 `/root/workspace/ps3/ps3`, `/root/workspace/ps3/config.ini`. `pwsh ./build-linux.ps1`의 기본 배포 경로와 같다). 경로가 다르면 `ps3_cmd`, `ps3_config`로 지정한다.
 -   클라이언트가 2대 이상이면 객체 이름 충돌을 막기 위해 thread prefix 뒤에 `-<호스트>`가 붙는다. prepare와 get은 같은 클라이언트 목록으로 실행해야 한다.
 
-## 전체 옵션
+## 명령 목록
 
-아래 목록은 `ps3 --help` 출력을 그대로 옮긴 것이다. 옵션을 추가·변경한 경우 다음 명령으로 다시 생성해 갱신한다. 옵션 정의는 `crates/cli/src/options/definitions.rs`에 있다.
+명령 트리는 `crates/cli/src/cli.rs`의 `TREE`에 있다. 명령마다 받는 옵션은 `ps3 <명령> --help`로 확인한다.
+#### `ps3 bucket`: 버킷 명령
 
-```bash
-ps3 --help
-```
+| 명령 | 설명 |
+| --- | --- |
+| `list` | 버킷 목록 조회 |
+| `list-directory` | 디렉터리 버킷 목록 조회 |
+| `create` | 버킷 생성 |
+| `delete` | 버킷 삭제 |
+| `head` | 버킷 정보 조회 |
+| `location` | 버킷 리전 조회 |
+| `clear` | 버킷의 모든 객체 삭제 |
+| `clear-current` | 버킷의 모든 현재 버전 객체 삭제 |
+| `clear-noncurrent` | 버킷의 모든 이전 버전 객체 삭제 |
+| `clear-markers` | 버킷의 모든 Delete Marker 삭제 |
+| `clear-all` | 사용자의 모든 버킷에서 객체 삭제 |
+| `versioning get` | 버저닝 설정 조회 |
+| `versioning put` | 버저닝 설정 |
+| `ownership get` | 소유권 설정 조회 |
+| `ownership put` | 소유권 설정 |
+| `ownership delete` | 소유권 설정 삭제 |
+| `acl get` | 권한 조회 |
+| `acl put` | 권한 설정 (--acl 또는 --file) |
+| `analytics get` | 분석 설정 조회 |
+| `analytics put` | 분석 설정 |
+| `analytics delete` | 분석 설정 삭제 |
+| `analytics list` | 분석 설정 목록 조회 |
+| `cors get` | CORS 설정 조회 |
+| `cors put` | CORS 설정 |
+| `cors delete` | CORS 설정 삭제 |
+| `encryption get` | 암호화 설정 조회 |
+| `encryption put` | 암호화 설정 |
+| `encryption delete` | 암호화 설정 삭제 |
+| `encryption enable-sse-s3` | SSE-S3 기본 암호화 켜기 |
+| `encryption disable-sse-s3` | SSE-S3 기본 암호화 끄기 |
+| `inventory get` | 인벤토리 설정 조회 |
+| `inventory put` | 인벤토리 설정 |
+| `inventory delete` | 인벤토리 설정 삭제 |
+| `inventory list` | 인벤토리 설정 목록 조회 |
+| `lifecycle get` | 수명 주기 설정 조회 |
+| `lifecycle put` | 수명 주기 설정 |
+| `lifecycle delete` | 수명 주기 설정 삭제 |
+| `logging get` | 로그 설정 조회 |
+| `logging put` | 로그 설정 |
+| `metrics get` | 메트릭 설정 조회 |
+| `metrics put` | 메트릭 설정 |
+| `metrics delete` | 메트릭 설정 삭제 |
+| `metrics list` | 메트릭 설정 목록 조회 |
+| `notification get` | 알림 설정 조회 |
+| `notification put` | 알림 설정 |
+| `policy get` | 정책 조회 |
+| `policy put` | 정책 설정 |
+| `policy delete` | 정책 삭제 |
+| `policy status` | 정책 상태 조회 |
+| `public-access-block get` | Public Access Block 조회 |
+| `public-access-block put` | Public Access Block 설정 |
+| `public-access-block delete` | Public Access Block 삭제 |
+| `replication get` | 복제 설정 조회 |
+| `replication put` | 복제 설정 (--target: 대상 버킷) |
+| `replication delete` | 복제 설정 삭제 |
+| `tagging get` | 태그 조회 |
+| `tagging put` | 태그 설정 |
+| `tagging delete` | 태그 삭제 |
+| `website get` | 웹사이트 설정 조회 |
+| `website put` | 웹사이트 설정 |
+| `website delete` | 웹사이트 설정 삭제 |
+| `object-lock get` | Object Lock 설정 조회 |
+| `object-lock put` | Object Lock 설정 |
+| `tag-index get` | 태그 인덱스 설정 조회 |
+| `tag-index put` | 태그 인덱스 설정 |
+| `tag-index delete` | 태그 인덱스 설정 삭제 |
+| `tag-index search` | 객체 태그로 목록 조회 |
 
-```
-      --worker               분산 테스트 Worker HTTP 서버 실행
-      --controller           설정된 Worker에서 테스트 실행 및 CSV/JSON 결과 수집
-  -?, -h, --help             Usage.
-  -v, --version              Show version information.
-      --abort-multipart-upload
-                             멀티파트업로드 중단 및 삭제
-      --complete-multipart-upload
-                             멀티파트 업로드 종료. 파일 합치기
-      --copy-object          객체 복사
-      --create-bucket        버킷 생성
-      --create-multipart-upload
-                             멀티파트 업로드 생성
-      --delete-bucket        버킷 삭제
-      --delete-bucket-analytics
-                             버킷의 분석 설정 삭제
-      --delete-bucket-cors   CORS 설정 삭제
-      --delete-bucket-encryption
-                             버킷의 암호화 설정 삭제
-      --delete-bucket-inventory
-                             버킷의 인벤토리 설정 삭제
-      --delete-bucket-lifecycle
-                             버킷의 수명주기 설정 삭제
-      --delete-bucket-metrics
-                             버킷의 메트릭 설정 삭제
-      --delete-bucket-ownership-controls
-                             버킷의 소유권 설정 삭제
-      --delete-bucket-policy 버킷의 정책 삭제
-      --delete-bucket-replication
-                             버킷의 복제 설정 삭제
-      --delete-bucket-tagging
-                             버킷의 태그 삭제
-      --delete-bucket-website
-                             버킷의 웹사이트 설정 삭제
-      --delete-object        객체 삭제
-      --delete-object-tagging
-                             객체의 태그 삭제
-      --delete-objects       다수의 객체 삭제
-      --delete-public-access-block
-                             버킷의 Public Access Block 설정 삭제
-      --get-bucket-acl       버킷의 권한 정보 조회
-      --get-bucket-analytics 버킷의 분석 설정 조회
-      --get-bucket-cors      버킷의 CORS 설정 조회
-      --get-bucket-encryption
-                             버킷의 암호화 설정 조회
-      --get-bucket-inventory 버킷의 인벤토리 설정 조회
-      --get-bucket-lifecycle 버킷의 수명주기 설정 조회
-      --get-bucket-logging   버킷의 로그 설정 조회
-      --get-bucket-metrics   버킷의 메트릭 설정 조회
-      --get-bucket-location  버킷의 리전 정보 조회
-      --get-bucket-notification
-                             버킷의 알림 설정 조회
-      --get-bucket-ownership-controls
-                             버킷의 소유권 설정 조회
-      --get-bucket-policy    버킷의 정책 조회
-      --get-bucket-policy-status
-                             버킷의 정책 상태 조회
-      --get-bucket-replication
-                             버킷의 복제 설정 조회
-      --get-bucket-tagging   버킷의 태그 조회
-      --get-bucket-versioning
-                             버킷의 버전설정 조회
-      --get-bucket-website   버킷의 웹사이트 설정 조회
-      --get-object           객체 다운로드
-      --get-object-acl       객체의 권한 설정 조회
-      --get-object-legal-hold
-                             객체의 보존(legal-hold) 설정 조회
-      --get-object-lock      객체의 잠금(lock) 설정 조회
-      --get-object-retention 객체의 보유(Retention) 설정 조회
-      --get-object-tagging   객체의 태그 조회
-      --get-public-access-block
-                             객체의 Public Access Block 설정 조회
-      --get-presigned-url    객체의 Presigned URL 생성(GET)
-      --head-bucket          버킷의 정보 조회
-      --head-object          객체의 정보 조회
-      --restore-object       객체 복원
-      --list-bucket-analytics
-                             버킷의 분석 설정 목록 조회
-      --list-bucket-inventory
-                             버킷 인벤토리 목록 조회
-      --list-bucket-metrics  버킷 메트릭 목록 조회
-      --list-buckets         버킷 목록 조회
-      --list-directory-buckets
-                             버킷 목록 조회
-      --list-multipart-uploads
-                             멀티파트 업로드 목록 조회
-      --list-object-versions 객체 버전 목록 조회
-      --list-objects         객체 목록 조회
-      --list-objects-v2      객체 목록 조회(V2)
-      --list-parts           파츠 목록 조회
-      --put-bucket-acl       버킷의 권한 설정
-      --put-bucket-analytics 버킷의 분석 설정
-      --put-bucket-cors      버킷의 CORS 설정
-      --put-bucket-encryption
-                             버킷의 기본 암호화 설정
-      --put-bucket-inventory 버킷의 인벤토리 설정
-      --put-bucket-lifecycle 버킷내의 객체 수명주기 설정
-      --put-bucket-logging   버킷의 로그 설정
-      --put-bucket-metrics   버킷의 메트릭 설정
-      --put-bucket-notification
-                             버킷의 알람 설정
-      --put-bucket-ownership 버킷의 소유권 설정
-      --put-bucket-policy    버킷의 정책 설정
-      --put-bucket-replication
-                             버킷의 복제기능 설정
-      --put-bucket-tagging   버킷의 태그 설정
-      --put-bucket-versioning
-                             버킷의 버저닝 설정
-      --put-bucket-website   버킷의 웹사이트 설정
-      --put-object           객체 업로드
-      --put-objects          폴더 업로드
-      --put-object-acl       객체의 권한 설정
-      --put-object-legal-hold
-                             객체의 보존(legal-hold) 설정
-      --put-object-lock      객체의 잠금(lock) 설정
-      --put-object-retention 객체의 보유(Retention) 설정
-      --put-object-tagging   객체의 태그 설정
-      --put-public-access-block
-                             객체의 Public Access Block 설정
-      --upload-part          파츠 업로드
-      --upload-part-copy     파츠 복제
-      --storage-move         오브젝트의 스토리지 클래스 변경
-      --set-object-lock      객체의 Legal Hold 설정(ON)
-      --del-object-lock      객체의 Legal Hold 해제(OFF)
-      --upload               AWS 상위레벨 API를 사용하여 업로드
-      --download             AWS 상위레벨 API를 사용하여 다운로드
-      --delete-bucket-tagindex
-                             버킷의 태그 설정 삭제
-      --get-bucket-tagindex  버킷의 태그 설정 조회
-      --list-bucket-tagsearch
-                             버킷에 존재하는 오브젝트의 태그 정보를 바탕으로 목록 조회
-      --put-bucket-tagindex  버킷의 태그 설정 설정
-      --pause=VALUE          Value=ServiceType. S3backend 서비스 일시정지
-      --resume=VALUE         Value=ServiceType. S3backend 서비스 재개
-      --use-chunk-encoding=VALUE
-                             Value=true/false. Chunk Encoding 사용 여부
-  -c, --config=VALUE         Value=설정파일 경로.
-  -s, --save=VALUE           Value=결과 저장 경로.
-      --admin                관리자 모드 활성화
-  -b, --bucket=VALUE         Value=버킷 이름
-      --access-key=VALUE     value=Access Key
-      --secret-key=VALUE     value=Secret Key
-      --source=VALUE         Value=원본 이름
-      --target=VALUE         Value=대상 이름
-  -k, --key=VALUE            Value=객체 이름
-      --source-key=VALUE     Value=원본 객체 이름
-  -f, --file=VALUE           Value=객체의 경로
-  -p, --path=VALUE           Value=객체의 경로
-      --upload-id=VALUE      Value=Upload Id.
-      --part-size=VALUE      Value=Part Size(long type, ex> 50M)
-      --start-byte=VALUE     Value=Start Point(long type, ex> 50M)
-      --end-byte=VALUE       Value=end Point(long type, ex> 50M)
-      --range-list=VALUE     Value=Range List. ex> 8K,2M...
-      --version-id=VALUE     Value=Version Id.
-      --storage-class=VALUE  Value=STANDARD(default)/GLACIER
-      --versioning=VALUE     Value=Enabled/Suspended/Off.
-      --part-number=VALUE    Value=int.
-      --acl=VALUE            Value=/private/public-read/public-read-write/
-                               authenticated-read/aws-exec-read/bucket-owner-
-                               read/bucket-owner-full-control/log-delivery-write
-      --prefix=VALUE         Value=Prefix.
-      --suffix=VALUE         Value=Suffix.
-      --delimiter=VALUE      Value=Delimiter.
-      --marker=VALUE         Value=Marker.
-      --continuation-token=VALUE
-                             Value=ContinuationToken.
-      --days=VALUE           Value=int.
-      --years=VALUE          Value=int.
-      --date=VALUE           Value=Date.
-      --body=VALUE           Value=Content.
-      --tag=VALUE            Value=Tag.
-      --tag-set=VALUE        Value=Tags file.
-      --id=VALUE             Value=Id.
-      --max-keys=VALUE       Value=MaxKeys. 최대 목록 갯수.
-      --print=VALUE          Value=true/false. 목록 조회옵션. 결과 출력 여부를 결정(default =
-                               true)
-      --url=VALUE            Value=URL. MainUser의 URL 값을 강제로 변경.
-      --user=VALUE           Value=User Name. 해당 유저를 MainUser로 변경.
-      --check                Check Mode
-      --ownership=VALUE      Value=BucketOwnerEnforced/BucketOwnerPreferred/
-                               ObjectWriter
-      --lock-enable          버킷에 lock 모드 설정
-      --lock-mode=VALUE      Value=LockMode. COMPLIANCE/GOVERNANCE. 버킷에 lock 모드
-                               설정
-      --encryption-key=VALUE Value=EncryptionKey.
-      --set-sse-s3=VALUE     Value=true/false. 버킷에 sse-s3 설정 여부
-      --manual-upload        create-multipart-upload + upload-part + complete-
-                               multipart-upload
-      --clear=VALUE          Value=true/false. 해당 유저의 모든 객체, True일 경우 버킷도 삭제.
-      --start=VALUE          Value= Start Count. Prepare의 시작 번호
-      --thread-prefix=VALUE   Value=스레드 접두어
-      --thread=VALUE         Value= Thread Count.
-      --count=VALUE          Value= File Count.
-      --size=VALUE           Value=File Size. ex> 1k, 10M...
-      --times=VALUE          Value=Run Times. 초 단위로 테스트 수행시간 지정.
-      --flag=VALUE           Value=true/false.
-      --bucket-type=VALUE    Value= int. Bucket Type. [설정없음 = 0, 단일버킷업로드, 스레드당
-                               버킷, 날짜당 폴더, Prefix, 현재시각 기준 생성]
-      --service-type=VALUE   Value=ServiceType. Replication, Lifecycle, Logging
-      --address=VALUE        Value=Ip
-      --port=VALUE           Value=Port
-      --all                  목록을 불러올때 모든 목록을 불러오도록 설정
-      --bulk                 1000개씩 묶어서 삭제할지 여부(--test-delete, --test-delete-
-                               version option)
-      --bypass               강제 삭제 모드
-      --quiet                삭제 실패한 목록만 전달 받는 모드
-      --multipart            테스트를 멀티파트로 업로드
-      --not-empty            업로드할 오브젝트의 내용물을 매번 생성하도록 지정.
-      --debug                디버그용 로그 출력.
-      --checksum             체크섬 모드 활성화
-      --checksum-type=VALUE  체크섬 타입: CRC32, CRC32C, CRC64NVME, SHA1, SHA256,
-                               None
-      --md5sum               MD5 체크섬 계산 및 전송
-  -r, --read=VALUE           Read=value. 읽기 비율
-  -w, --write=VALUE          Write=value. 쓰기 비율
-  -d, --delete=VALUE         Delete=value. 삭제 비율
-      --bucket-clear=VALUE    Value=버킷 이름. 버킷에 존재하는 모든 객체를 삭제. 버킷 보존.
-      --current-clear=VALUE   Value=버킷 이름. 버킷에 존재하는 모든 현재 버전 객체를 삭제. 버킷 보존.
-      --noncurrent-clear=VALUE
-                              Value=버킷 이름. 버킷에 존재하는 모든 이전 버전 객체를 삭제. 버킷 보존.
-      --marker-clear=VALUE    Value=버킷 이름. 버킷에 존재하는 모든 Delete Marker 삭제. 버킷 보존.
-      --test-access-ips      ip 접근제어 테스트
-      --test-replication     s3 복제 테스트
-      --test-list-object     ListObject 테스트
-      --test-range-copy      원본 객체를 Range로 읽어 다운로드 한뒤 멀티파트 업로드
-      --test-upload          AWS 상위레벨 API를 사용하여 업로드 테스트
-      --test-download        AWS 상위레벨 API를 사용하여 다운로드 테스트
-      --test-prepare         일정 갯수만큼 업로드. 이미 파일이 업로드 되어있다면 업로드 하지않음.
-      --test-prepare-dir     일정 갯수만큼 폴더(디렉터리 마커) 생성. 이미 존재하면 생성하지 않음.
-      --test-new-put         Prepare와 동일. 매 PutObject마다 새 S3Client 생성.
-      --test-put             PutObject 테스트
-      --test-head            Head 테스트
-      --test-get             GetObject 테스트. 테스트 전에 Prepare, put 등으로 테스트 환경을
-                               구성하고 진행하지 않으면 실패.
-      --test-get-v2          Sequential GetObject 테스트. 테스트 전에 Prepare, put 등으로
-                               테스트 환경을 구성하고 진행하지 않으면 실패.
-      --test-new-get         test-get-v2와 동일. 매 GetObject마다 새 S3Client 생성.
-      --test-get-v3          ListObject => GetObject 테스트. 테스트 전에 Prepare, put
-                               등으로 테스트 환경을 구성하고 진행하지 않으면 실패.
-      --test-get-all         Sequential GetObject 테스트. 테스트 전에 Prepare, put 등으로
-                               테스트 환경을 구성하고 진행하지 않으면 실패.
-      --test-delete          DeleteObject 테스트
-      --test-delete-v2       Prepare로 업로드한 오브젝트를 순차적으로 삭제하고 모두 삭제하면 종료하는 테스트.
-                               테스트 전에 Prepare, put 등으로 테스트 환경을 구성하고 진행하지 않으면 실패.
-      --test-new-del         test-delete-v2와 동일. 매 DeleteObject마다 새 S3Client 생성.
-      --test-delete-version  DeleteObjectVersion 테스트
-      --test-delete-directory
-                             ListObject를 이용하여 디렉토리를 삭제하는 테스트
-      --test-mix             PutObject, GetObject를 설정한 비율로 테스트 설정한 시간만큼 동작.
-                               GetObject는 업로드한 파일 목록 내에서 무작위로 실행.
-      --test-mix-v2          Read, Write를 설정한 갯수만큼 스레드를 생성하여 테스트. Prepare로 테스트
-                               환경을 구성하고 진행해야 함. GetObject는 업로드한 파일 목록 내에서 무작위로
-                               실행.
-      --test-new-mix         test-all과 동일. 매 Put/Get/Delete마다 새 S3Client 생성.
-      --test-put-get         PutObject, GetObject를 순차로 테스트.
-      --test-all             PutObject, GetObject, DeleteObject를 순차로 실행하는 테스트.
-      --test-full            모든 테스트를 순차로 실행하는 테스트.
-      --test-io              특정 폴더의 내용을 모두 업로드한뒤 다운로드하여 md5sum으로 비교하는 테스트.
-      --test-mover           ifsMover용 테스트.
-      --test-put-tag         PutObject시 Tag를 포함하여 업로드
-      --test-compare=VALUE   Value=true(Alt User)/false(Main User Only). 원본과 대상
-                               버킷의 모든 객체가 동일한지 비교.(default = true)
-      --test-find-tag=VALUE  test-put-tag에서 업로드한 Tag를 조회하는 테스트.
-      --test-multi-delete    단일 버킷, DeleteObject만 하는 테스트
-      --test-used-size       버킷의 UsedSize가 일치하는지 확인하는 테스트
-      --test-duplicate       중복 업로드 테스트
-      --test-multi-upload    동시 업로드 테스트
-      --test-directory-download
-                             폴더 다운로드 테스트
-      --test-file-list=VALUE value=File List Path. 파일목록을 읽어와서 멀티 다운로드 테스트
-      --test-range-read      단일 오브젝트를 Range 단위로 순차 읽기
-      --test-multipart-upload
-                             멀티파트업로드 테스트
-      --test-multipart-upload-v2
-                             멀티파트업로드 및 다운로드 테스트
-      --test-multi-system-list
-                             다중 시스템 업로드 테스트
-      --test-multi-system-upload
-                             다중 시스템 업로드 테스트
-      --test-multi-system-up-down
-                             다중 시스템 업로드, 다운로드 테스트
-      --test-multi-system-all
-                             다중 시스템 업로드, 다운로드, 삭제 테스트
-      --test-compare-lifecycle
-                             만료기한 확인
-      --test-aws             AWS Multi test
-      --target-path=VALUE    로컬 테스트 타겟 경로
-      --test-local-prepare   로컬 파일시스템 Prepare 테스트
-      --test-local-put       로컬 파일시스템 PutOnly 테스트
-      --test-local-get       로컬 파일시스템 랜덤 GetOnly 테스트
-      --test-local-get-v2    로컬 파일시스템 순차 GetOnly 테스트
-      --test-local-put-get   로컬 파일시스템 PutGet 테스트
-      --test-local-delete    로컬 파일시스템 Delete 테스트
-      --test-local-multipart-prepare
-                             로컬 파일시스템 멀티파트 Prepare 테스트
-      --test-local-multipart-put
-                             로컬 파일시스템 멀티파트 PutOnly 테스트
-      --test-local-multipart-get
-                             로컬 파일시스템 멀티파트 랜덤 GetOnly 테스트
-      --test-local-multipart-get-v2
-                             로컬 파일시스템 멀티파트 순차 GetOnly 테스트
-      --test-local-multipart-put-get
-                             로컬 파일시스템 멀티파트 PutGet 테스트
-```
+#### `ps3 object`: 객체 명령
+
+| 명령 | 설명 |
+| --- | --- |
+| `list` | 객체 목록 조회 |
+| `list-v2` | 객체 목록 조회(V2) |
+| `list-versions` | 객체 버전 목록 조회 |
+| `put` | 객체 업로드 |
+| `put-dir` | 폴더 업로드 |
+| `get` | 객체 다운로드 |
+| `head` | 객체 정보 조회 |
+| `copy` | 객체 복사 |
+| `delete` | 객체 삭제 |
+| `delete-many` | 여러 객체 삭제 (--file: 삭제 목록 JSON) |
+| `restore` | 객체 복원 |
+| `presign` | Presigned URL 생성(GET) |
+| `change-storage-class` | 객체의 스토리지 클래스 변경 |
+| `upload` | AWS 상위 API로 업로드 |
+| `download` | AWS 상위 API로 다운로드 |
+| `acl get` | 권한 조회 |
+| `acl put` | 권한 설정 (--acl 또는 --file) |
+| `tagging get` | 태그 조회 |
+| `tagging put` | 태그 설정 |
+| `tagging delete` | 태그 삭제 |
+| `legal-hold get` | Legal Hold 조회 |
+| `legal-hold put` | Legal Hold 설정(파일) |
+| `legal-hold on` | Legal Hold 켜기 |
+| `legal-hold off` | Legal Hold 끄기 |
+| `retention get` | 보존 설정 조회 |
+| `retention put` | 보존 설정 |
+
+#### `ps3 multipart`: 멀티파트 업로드 명령
+
+| 명령 | 설명 |
+| --- | --- |
+| `create` | 멀티파트 업로드 생성 |
+| `upload-part` | 파트 업로드 |
+| `upload-part-copy` | 파트 복사 |
+| `complete` | 멀티파트 업로드 완료 (--file: 파트 목록 JSON) |
+| `abort` | 멀티파트 업로드 중단 |
+| `list` | 멀티파트 업로드 목록 조회 |
+| `list-parts` | 파트 목록 조회 |
+| `upload` | create + upload-part + complete를 한 번에 |
+
+#### `ps3 backend`: S3backend 서비스 제어
+
+| 명령 | 설명 |
+| --- | --- |
+| `pause` | 서비스 일시정지 |
+| `resume` | 서비스 재개 |
+
+#### `ps3 test`: 성능·기능 테스트 (설정 파일 값을 옵션으로 덮어쓴다)
+
+| 명령 | 설명 |
+| --- | --- |
+| `prepare` | 정해진 수만큼 업로드(이미 있으면 건너뜀) |
+| `prepare-dir` | 정해진 수만큼 폴더(디렉터리 마커) 생성 |
+| `put` | PutObject 테스트 |
+| `new-put` | prepare와 같고 요청마다 새 클라이언트 생성 |
+| `head` | HeadObject 테스트 |
+| `get` | GetObject 랜덤 테스트 (먼저 prepare 필요) |
+| `get-v2` | GetObject 순차 테스트 (먼저 prepare 필요) |
+| `get-v3` | ListObjects 뒤 GetObject 테스트 |
+| `get-all` | GetObject 전체 순차 테스트 |
+| `new-get` | get-v2와 같고 요청마다 새 클라이언트 생성 |
+| `delete` | DeleteObject 테스트 |
+| `delete-v2` | prepare한 객체를 순차로 모두 삭제 |
+| `new-del` | delete-v2와 같고 요청마다 새 클라이언트 생성 |
+| `delete-version` | 버전 객체 삭제 테스트 |
+| `delete-directory` | ListObjects로 디렉터리 삭제 테스트 |
+| `mix` | Put·Get을 비율대로 정해진 시간 동안 |
+| `mix-v2` | 읽기·쓰기 스레드를 따로 두고 테스트 (먼저 prepare 필요) |
+| `new-mix` | all과 같고 요청마다 새 클라이언트 생성 |
+| `put-get` | Put, Get 순차 테스트 |
+| `all` | Put, Get, Delete 순차 테스트 |
+| `full` | 모든 테스트를 순서대로 |
+| `upload` | AWS 상위 API 업로드 테스트 |
+| `download` | AWS 상위 API 다운로드 테스트 |
+| `multipart-upload` | 멀티파트 업로드 테스트 |
+| `multipart-upload-v2` | 멀티파트 업로드·다운로드 테스트 |
+| `multi-upload` | 같은 객체 동시 업로드 테스트 |
+| `multi-delete` | 단일 버킷 DeleteObject 테스트 |
+| `duplicate` | 중복 업로드 테스트 |
+| `range-read` | 객체 하나를 Range로 순차 읽기 |
+| `range-copy` | 원본을 Range로 읽어 멀티파트로 업로드 |
+| `directory-download` | 폴더 다운로드 테스트 |
+| `file-list` | 파일 목록(--path)을 읽어 다운로드 테스트 |
+| `io` | 폴더를 올렸다 내려받아 md5로 비교 |
+| `put-tag` | 태그를 붙여 업로드 |
+| `find-tag` | put-tag로 올린 태그 조회 |
+| `compare` | 원본·대상 버킷의 객체가 같은지 비교 |
+| `list-object` | ListObjects 테스트 |
+| `used-size` | 버킷 UsedSize 확인 |
+| `lifecycle` | 수명 주기 만료 기한 확인 |
+| `access-ips` | IP 접근 제어 테스트 |
+| `replication` | 복제 테스트 |
+| `mover` | ifsMover용 테스트 |
+| `aws` | AWS 다중 테스트 |
+| `multi-system-list` | 다중 시스템 목록 테스트 |
+| `multi-system-upload` | 다중 시스템 업로드 테스트 |
+| `multi-system-up-down` | 다중 시스템 업로드·다운로드 테스트 |
+| `multi-system-all` | 다중 시스템 업로드·다운로드·삭제 테스트 |
+
+#### `ps3 local`: 로컬 파일시스템 테스트
+
+| 명령 | 설명 |
+| --- | --- |
+| `prepare` | Prepare |
+| `put` | Put |
+| `get` | 랜덤 Get |
+| `get-v2` | 순차 Get |
+| `put-get` | Put, Get |
+| `delete` | Delete |
+| `multipart-prepare` | 멀티파트 Prepare |
+| `multipart-put` | 멀티파트 Put |
+| `multipart-get` | 멀티파트 랜덤 Get |
+| `multipart-get-v2` | 멀티파트 순차 Get |
+| `multipart-put-get` | 멀티파트 Put, Get |
+
+#### `ps3 controller`·`ps3 worker`·`ps3 completion`
+
+| 명령 | 설명 |
+| --- | --- |
+| `controller [prepare\|put\|get\|delete\|mix]` | Worker에 테스트를 보내고 결과를 모은다. 테스트를 고르지 않으면 설정 파일의 테스트를 돌린다 |
+| `worker` | Worker HTTP 서버 실행 |
+| `completion <bash\|zsh\|fish\|powershell\|elvish>` | 셸 자동완성 스크립트 출력 |
 
 ## 이력과 회귀 테스트
 

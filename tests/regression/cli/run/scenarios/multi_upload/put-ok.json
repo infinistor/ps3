@@ -1,6 +1,7 @@
 {
   "args": [
-    "--test-multi-upload",
+    "test",
+    "multi-upload",
     "-b",
     "mu",
     "-k",

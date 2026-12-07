@@ -1,6 +1,7 @@
 {
   "args" : [
-    "--upload",
+    "object",
+    "upload",
     "-b",
     "bucket1"
   ]

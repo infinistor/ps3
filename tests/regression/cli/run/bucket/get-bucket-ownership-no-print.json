@@ -1,9 +1,12 @@
 {
   "args" : [
-    "--get-bucket-ownership-controls",
+    "bucket",
+    "ownership",
+    "get",
     "-b",
     "bucket1",
-    "--print=false"
+    "--print",
+    "false"
   ],
   "dump" : true,
   "routes" : [

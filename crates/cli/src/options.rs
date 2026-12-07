@@ -1,26 +1,14 @@
-//! TESTCore `Cli/*`: 명령행 옵션 모델(`CommandOptions`)과 Mono.Options 호환 파서.
-
-mod convert;
-mod definitions;
-mod help;
-mod parser;
+//! 명령행 값 모델(`CommandOptions`, TESTCore `Cli/CommandOptions.cs`).
 
 use ps3_config::EnumBucketTypes;
 use ps3_s3::ChecksumAlgorithm;
 
 use crate::menu::MenuList;
 
-pub use definitions::{Action, OPTIONS, OptionDef};
-pub use help::write_option_descriptions;
-pub use parser::{ParseResult, find_option, option_names, parse};
-
-/// 원본 `CommandOptions`. 문자열 속성은 `null`이 될 수 있어 `Option`으로 둔다.
+/// 명령행에서 받은 값. 명령마다 쓰는 값만 채워지고 나머지는 기본값이다([`crate::cli`]).
+/// `config_path`가 `None`이면 [`crate::bootstrap::default_config_path`]를 쓴다.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct CommandOptions {
-    pub help: bool,
-    pub worker: bool,
-    pub controller: bool,
-    pub version: bool,
     pub config_path: Option<String>,
     pub bucket_name: Option<String>,
     pub source: Option<String>,
@@ -96,11 +84,7 @@ pub struct CommandOptions {
 impl Default for CommandOptions {
     fn default() -> Self {
         Self {
-            help: false,
-            worker: false,
-            controller: false,
-            version: false,
-            config_path: Some("config.ini".to_string()),
+            config_path: None,
             bucket_name: None,
             source: None,
             target: None,
@@ -168,40 +152,6 @@ impl Default for CommandOptions {
             port: 5555,
             target_path: None,
             menu: MenuList::None,
-        }
-    }
-}
-
-/// 파싱 중 발생한 예외.
-#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
-pub enum ParseError {
-    /// Mono.Options `OptionException`. `option_name`은 원본 `OptionName`(묶음 오류는 `null`).
-    #[error("{message}")]
-    Option {
-        message: String,
-        option_name: Option<String>,
-    },
-    /// 옵션 동작에서 난 그 밖의 예외(원본은 잡지 않아 프로세스가 비정상 종료한다).
-    #[error("{message}")]
-    Unhandled {
-        dotnet_type: &'static str,
-        message: String,
-    },
-}
-
-impl ParseError {
-    /// .NET 예외 형식 이름.
-    pub fn dotnet_type(&self) -> &'static str {
-        match self {
-            Self::Option { .. } => "Mono.Options.OptionException",
-            Self::Unhandled { dotnet_type, .. } => dotnet_type,
-        }
-    }
-
-    pub(crate) fn option(message: String, option_name: impl Into<Option<String>>) -> Self {
-        Self::Option {
-            message,
-            option_name: option_name.into(),
         }
     }
 }

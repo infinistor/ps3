@@ -1,6 +1,7 @@
 {
   "args" : [
-    "--copy-object",
+    "object",
+    "copy",
     "-b",
     "dst",
     "-k",

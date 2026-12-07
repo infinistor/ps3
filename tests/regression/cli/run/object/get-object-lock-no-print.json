@@ -1,11 +1,12 @@
 {
   "args" : [
-    "--get-object-lock",
+    "bucket",
+    "object-lock",
+    "get",
     "-b",
     "bucket1",
-    "--print=false",
-    "-k",
-    "key9"
+    "--print",
+    "false"
   ],
   "routes" : [
     {

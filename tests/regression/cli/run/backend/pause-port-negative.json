@@ -1,7 +1,12 @@
 {
   "args" : [
-    "--pause=lifecycle",
-    "--address=127.0.0.1",
-    "--port=-5"
+    "backend",
+    "pause",
+    "--service-type",
+    "lifecycle",
+    "--address",
+    "127.0.0.1",
+    "--port",
+    "-5"
   ]
 }

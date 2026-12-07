@@ -1,9 +1,12 @@
 {
   "args": [
-    "--test-io",
+    "test",
+    "io",
     "-b",
     "io",
-    "--source=nodir",
-    "--target=dl/"
+    "--source",
+    "nodir",
+    "--target",
+    "dl/"
   ]
 }

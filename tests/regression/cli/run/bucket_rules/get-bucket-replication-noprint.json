@@ -1,9 +1,12 @@
 {
   "args" : [
-    "--get-bucket-replication",
+    "bucket",
+    "replication",
+    "get",
     "-b",
     "bucket1",
-    "--print=false"
+    "--print",
+    "false"
   ],
   "routes" : [
     {

@@ -1,13 +1,14 @@
 {
    "args" : [
-      "--clear=false",
-      "--prefix",
-      "pre",
-      "--thread",
-      "4",
-      "--max-keys",
-      "7"
-   ],
+    "bucket",
+    "clear-all",
+    "--prefix",
+    "pre",
+    "--thread",
+    "4",
+    "--max-keys",
+    "7"
+  ],
    "routes" : [
       {
          "contains" : "GET /?",

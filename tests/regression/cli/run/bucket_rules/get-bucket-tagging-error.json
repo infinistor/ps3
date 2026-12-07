@@ -1,6 +1,8 @@
 {
   "args" : [
-    "--get-bucket-tagging",
+    "bucket",
+    "tagging",
+    "get",
     "-b",
     "bucket1"
   ],

@@ -1,9 +1,12 @@
 {
   "args" : [
-    "--get-bucket-tagging",
+    "bucket",
+    "tagging",
+    "get",
     "-b",
     "bucket1",
-    "--print=false"
+    "--print",
+    "false"
   ],
   "routes" : [
     {

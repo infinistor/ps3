@@ -1,7 +1,10 @@
 {
    "args" : [
-      "--marker-clear=bucket1"
-   ],
+    "bucket",
+    "clear-markers",
+    "-b",
+    "bucket1"
+  ],
    "routes" : [
       {
          "contains" : "key-marker=b.log",

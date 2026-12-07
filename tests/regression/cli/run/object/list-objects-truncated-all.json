@@ -1,12 +1,13 @@
 {
    "args" : [
-      "--list-objects",
-      "-b",
-      "bucket1",
-      "--max-keys",
-      "2",
-      "--all"
-   ],
+    "object",
+    "list",
+    "-b",
+    "bucket1",
+    "--max-keys",
+    "2",
+    "--all"
+  ],
    "routes" : [
       {
          "contains" : "marker=b.txt",

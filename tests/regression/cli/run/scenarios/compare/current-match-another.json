@@ -1,6 +1,7 @@
 {
   "args": [
-    "--test-compare=true"
+    "test",
+    "compare"
   ],
   "routes": [
     {

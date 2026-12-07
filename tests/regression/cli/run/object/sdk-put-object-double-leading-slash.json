@@ -1,6 +1,15 @@
 {
   "dump" : true,
-  "args" : [ "--put-object", "-b", "bucket1", "-k", "//a.txt", "--body", "abc" ],
+  "args" : [
+    "object",
+    "put",
+    "-b",
+    "bucket1",
+    "-k",
+    "//a.txt",
+    "--body",
+    "abc"
+  ],
   "routes" : [
     { "contains" : "PUT", "status" : 200, "responseBody" : "", "responseHeaders" : { "ETag" : "\"e\"" } }
   ]

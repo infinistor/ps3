@@ -1,6 +1,8 @@
 {
   "args" : [
-    "--delete-bucket-tagindex",
+    "bucket",
+    "tag-index",
+    "delete",
     "-b",
     "bucket1"
   ],

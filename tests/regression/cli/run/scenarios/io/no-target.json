@@ -1,9 +1,11 @@
 {
   "args": [
-    "--test-io",
+    "test",
+    "io",
     "-b",
     "io",
-    "--source=srcdir"
+    "--source",
+    "srcdir"
   ],
   "files": {
     "srcdir/sub/b.txt": "BBBB",

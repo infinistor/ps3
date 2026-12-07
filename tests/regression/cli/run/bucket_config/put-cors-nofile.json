@@ -1,6 +1,8 @@
 {
   "args" : [
-    "--put-bucket-cors",
+    "bucket",
+    "cors",
+    "put",
     "-b",
     "bucket1"
   ],

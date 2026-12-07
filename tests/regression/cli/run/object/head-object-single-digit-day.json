@@ -1,5 +1,12 @@
 {
-  "args": ["--head-object", "-b", "bucket1", "-k", "key1"],
+  "args": [
+    "object",
+    "head",
+    "-b",
+    "bucket1",
+    "-k",
+    "key1"
+  ],
   "dump": true,
   "routes": [
     {

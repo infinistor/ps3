@@ -1,10 +1,13 @@
 {
-  "exitCode": 0,
+  "exitCode": 2,
   "requests": [],
-  "stderr": [],
-  "stdout": [
-    "INFO  <TIME> : Main start",
-    "--date 보관 만료 날짜를 입력해야 합니다.",
-    "INFO  <TIME> : Main complete time = <N>ms"
-  ]
+  "stderr": [
+    "error: the following required arguments were not provided:",
+    "  --date <DATE>",
+    "",
+    "Usage: ps3 object retention put --key <KEY> --date <DATE> --bucket <NAME>",
+    "",
+    "For more information, try '--help'."
+  ],
+  "stdout": []
 }

@@ -1,5 +1,6 @@
 {
   "args": [
-    "--test-range-copy"
+    "test",
+    "range-copy"
   ]
 }

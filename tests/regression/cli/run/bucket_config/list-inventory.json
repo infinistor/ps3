@@ -1,6 +1,8 @@
 {
   "args" : [
-    "--list-bucket-inventory",
+    "bucket",
+    "inventory",
+    "list",
     "-b",
     "bucket1"
   ],

@@ -1,13 +1,15 @@
 {
   "args" : [
-    "--put-object",
+    "object",
+    "put",
     "-b",
     "bucket1",
     "-k",
     "key1",
     "--body",
     "x",
-    "--print=false"
+    "--print",
+    "false"
   ],
   "default" : {
     "responseHeaders" : {

@@ -108,7 +108,6 @@
     "w1: Controller의 [Main User] 설정이 필요합니다. S3 접속 설정 오류: URL, AccessKey, SecretKey를 확인하세요."
   ],
   "stdout": [
-    "INFO  <TIME> : Main start",
     "INFO  <TIME> : ",
     "[WRITE TEST FINAL RESULTS]",
     "Worker Count    :       0/1",

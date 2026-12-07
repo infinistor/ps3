@@ -1,6 +1,8 @@
 {
   "args" : [
-    "--put-object-acl",
+    "object",
+    "acl",
+    "put",
     "-b",
     "bucket1",
     "-k",

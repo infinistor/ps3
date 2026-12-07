@@ -1,6 +1,8 @@
 {
   "args" : [
-    "--get-bucket-replication",
+    "bucket",
+    "replication",
+    "get",
     "-b",
     "bucket1"
   ],

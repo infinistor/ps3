@@ -1,6 +1,8 @@
 {
   "args" : [
-    "--get-bucket-policy-status",
+    "bucket",
+    "policy",
+    "status",
     "-b",
     "bucket1"
   ],

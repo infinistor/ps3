@@ -1,7 +1,12 @@
 {
   "args" : [
-    "--resume=replication",
-    "--address=127.0.0.1",
-    "--port=0"
+    "backend",
+    "resume",
+    "--service-type",
+    "replication",
+    "--address",
+    "127.0.0.1",
+    "--port",
+    "0"
   ]
 }

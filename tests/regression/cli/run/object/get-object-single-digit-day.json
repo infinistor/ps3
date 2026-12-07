@@ -1,5 +1,14 @@
 {
-  "args": ["--get-object", "-b", "bucket1", "-k", "key1", "-f", "out.txt"],
+  "args": [
+    "object",
+    "get",
+    "-b",
+    "bucket1",
+    "-k",
+    "key1",
+    "-f",
+    "out.txt"
+  ],
   "outputs": ["out.txt"],
   "routes": [
     {

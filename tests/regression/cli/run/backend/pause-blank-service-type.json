@@ -1,6 +1,10 @@
 {
   "args" : [
-    "--pause= ",
-    "--address=127.0.0.1"
+    "backend",
+    "pause",
+    "--service-type",
+    " ",
+    "--address",
+    "127.0.0.1"
   ]
 }

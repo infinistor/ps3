@@ -1,6 +1,7 @@
 {
   "args" : [
-    "--upload-part-copy",
+    "multipart",
+    "upload-part-copy",
     "-b",
     "bucket1",
     "-k",

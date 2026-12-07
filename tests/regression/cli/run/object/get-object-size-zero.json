@@ -1,6 +1,7 @@
 {
   "args" : [
-    "--get-object",
+    "object",
+    "get",
     "-b",
     "bucket1",
     "-k",

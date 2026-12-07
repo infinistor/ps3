@@ -1,6 +1,7 @@
 {
   "args": [
-    "--manual-upload",
+    "multipart",
+    "upload",
     "-b",
     "mp",
     "-k",

@@ -1,6 +1,7 @@
 {
   "args" : [
-    "--abort-multipart-upload",
+    "multipart",
+    "abort",
     "-b",
     "bucket1",
     "--upload-id",

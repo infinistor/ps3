@@ -37,6 +37,8 @@ mod read;
 mod settings;
 mod write;
 
+pub(super) use help::text as help_text;
+
 use super::input::blank;
 use ps3_s3::S3Error;
 
@@ -144,10 +146,6 @@ fn rejected(ctx: &CommandContext, checks: &[Check]) -> bool {
 pub(super) async fn run(ctx: &mut CommandContext, menu: MenuList) -> CommandResult {
     use Check::*;
     use MenuList::*;
-    if ctx.options.help {
-        println!("{}", help::text(menu));
-        return Ok(0);
-    }
     let ctx = &*ctx;
     let checks: &[Check] = match menu {
         CopyObject => &[Bucket, Key, SourceKey],

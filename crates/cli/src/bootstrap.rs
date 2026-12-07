@@ -1,10 +1,27 @@
 //! TESTCore `Util/ConfigBootstrapper.cs`: 설정 파일을 읽고 명령행 값으로 덮어쓴다.
 
+use std::path::Path;
+
 use ps3_common::to_dotnet_json;
 use ps3_config::{Config, EnumBucketTypes};
 use tracing::info;
 
 use crate::options::CommandOptions;
+
+/// 현재 폴더의 설정 파일.
+pub const LOCAL_CONFIG: &str = "config.ini";
+/// RPM으로 설치했을 때의 설정 파일.
+pub const SYSTEM_CONFIG: &str = "/etc/ps3/config.ini";
+
+/// `--config`를 주지 않았을 때 쓸 설정 파일: 현재 폴더의 `config.ini`, 없으면 `/etc/ps3/config.ini`(있을 때).
+pub fn default_config_path() -> String {
+    if !Path::new(LOCAL_CONFIG).exists() && Path::new(SYSTEM_CONFIG).exists() {
+        SYSTEM_CONFIG
+    } else {
+        LOCAL_CONFIG
+    }
+    .to_string()
+}
 
 /// 원본 `ConfigBootstrapper.Load`. 실패하면 `None`(원본은 `(null, false)`).
 /// 버킷 이름을 주지 않았으면 설정의 버킷 이름을 `options`에 채운다.

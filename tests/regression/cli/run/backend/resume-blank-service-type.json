@@ -1,6 +1,10 @@
 {
   "args" : [
-    "--resume= ",
-    "--address=127.0.0.1"
+    "backend",
+    "resume",
+    "--service-type",
+    " ",
+    "--address",
+    "127.0.0.1"
   ]
 }

@@ -1,6 +1,8 @@
 {
   "args" : [
-    "--delete-bucket-analytics",
+    "bucket",
+    "analytics",
+    "delete",
     "-b",
     "bucket1",
     "--id",

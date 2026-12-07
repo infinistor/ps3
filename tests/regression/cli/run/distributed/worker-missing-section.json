@@ -1,5 +1,5 @@
 {
   "args": [
-    "--worker"
+    "worker"
   ]
 }

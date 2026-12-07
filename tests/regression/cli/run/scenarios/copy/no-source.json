@@ -1,6 +1,7 @@
 {
   "args": [
-    "--test-range-copy",
+    "test",
+    "range-copy",
     "-b",
     "tgtb",
     "--key",

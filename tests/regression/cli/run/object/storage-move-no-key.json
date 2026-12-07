@@ -1,6 +1,7 @@
 {
   "args" : [
-    "--storage-move",
+    "object",
+    "change-storage-class",
     "-b",
     "bucket1"
   ]

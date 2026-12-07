@@ -1,7 +1,10 @@
 {
    "args" : [
-      "--current-clear=bucket1"
-   ],
+    "bucket",
+    "clear-current",
+    "-b",
+    "bucket1"
+  ],
    "routes" : [
       {
          "contains" : "marker=b.log",

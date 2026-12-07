@@ -1,6 +1,10 @@
 {
   "args" : [
-    "--pause=replication",
-    "--address= "
+    "backend",
+    "pause",
+    "--service-type",
+    "replication",
+    "--address",
+    " "
   ]
 }

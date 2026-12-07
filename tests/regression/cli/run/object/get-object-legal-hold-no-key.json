@@ -1,6 +1,8 @@
 {
   "args" : [
-    "--get-object-legal-hold",
+    "object",
+    "legal-hold",
+    "get",
     "-b",
     "bucket1"
   ]

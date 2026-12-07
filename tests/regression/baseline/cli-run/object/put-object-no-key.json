@@ -1,10 +1,13 @@
 {
-  "exitCode": -1,
+  "exitCode": 2,
   "requests": [],
-  "stderr": [],
-  "stdout": [
-    "INFO  <TIME> : Main start",
-    "INFO  <TIME> : PutObject Start",
-    "ERROR <TIME> : System.ArgumentException: Key is a required property and must be set before making this call. (Parameter 'PutObjectRequest.Key')"
-  ]
+  "stderr": [
+    "error: the following required arguments were not provided:",
+    "  --key <KEY>",
+    "",
+    "Usage: ps3 object put --key <KEY> --bucket <NAME> --body <TEXT>",
+    "",
+    "For more information, try '--help'."
+  ],
+  "stdout": []
 }

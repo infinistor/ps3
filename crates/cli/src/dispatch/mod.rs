@@ -95,15 +95,110 @@ pub fn is_ported(menu: MenuList) -> bool {
         .any(|ported| ported.contains(&menu))
 }
 
+/// 메뉴의 옛 사용법 문자열(옵션 줄 포함). 디스패처에 없는 메뉴는 `None`.
+fn help_text(menu: MenuList) -> Option<String> {
+    use MenuList::*;
+    match menu {
+        CreateBucket
+        | DeleteBucket
+        | HeadBucket
+        | ListBuckets
+        | ListDirectoryBuckets
+        | GetBucketLocation
+        | GetBucketVersioning
+        | PutBucketVersioning
+        | GetBucketOwnershipControls
+        | PutBucketOwnershipControls
+        | DeleteBucketOwnershipControls => bucket::help_text(menu),
+        GetBucketAcl | PutBucketAcl | GetObjectAcl | PutObjectAcl => acl::help_text(menu),
+        AbortMultipartUpload
+        | CompleteMultipartUpload
+        | CreateMultipartUpload
+        | ListMultipartUploads
+        | ListParts
+        | UploadPart
+        | UploadPartCopy => multipart::help_text(menu),
+        GetBucketAnalytics
+        | PutBucketAnalytics
+        | DeleteBucketAnalytics
+        | ListBucketAnalytics
+        | GetBucketCors
+        | PutBucketCors
+        | DeleteBucketCors
+        | GetBucketEncryption
+        | PutBucketEncryption
+        | DeleteBucketEncryption
+        | GetBucketInventory
+        | PutBucketInventory
+        | DeleteBucketInventory
+        | ListBucketInventory
+        | GetBucketMetrics
+        | PutBucketMetrics
+        | DeleteBucketMetrics
+        | ListBucketMetrics
+        | GetBucketLogging
+        | PutBucketLogging
+        | GetBucketNotification
+        | PutBucketNotification
+        | GetBucketWebsite
+        | PutBucketWebsite
+        | DeleteBucketWebsite => bucket_config::help_text(menu),
+        GetPublicAccessBlock
+        | PutPublicAccessBlock
+        | DeletePublicAccessBlock
+        | GetBucketPolicy
+        | PutBucketPolicy
+        | DeleteBucketPolicy
+        | GetBucketPolicyStatus
+        | GetBucketTagging
+        | PutBucketTagging
+        | DeleteBucketTagging
+        | GetBucketLifecycle
+        | PutBucketLifecycle
+        | DeleteBucketLifecycle
+        | GetBucketReplication
+        | PutBucketReplication
+        | DeleteBucketReplication => Some(bucket_rules::help_text(menu)),
+        CopyObject | DeleteObject | DeleteObjects | DeleteObjectTagging | GetObject
+        | GetObjectLegalHold | GetObjectLock | GetObjectRetention | GetObjectTagging
+        | GetPresignedUrl | HeadObject | RestoreObject | ListObjects | ListObjectsV2
+        | ListObjectVersions | PutObject | PutObjects | PutObjectLegalHold | PutObjectLock
+        | PutObjectRetention | PutObjectTagging | StorageMove => Some(object::help_text(menu)),
+        DeleteBucketTagIndex | GetBucketTagIndex | ListBucketTagSearch | PutBucketTagIndex => {
+            Some(ksan::help_text(menu))
+        }
+        SetObjectLock | DelObjectLock | Encryption | Upload | Download | Clear | BucketClear
+        | CurrentClear | NoncurrentClear | MarkerClear => Some(util::help_text(menu)),
+        None | S3backendPause | S3backendResume => Option::None,
+        _ => tests::help_text(menu),
+    }
+}
+
+/// `ps3 <명령> --help` 끝에 붙일 설명: 옛 사용법 문자열에서 옵션 줄(`--bucket ...`)을 빼고 남은
+/// 설정 파일 항목 설명과 JSON 예제. 남는 것이 없으면 `None`.
+pub fn help_notes(menu: MenuList) -> Option<String> {
+    let text = help_text(menu)?;
+    let is_option_line = |line: &str| {
+        let line = line.trim_start().trim_start_matches('[');
+        line.strip_prefix("--")
+            .and_then(|rest| rest.chars().next())
+            .is_some_and(|c| c.is_ascii_lowercase())
+    };
+    let notes = text
+        .lines()
+        .filter(|line| !is_option_line(line))
+        .collect::<Vec<_>>()
+        .join("\n");
+    let notes = notes.trim_matches('\n');
+    (!notes.trim().is_empty()).then(|| notes.to_string())
+}
+
 /// 원본 `CommandDispatcher.Execute`.
 pub async fn execute(ctx: &mut CommandContext) -> CommandResult {
     use MenuList::*;
     let menu = ctx.options.menu;
     match menu {
-        None => {
-            print!("{}", crate::options::write_option_descriptions());
-            Ok(0)
-        }
+        None => Ok(0),
         CreateBucket
         | DeleteBucket
         | HeadBucket

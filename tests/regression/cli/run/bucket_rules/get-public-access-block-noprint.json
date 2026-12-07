@@ -1,9 +1,12 @@
 {
   "args" : [
-    "--get-public-access-block",
+    "bucket",
+    "public-access-block",
+    "get",
     "-b",
     "bucket1",
-    "--print=false"
+    "--print",
+    "false"
   ],
   "routes" : [
     {

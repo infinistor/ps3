@@ -1,11 +1,14 @@
 {
   "args" : [
-    "--get-object-acl",
+    "object",
+    "acl",
+    "get",
     "-b",
     "bucket1",
     "-k",
     "key1",
-    "--print=false"
+    "--print",
+    "false"
   ],
   "dump" : true,
   "routes" : [

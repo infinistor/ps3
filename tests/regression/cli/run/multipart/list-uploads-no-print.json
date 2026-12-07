@@ -1,9 +1,11 @@
 {
   "args" : [
-    "--list-multipart-uploads",
+    "multipart",
+    "list",
     "-b",
     "bucket1",
-    "--print=false"
+    "--print",
+    "false"
   ],
   "routes" : [
     {

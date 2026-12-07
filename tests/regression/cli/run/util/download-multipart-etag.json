@@ -1,13 +1,14 @@
 {
    "args" : [
-      "--download",
-      "-b",
-      "bucket1",
-      "-k",
-      "obj.txt",
-      "-f",
-      "out.txt"
-   ],
+    "object",
+    "download",
+    "-b",
+    "bucket1",
+    "-k",
+    "obj.txt",
+    "-f",
+    "out.txt"
+  ],
    "routes" : [
       {
          "contains" : "GET /bucket1/obj.txt",

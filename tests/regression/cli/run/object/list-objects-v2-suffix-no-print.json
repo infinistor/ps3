@@ -1,11 +1,13 @@
 {
   "args" : [
-    "--list-objects-v2",
+    "object",
+    "list-v2",
     "-b",
     "bucket1",
     "--suffix",
     "log",
-    "--print=false"
+    "--print",
+    "false"
   ],
   "routes" : [
     {

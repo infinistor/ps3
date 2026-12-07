@@ -1,6 +1,8 @@
 {
   "args" : [
-    "--delete-bucket-replication",
+    "bucket",
+    "replication",
+    "delete",
     "-b",
     "bucket1"
   ],

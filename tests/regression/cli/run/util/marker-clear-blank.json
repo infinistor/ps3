@@ -1,6 +1,9 @@
 {
    "args" : [
-      "--marker-clear="
-   ],
+    "bucket",
+    "clear-markers",
+    "-b",
+    ""
+  ],
    "unordered" : true
 }

@@ -1,9 +1,10 @@
 {
    "args" : [
-      "--clear=false",
-      "--max-keys",
-      "2"
-   ],
+    "bucket",
+    "clear-all",
+    "--max-keys",
+    "2"
+  ],
    "routes" : [
       {
          "contains" : "GET /?",

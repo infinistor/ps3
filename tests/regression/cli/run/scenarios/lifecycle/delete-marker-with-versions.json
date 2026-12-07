@@ -1,6 +1,7 @@
 {
   "args": [
-    "--test-compare-lifecycle",
+    "test",
+    "lifecycle",
     "-b",
     "bkt"
   ],

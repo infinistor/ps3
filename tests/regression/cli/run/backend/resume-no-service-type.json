@@ -1,5 +1,8 @@
 {
   "args" : [
-    "--resume="
+    "backend",
+    "resume",
+    "--service-type",
+    ""
   ]
 }

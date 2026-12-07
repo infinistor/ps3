@@ -1,6 +1,7 @@
 {
   "args" : [
-    "--create-bucket",
+    "bucket",
+    "create",
     "-b",
     "bucket1",
     "--acl",

@@ -1,3 +1,6 @@
 {
-  "args": ["--test-local-put"]
+  "args": [
+    "local",
+    "put"
+  ]
 }

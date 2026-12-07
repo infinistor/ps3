@@ -1,6 +1,8 @@
 {
   "args" : [
-    "--get-bucket-encryption",
+    "bucket",
+    "encryption",
+    "get",
     "-b",
     "bucket1"
   ],

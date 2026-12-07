@@ -1,9 +1,10 @@
 {
    "args" : [
-      "--delete-objects",
-      "-b",
-      "bucket1",
-      "-f",
-      "missing.json"
-   ]
+    "object",
+    "delete-many",
+    "-b",
+    "bucket1",
+    "-f",
+    "missing.json"
+  ]
 }

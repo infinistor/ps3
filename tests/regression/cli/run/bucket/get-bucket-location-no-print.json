@@ -1,9 +1,11 @@
 {
   "args" : [
-    "--get-bucket-location",
+    "bucket",
+    "location",
     "-b",
     "bucket1",
-    "--print=false"
+    "--print",
+    "false"
   ],
   "dump" : true,
   "routes" : [

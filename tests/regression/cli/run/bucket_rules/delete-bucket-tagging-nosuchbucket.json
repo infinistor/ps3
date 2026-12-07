@@ -1,6 +1,8 @@
 {
   "args" : [
-    "--delete-bucket-tagging",
+    "bucket",
+    "tagging",
+    "delete",
     "-b",
     "bucket1"
   ],

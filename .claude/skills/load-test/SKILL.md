@@ -28,7 +28,7 @@ bash $RUN abort   <RUN_ID>
 |---|---|---|
 | servers | 모니터링할 서버 목록 (ssh 별칭, IP, user@host. 여러 개는 쉼표로 구분) | O |
 | clients | ps3를 실행할 클라이언트 목록 | O |
-| type | prepare, put, get, delete, mix, all 등 (`--test-<type>`) | O |
+| type | prepare, put, get, delete, mix, all 등 (`ps3 test <type>`) | O |
 | size | 파일 크기 (4K, 1M, 1G) | O |
 | thread | 클라이언트 1대당 스레드 수 | O |
 | prefix | ObjectPrefix | O |

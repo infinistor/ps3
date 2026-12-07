@@ -1,6 +1,8 @@
 {
   "args" : [
-    "--put-bucket-tagindex",
+    "bucket",
+    "tag-index",
+    "put",
     "-b",
     "bucket1"
   ],

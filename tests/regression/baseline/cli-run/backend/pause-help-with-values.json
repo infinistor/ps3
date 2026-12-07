@@ -3,10 +3,24 @@
   "requests": [],
   "stderr": [],
   "stdout": [
-    "INFO  <TIME> : Main start",
-    "--pause",
-    "\t--service-type <replication, lifecycle>",
-    "\t--address <string>",
-    "\t--port <int>"
+    "서비스 일시정지",
+    "",
+    "사용법: ps3 backend pause [OPTIONS] --service-type <TYPE> --address <IP>",
+    "",
+    "옵션:",
+    "      --service-type <TYPE>  서비스 종류 (Replication, Lifecycle, Logging)",
+    "      --address <IP>         서비스 주소",
+    "      --port <N>             서비스 포트 [기본: 5555]",
+    "      --print <BOOL>         결과 출력 여부 [기본: true] [possible values: true, false]",
+    "",
+    "공통 옵션:",
+    "  -h, --help              도움말 출력",
+    "  -c, --config <PATH>     설정 파일 경로 [기본: ./config.ini, 없으면 /etc/ps3/config.ini]",
+    "      --user <NAME>       config.ini의 이 사용자를 MainUser로 쓴다",
+    "      --url <URL>         MainUser의 URL을 바꾼다",
+    "      --access-key <KEY>  MainUser의 Access Key를 바꾼다",
+    "      --secret-key <KEY>  MainUser의 Secret Key를 바꾼다",
+    "      --admin             관리자 모드",
+    "      --debug             디버그 로그 출력"
   ]
 }

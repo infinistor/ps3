@@ -1,11 +1,13 @@
 {
    "args" : [
-      "--put-bucket-lifecycle",
-      "-b",
-      "bucket1",
-      "-f",
-      "in.json"
-   ],
+    "bucket",
+    "lifecycle",
+    "put",
+    "-b",
+    "bucket1",
+    "-f",
+    "in.json"
+  ],
    "files" : {
       "in.json" : "{\"Rules\":[{\"Id\":\"rule1\",\"Expiration\":{\"Days\":30},\"Filter\":{\"Prefix\":\"logs/\"}}]}"
    },

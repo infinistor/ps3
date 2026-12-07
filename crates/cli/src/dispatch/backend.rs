@@ -27,25 +27,12 @@ use crate::usage;
 pub(super) const PORTED: &[MenuList] = &[MenuList::S3backendPause, MenuList::S3backendResume];
 
 pub(super) async fn run(ctx: &mut CommandContext, menu: MenuList) -> CommandResult {
-    let (flag, name) = match menu {
-        MenuList::S3backendPause => (usage::BACKEND_PAUSE, "S3backendPause"),
-        MenuList::S3backendResume => (usage::BACKEND_RESUME, "S3backendResume"),
+    let name = match menu {
+        MenuList::S3backendPause => "S3backendPause",
+        MenuList::S3backendResume => "S3backendResume",
         _ => return not_ported(menu),
     };
     let options = &ctx.options;
-    if options.help {
-        println!(
-            "{}",
-            [
-                usage::main_flag(flag, ""),
-                usage::sub_flag(usage::SERVICE_TYPE, "replication, lifecycle", ""),
-                usage::sub_flag(usage::ADDRESS, "string", ""),
-                usage::sub_flag(usage::PORT, "int", ""),
-            ]
-            .concat()
-        );
-        return Ok(0);
-    }
     if blank(&options.service_type) {
         println!("{}", usage::ERROR_SERVICE_TYPE);
         return Ok(0);

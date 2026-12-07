@@ -1,6 +1,8 @@
 {
   "args" : [
-    "--set-sse-s3=false",
+    "bucket",
+    "encryption",
+    "disable-sse-s3",
     "-b",
     "bucket1"
   ],

@@ -1,9 +1,12 @@
 {
    "args" : [
-      "--bucket-clear=bucket1",
-      "--max-keys",
-      "3"
-   ],
+    "bucket",
+    "clear",
+    "-b",
+    "bucket1",
+    "--max-keys",
+    "3"
+  ],
    "routes" : [
       {
          "contains" : "?versions",

@@ -1,9 +1,13 @@
 {
-  "exitCode": -1,
+  "exitCode": 2,
   "requests": [],
-  "stderr": [],
-  "stdout": [
-    "INFO  <TIME> : Main start",
-    "ERROR <TIME> : System.Text.Json.JsonException: The JSON value could not be converted to System.Boolean. Path: $.IsEnabled | LineNumber: 0 | BytePositionInLine: 19."
-  ]
+  "stderr": [
+    "error: the following required arguments were not provided:",
+    "  --id <ID>",
+    "",
+    "Usage: ps3 bucket inventory put --id <ID> --file <PATH> --bucket <NAME>",
+    "",
+    "For more information, try '--help'."
+  ],
+  "stdout": []
 }

@@ -1,10 +1,13 @@
 {
-  "exitCode": -1,
+  "exitCode": 2,
   "requests": [],
-  "stderr": [],
-  "stdout": [
-    "INFO  <TIME> : Main start",
-    "INFO  <TIME> : ListBucketTagSearch Start",
-    "ERROR <TIME> : System.ArgumentException: 검색할 태그가 존재하지 않습니다."
-  ]
+  "stderr": [
+    "error: the following required arguments were not provided:",
+    "  --tag <TAG>",
+    "",
+    "Usage: ps3 bucket tag-index search --tag <TAG> --bucket <NAME>",
+    "",
+    "For more information, try '--help'."
+  ],
+  "stdout": []
 }

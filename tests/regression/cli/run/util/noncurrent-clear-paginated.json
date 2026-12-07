@@ -1,7 +1,10 @@
 {
    "args" : [
-      "--noncurrent-clear=bucket1"
-   ],
+    "bucket",
+    "clear-noncurrent",
+    "-b",
+    "bucket1"
+  ],
    "routes" : [
       {
          "contains" : "key-marker=b.log",

@@ -1,9 +1,12 @@
 {
   "args" : [
-    "--get-bucket-acl",
+    "bucket",
+    "acl",
+    "get",
     "-b",
     "bucket1",
-    "--print=false"
+    "--print",
+    "false"
   ],
   "dump" : true,
   "routes" : [

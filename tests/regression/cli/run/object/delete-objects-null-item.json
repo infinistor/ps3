@@ -1,6 +1,7 @@
 {
   "args" : [
-    "--delete-objects",
+    "object",
+    "delete-many",
     "-b",
     "bucket1",
     "-f",

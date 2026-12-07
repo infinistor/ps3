@@ -1,6 +1,7 @@
 {
   "args" : [
-    "--restore-object",
+    "object",
+    "restore",
     "-b",
     "bucket1"
   ]

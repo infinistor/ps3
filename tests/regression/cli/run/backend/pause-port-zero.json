@@ -1,7 +1,12 @@
 {
   "args" : [
-    "--pause=replication",
-    "--address=127.0.0.1",
-    "--port=0"
+    "backend",
+    "pause",
+    "--service-type",
+    "replication",
+    "--address",
+    "127.0.0.1",
+    "--port",
+    "0"
   ]
 }

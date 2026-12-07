@@ -1,6 +1,7 @@
 {
   "args" : [
-    "--list-objects",
+    "object",
+    "list",
     "-b",
     "bucket1"
   ],

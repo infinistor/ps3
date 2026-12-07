@@ -108,7 +108,6 @@
     "w1: Worker의 lease 상한을 확인하세요."
   ],
   "stdout": [
-    "INFO  <TIME> : Main start",
     "INFO  <TIME> : ",
     "[WRITE TEST FINAL RESULTS]",
     "Worker Count    :       0/1",

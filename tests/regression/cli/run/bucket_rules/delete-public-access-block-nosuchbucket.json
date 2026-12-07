@@ -1,6 +1,8 @@
 {
   "args" : [
-    "--delete-public-access-block",
+    "bucket",
+    "public-access-block",
+    "delete",
     "-b",
     "bucket1"
   ],

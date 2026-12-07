@@ -1,22 +1,13 @@
 {
-  "exitCode": 0,
-  "requests": [
-    {
-      "body": "<InventoryConfiguration><Destination><S3BucketDestination><Bucket>b</Bucket><Format>CSV</Format></S3BucketDestination></Destination><Id>inv6</Id><IsEnabled>true</IsEnabled><OptionalFields><Field></Field></OptionalFields><Schedule><Frequency>Daily</Frequency></Schedule></InventoryConfiguration>",
-      "headers": [],
-      "method": "PUT",
-      "path": "/bucket1/",
-      "query": [
-        "id=inv6",
-        "inventory"
-      ]
-    }
+  "exitCode": 2,
+  "requests": [],
+  "stderr": [
+    "error: the following required arguments were not provided:",
+    "  --id <ID>",
+    "",
+    "Usage: ps3 bucket inventory put --id <ID> --file <PATH> --bucket <NAME>",
+    "",
+    "For more information, try '--help'."
   ],
-  "stderr": [],
-  "stdout": [
-    "INFO  <TIME> : Main start",
-    "INFO  <TIME> : PutBucketInventory Start",
-    "INFO  <TIME> : bucket1 Put Bucket Inventory! complete time = <N>ms",
-    "INFO  <TIME> : Main complete time = <N>ms"
-  ]
+  "stdout": []
 }

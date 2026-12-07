@@ -1,6 +1,8 @@
 {
   "args" : [
-    "--get-bucket-notification",
+    "bucket",
+    "notification",
+    "get",
     "-b",
     "bucket1"
   ],

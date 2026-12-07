@@ -1,6 +1,8 @@
 {
   "args" : [
-    "--put-public-access-block",
+    "bucket",
+    "public-access-block",
+    "put",
     "-f",
     "in.json"
   ],

@@ -1,18 +1,13 @@
 {
-  "exitCode": -1,
-  "requests": [
-    {
-      "body": null,
-      "headers": [],
-      "method": "HEAD",
-      "path": "/srcb/a.bin",
-      "query": []
-    }
+  "exitCode": 2,
+  "requests": [],
+  "stderr": [
+    "error: the following required arguments were not provided:",
+    "  --key <KEY>",
+    "",
+    "Usage: ps3 test range-copy --key <KEY> --source-key <KEY> --source <NAME> --bucket <NAME>",
+    "",
+    "For more information, try '--help'."
   ],
-  "stderr": [],
-  "stdout": [
-    "INFO  <TIME> : Main start",
-    "INFO  <TIME> : RangeReadCopy Start",
-    "ERROR <TIME> : System.ArgumentException: Key is a required property and must be set before making this call. (Parameter 'InitiateMultipartUploadRequest.Key')"
-  ]
+  "stdout": []
 }

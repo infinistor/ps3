@@ -1,15 +1,16 @@
 # CLI 실행 흐름과 명령 디스패치
 
-TESTCore `Util/TestCoreApplication.cs`, `Util/ConfigBootstrapper.cs`, `Commands/CommandDispatcher.cs`를 `crates/cli/src/`로 옮긴 구조와 규칙이다.
+TESTCore `Util/TestCoreApplication.cs`, `Util/ConfigBootstrapper.cs`, `Commands/CommandDispatcher.cs`를 `crates/cli/src/`로 옮긴 구조와 규칙이다. 명령행은 v1.1.0부터 TESTCore의 옵션식(`--list-objects`)이 아닌 하위 명령(`ps3 object list`)으로 받는다.
 
 ## 구조
 
 | 파일 | 원본 |
 | --- | --- |
-| `app.rs` | `TestCoreApplication.Run` (파싱 오류, 분산 실행, 버전, 설정 로드, 클라이언트 생성, 디스패치, `Main complete time`) |
-| `bootstrap.rs` | `ConfigBootstrapper.Load` |
-| `options/` | `Cli/CliOptionParser.cs`(Mono.Options 규칙), `HelpWriter` |
-| `usage.rs` | `Data/Usage.cs` (오라클 리플렉션 값) |
+| `cli.rs` | (새로 작성) clap 명령 트리 `TREE`와 옵션 표 `ARGS`, 파싱 결과 → `CommandOptions`, 셸 자동완성 |
+| `options.rs` | `Cli/CommandOptions.cs` |
+| `app.rs` | `TestCoreApplication.Run` (분산 실행, 버전, 설정 로드, 클라이언트 생성, 디스패치, `Main complete time`) |
+| `bootstrap.rs` | `ConfigBootstrapper.Load`, 기본 설정 파일 찾기(`./config.ini` → `/etc/ps3/config.ini`) |
+| `usage.rs` | `Data/Usage.cs` (오라클 리플렉션 값). 오류 문구와 명령 도움말 끝의 설명에 쓴다 |
 | `dispatch/mod.rs` | `CommandDispatcher.Execute`: `CommandContext`, `CommandError`, 메뉴 → 모듈 배정 |
 | `dispatch/output.rs` | 공용 출력(`LINE`, `PadRight`, 날짜 형식, SDK 응답 JSON 덤프) |
 | `dispatch/<묶음>.rs` | `switch`의 `case`들 |
@@ -31,11 +32,19 @@ TESTCore `Util/TestCoreApplication.cs`, `Util/ConfigBootstrapper.cs`, `Commands/
 
 각 모듈은 `pub(super) async fn run(ctx, menu) -> CommandResult`와 옮긴 메뉴 목록 `PORTED`를 둔다. 모듈이 커지면 `<묶음>/mod.rs`와 하위 파일(입력 DTO 등)로 나눈다.
 
+## 명령 트리
+
+-   `cli.rs`의 `TREE`가 `ps3 <분류> [<하위 분류>] <명령>`과 `MenuList`를 잇는다. 명령(`Leaf`)마다 받을 옵션 이름 목록을 두고, 이름 끝의 `!`는 필수다. 버킷 이름처럼 설정 파일 값으로 채워지는 옵션은 필수로 두지 않는다.
+-   옵션 정의(이름, 짧은 이름, 값 형식, 설명, `CommandOptions`에 넣는 방법)는 `ARGS` 한 곳에 있다. 값 형식(정수, 크기, `true`/`false`, 정해진 값)은 clap이 확인한다.
+-   명령 도움말(`--help`)은 clap이 만든다. 끝에는 `dispatch::help_notes`가 옛 사용법 문자열에서 옵션 줄을 뺀 나머지(설정 파일 항목 설명, JSON 입력 예제)를 붙인다.
+-   셸 자동완성은 `ps3 completion <셸>`이 같은 트리로 만든다(`clap_complete`).
+-   새 명령을 더하면 `TREE`에 `leaf`를 넣고, 새 옵션은 `ARGS`에 넣는다. `cli.rs`의 단위 테스트가 트리 구성(옵션 이름, 메뉴 중복)을 확인한다.
+
 ## 규칙
 
--   원본 `case` 순서대로 `if (help)` → 필수 값 검증(`else if (string.IsNullOrWhiteSpace(x)) Console.WriteLine(Usage.ERROR_X)`) → 실행을 옮긴다.
+-   원본 `case` 순서대로 필수 값 검증(`else if (string.IsNullOrWhiteSpace(x)) Console.WriteLine(Usage.ERROR_X)`) → 실행을 옮긴다.
 -   `Console.WriteLine` → `println!`, `_log.Info/Error` → `tracing::info!/error!`. 원본 지역 변수는 `ctx.options`의 같은 이름 필드(`marker`는 `darker`).
--   도움말 문자열은 `usage::main_flag`/`sub_flag`/`optional`/`optional_value`로 원본과 같은 순서로 만든다. `perl tools/dispatcher-cases.pl <시작 줄> <끝 줄>`이 C# 식을 Rust 식으로 바꿔 준다.
+-   모듈마다 둔 옛 사용법 문자열(`help_text`)은 `usage::main_flag`/`sub_flag`/`optional`/`optional_value`로 만든다. 지금은 `help_notes`가 옵션 줄을 뺀 설명만 명령 도움말에 쓰고, 메뉴가 그 모듈에서 처리되는지 확인하는 데도 쓴다.
 -   도움말의 예제 JSON(`JsonSerializer.Serialize(example, jsonOptions)`)은 .NET 출력(`baseline/cli-run/help.json`)을 문자열 상수로 그대로 쓴다.
 -   SDK 응답 JSON 덤프(`if (print) Console.WriteLine(JsonSerializer.Serialize(response.X, jsonOptions))`)는 `output::print_json(&x)`. .NET과 글자 단위로 맞추지 않는다(사용자 결정). 이런 사례는 `"dump": true`.
 -   응답 상태 비교(`response.HttpStatusCode == HttpStatusCode.OK`)는 `response.status == 200`. 실패 로그의 상태 이름은 `ps3_common::dotnet_http::status_name`.
@@ -51,12 +60,12 @@ TESTCore `Util/TestCoreApplication.cs`, `Util/ConfigBootstrapper.cs`, `Commands/
 
 `support/cli_harness.rs`가 사례마다 캡처 서버와 임시 작업 디렉터리(`config.ini`, 입력 파일)를 만들고 실행 파일을 자식 프로세스로 돌린다. 표준 출력·오류(로그 시각, `Nms`, 서버 주소, 작업 디렉터리, 스택 추적 줄 정규화), 종료 코드, 서버가 받은 요청(메서드·경로·쿼리·`x-` 헤더·본문)을 비교한다.
 
--   자동 사례: `baseline/cli-run/top.json`(최상위 흐름), `help.json`(메뉴마다 `--X --help`), `bare.json`(S3·KSAN 메뉴를 인자 없이 실행).
+-   자동 사례: `baseline/cli-run/top.json`(최상위 흐름과 파싱 오류), `help.json`(명령마다 `--help`), `bare.json`(bucket·object·multipart 명령을 인자 없이 실행).
 -   파일 사례: `tests/regression/cli/run/<모듈>/<이름>.json` → 기준 출력 `tests/regression/baseline/cli-run/<모듈>/<이름>.json`.
 
 ```json
 {
-  "args": ["--get-bucket-acl", "-b", "bucket1"],
+  "args": ["bucket", "acl", "get", "-b", "bucket1"],
   "dump": true,
   "routes": [{ "contains": "GET /bucket1?acl", "status": 200, "responseBody": "<AccessControlPolicy>...</AccessControlPolicy>", "responseHeaders": { "Content-Type": "application/xml" } }],
   "default": { "status": 404, "responseBody": "<Error><Code>NoSuchKey</Code></Error>" },

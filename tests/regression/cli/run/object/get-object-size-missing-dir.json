@@ -1,15 +1,16 @@
 {
    "args" : [
-      "--get-object",
-      "-b",
-      "bucket1",
-      "-k",
-      "key1",
-      "-f",
-      "nodir/out.txt",
-      "--size",
-      "3"
-   ],
+    "object",
+    "get",
+    "-b",
+    "bucket1",
+    "-k",
+    "key1",
+    "-f",
+    "nodir/out.txt",
+    "--size",
+    "3"
+  ],
    "routes" : [
       {
          "contains" : "GET /bucket1/key1",

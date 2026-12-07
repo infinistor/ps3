@@ -1,6 +1,8 @@
 {
   "args" : [
-    "--get-bucket-logging",
+    "bucket",
+    "logging",
+    "get",
     "-b",
     "bucket1"
   ],

@@ -1,6 +1,8 @@
 {
   "args" : [
-    "--put-bucket-notification",
+    "bucket",
+    "notification",
+    "put",
     "-b",
     "bucket1"
   ],

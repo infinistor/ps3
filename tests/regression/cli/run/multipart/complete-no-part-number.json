@@ -1,6 +1,7 @@
 {
   "args" : [
-    "--complete-multipart-upload",
+    "multipart",
+    "complete",
     "-b",
     "bucket1",
     "-k",

@@ -1,6 +1,7 @@
 {
   "args" : [
-    "--delete-bucket",
+    "bucket",
+    "delete",
     "-b",
     "bucket1"
   ],

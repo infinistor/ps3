@@ -1,6 +1,7 @@
 {
   "args" : [
-    "--list-multipart-uploads",
+    "multipart",
+    "list",
     "-b",
     "bucket1",
     "--prefix",

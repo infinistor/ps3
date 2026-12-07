@@ -1,6 +1,7 @@
 {
   "args" : [
-    "--create-multipart-upload",
+    "multipart",
+    "create",
     "-b",
     "bucket1"
   ],

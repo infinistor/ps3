@@ -77,7 +77,7 @@ pub(super) const PORTED: &[MenuList] = &[
 ];
 
 /// 메뉴별 도움말. 원본에 `case`가 없는 메뉴는 `None`.
-fn help_text(menu: MenuList) -> Option<String> {
+pub(super) fn help_text(menu: MenuList) -> Option<String> {
     use MenuList::*;
     Some(match menu {
         RangeReadCopy => [
@@ -496,16 +496,9 @@ fn help_text(menu: MenuList) -> Option<String> {
 
 pub(super) async fn run(ctx: &mut CommandContext, menu: MenuList) -> CommandResult {
     use MenuList::*;
-    let Some(help) = help_text(menu) else {
+    if help_text(menu).is_none() {
         // 원본 `switch`에 없는 메뉴(URL, MaxCount 등)는 아무것도 하지 않는다.
         return Ok(0);
-    };
-    if ctx.options.help {
-        println!("{help}");
-        // 원본 MixV2Test는 도움말 뒤에도 실행을 이어 간다.
-        if menu != MixV2Test {
-            return Ok(0);
-        }
     }
     let o = &ctx.options;
     match menu {

@@ -1,15 +1,16 @@
 {
    "args" : [
-      "--upload-part",
-      "-b",
-      "bucket1",
-      "-k",
-      "key1",
-      "--upload-id",
-      "UID1",
-      "--part-number",
-      "1",
-      "--file",
-      "missing.bin"
-   ]
+    "multipart",
+    "upload-part",
+    "-b",
+    "bucket1",
+    "-k",
+    "key1",
+    "--upload-id",
+    "UID1",
+    "--part-number",
+    "1",
+    "--file",
+    "missing.bin"
+  ]
 }

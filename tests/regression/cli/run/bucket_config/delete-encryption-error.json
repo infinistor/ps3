@@ -1,6 +1,8 @@
 {
   "args" : [
-    "--delete-bucket-encryption",
+    "bucket",
+    "encryption",
+    "delete",
     "-b",
     "bucket1"
   ],

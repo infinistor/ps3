@@ -1,10 +1,13 @@
 {
-  "exitCode": 0,
+  "exitCode": 2,
   "requests": [],
-  "stderr": [],
-  "stdout": [
-    "INFO  <TIME> : Main start",
-    "--address 주소를 입력해야 합니다.",
-    "INFO  <TIME> : Main complete time = <N>ms"
-  ]
+  "stderr": [
+    "error: the following required arguments were not provided:",
+    "  --address <IP>",
+    "",
+    "Usage: ps3 backend pause --service-type <TYPE> --address <IP>",
+    "",
+    "For more information, try '--help'."
+  ],
+  "stdout": []
 }

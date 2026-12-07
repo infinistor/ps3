@@ -1,6 +1,7 @@
 {
   "args" : [
-    "--copy-object",
+    "object",
+    "copy",
     "-b",
     "bucket1",
     "-k",

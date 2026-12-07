@@ -1,5 +1,8 @@
 {
   "args" : [
-    "--pause=replication"
+    "backend",
+    "pause",
+    "--service-type",
+    "replication"
   ]
 }

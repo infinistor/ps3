@@ -1,6 +1,7 @@
 {
   "args" : [
-    "--list-object-versions",
+    "object",
+    "list-versions",
     "-b",
     "bucket1",
     "--all",

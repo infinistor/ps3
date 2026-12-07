@@ -55,7 +55,7 @@ const TAGGING_EXAMPLE: &str = r#"{
 }"#;
 
 /// 메뉴의 도움말 본문(끝 줄바꿈 없음).
-pub(super) fn text(menu: MenuList) -> String {
+pub(in crate::dispatch) fn text(menu: MenuList) -> String {
     use MenuList::*;
     match menu {
         CopyObject => [

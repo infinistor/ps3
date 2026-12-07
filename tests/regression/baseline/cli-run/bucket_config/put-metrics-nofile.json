@@ -1,10 +1,13 @@
 {
-  "exitCode": 0,
+  "exitCode": 2,
   "requests": [],
-  "stderr": [],
-  "stdout": [
-    "INFO  <TIME> : Main start",
-    "--file 설정파일 경로를 입력해야 합니다.",
-    "INFO  <TIME> : Main complete time = <N>ms"
-  ]
+  "stderr": [
+    "error: the following required arguments were not provided:",
+    "  --file <PATH>",
+    "",
+    "Usage: ps3 bucket metrics put --file <PATH> --bucket <NAME>",
+    "",
+    "For more information, try '--help'."
+  ],
+  "stdout": []
 }

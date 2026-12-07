@@ -1,11 +1,12 @@
 {
    "args" : [
-      "--list-objects",
-      "-b",
-      "bucket1",
-      "--max-keys",
-      "2"
-   ],
+    "object",
+    "list",
+    "-b",
+    "bucket1",
+    "--max-keys",
+    "2"
+  ],
    "routes" : [
       {
          "contains" : "GET /bucket1",

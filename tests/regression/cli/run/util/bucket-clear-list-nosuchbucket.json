@@ -1,7 +1,10 @@
 {
    "args" : [
-      "--bucket-clear=bucket1"
-   ],
+    "bucket",
+    "clear",
+    "-b",
+    "bucket1"
+  ],
    "routes" : [
       {
          "contains" : "?versions",

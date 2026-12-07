@@ -116,7 +116,7 @@ fn required_id(id: Option<&str>, property: &str) -> Result<String, CommandError>
 }
 
 /// 메뉴별 도움말. 이 모듈의 메뉴가 아니면 `None`.
-fn help_text(menu: MenuList) -> Option<String> {
+pub(super) fn help_text(menu: MenuList) -> Option<String> {
     use MenuList::*;
     use help_examples::*;
     let put = |main: &str, id: bool, summary: &str, title: &str, example: &[&str]| {
@@ -347,11 +347,7 @@ fn log_failed(bucket: &str, label: &str, status: u16) {
 
 pub(super) async fn run(ctx: &mut CommandContext, menu: MenuList) -> CommandResult {
     use MenuList::*;
-    let Some(help) = help_text(menu) else {
-        return Ok(0);
-    };
-    if ctx.options.help {
-        println!("{help}");
+    if help_text(menu).is_none() {
         return Ok(0);
     }
     let o = &ctx.options;

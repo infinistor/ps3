@@ -1,7 +1,9 @@
 {
    "args" : [
-      "--clear=true"
-   ],
+    "bucket",
+    "clear-all",
+    "--delete-buckets"
+  ],
    "routes" : [
       {
          "contains" : "GET /?",

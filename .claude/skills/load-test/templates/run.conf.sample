@@ -7,7 +7,7 @@ servers = p-ksan-node-1,p-ksan-node-2,p-ksan-node-3
 clients = 192.168.31.191
 
 # ---- 테스트 (필수) ----
-# prepare | put | get | delete | mix | all ... (ps3 --test-<type>)
+# prepare | put | get | delete | mix | all ... (ps3 test <type>)
 type = put
 size = 1M
 # 클라이언트 1대당 스레드 수

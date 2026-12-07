@@ -2,6 +2,7 @@
 
 pub mod app;
 pub mod bootstrap;
+pub mod cli;
 pub mod dispatch;
 pub mod logging;
 pub mod menu;

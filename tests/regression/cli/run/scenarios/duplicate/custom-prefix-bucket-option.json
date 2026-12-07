@@ -1,6 +1,7 @@
 {
   "args": [
-    "--test-duplicate",
+    "test",
+    "duplicate",
     "-b",
     "other"
   ],

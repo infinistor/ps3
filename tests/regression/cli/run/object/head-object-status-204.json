@@ -1,6 +1,7 @@
 {
   "args" : [
-    "--head-object",
+    "object",
+    "head",
     "-b",
     "bucket1",
     "-k",

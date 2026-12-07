@@ -1,8 +1,10 @@
 {
   "args": [
-    "--test-io",
+    "test",
+    "io",
     "-b",
     "io",
-    "--target=dl/"
+    "--target",
+    "dl/"
   ]
 }

@@ -1,6 +1,9 @@
 {
   "args": [
-    "--test-file-list=keys.txt",
+    "test",
+    "file-list",
+    "--path",
+    "keys.txt",
     "-b",
     "md",
     "-f",

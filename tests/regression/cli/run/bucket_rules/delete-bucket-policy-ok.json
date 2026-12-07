@@ -1,6 +1,8 @@
 {
   "args" : [
-    "--delete-bucket-policy",
+    "bucket",
+    "policy",
+    "delete",
     "-b",
     "bucket1"
   ],

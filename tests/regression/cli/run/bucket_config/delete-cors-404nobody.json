@@ -1,6 +1,8 @@
 {
   "args" : [
-    "--delete-bucket-cors",
+    "bucket",
+    "cors",
+    "delete",
     "-b",
     "bucket1"
   ],

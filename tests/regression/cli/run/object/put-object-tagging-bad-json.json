@@ -1,6 +1,8 @@
 {
   "args" : [
-    "--put-object-tagging",
+    "object",
+    "tagging",
+    "put",
     "-b",
     "bucket1",
     "-k",

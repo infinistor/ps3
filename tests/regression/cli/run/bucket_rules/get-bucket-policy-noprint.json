@@ -1,9 +1,12 @@
 {
   "args" : [
-    "--get-bucket-policy",
+    "bucket",
+    "policy",
+    "get",
     "-b",
     "bucket1",
-    "--print=false"
+    "--print",
+    "false"
   ],
   "routes" : [
     {

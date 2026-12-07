@@ -1,6 +1,8 @@
 {
   "args" : [
-    "--del-object-lock",
+    "object",
+    "legal-hold",
+    "off",
     "-b",
     "bucket1",
     "-k",

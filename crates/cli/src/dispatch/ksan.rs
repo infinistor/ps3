@@ -34,7 +34,7 @@ pub(super) const PORTED: &[MenuList] = &[
     MenuList::PutBucketTagIndex,
 ];
 
-fn help_text(menu: MenuList) -> String {
+pub(super) fn help_text(menu: MenuList) -> String {
     match menu {
         MenuList::DeleteBucketTagIndex => [
             usage::main_flag(usage::DELETE_BUCKET_TAG_INDEX, ""),
@@ -70,10 +70,6 @@ pub(super) async fn run(ctx: &mut CommandContext, menu: MenuList) -> CommandResu
     use MenuList::*;
     if !PORTED.contains(&menu) {
         return not_ported(menu);
-    }
-    if ctx.options.help {
-        println!("{}", help_text(menu));
-        return Ok(0);
     }
     let bucket = ctx.options.bucket_name.clone().unwrap_or_default();
     let debug = ctx.options.debug;

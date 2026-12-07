@@ -18,6 +18,8 @@ ps3-scenarios = { path = "crates/scenarios" }
 ps3-distributed = { path = "crates/distributed" }
 
 anyhow = "1"
+clap = "4"
+clap_complete = "4"
 thiserror = "2"
 tokio = { version = "1", features = ["full"] }
 tokio-util = "0.7"

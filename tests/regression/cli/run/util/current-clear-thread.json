@@ -1,9 +1,12 @@
 {
    "args" : [
-      "--current-clear=bucket1",
-      "--thread",
-      "4"
-   ],
+    "bucket",
+    "clear-current",
+    "-b",
+    "bucket1",
+    "--thread",
+    "4"
+  ],
    "routes" : [
       {
          "contains" : "GET /bucket1/",

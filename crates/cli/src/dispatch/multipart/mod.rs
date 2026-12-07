@@ -95,7 +95,7 @@ const PARTS_EXAMPLE: &str = r#"{
 }"#;
 
 /// 메뉴별 도움말.
-fn help_text(menu: MenuList) -> Option<String> {
+pub(super) fn help_text(menu: MenuList) -> Option<String> {
     use MenuList::*;
     Some(match menu {
         AbortMultipartUpload => [
@@ -193,12 +193,8 @@ fn upload_part_error(error: S3Error) -> CommandError {
 
 pub(super) async fn run(ctx: &mut CommandContext, menu: MenuList) -> CommandResult {
     use MenuList::*;
-    let Some(help) = help_text(menu) else {
+    if help_text(menu).is_none() {
         return not_ported(menu);
-    };
-    if ctx.options.help {
-        println!("{help}");
-        return Ok(0);
     }
     let o = &ctx.options;
     if blank(&o.bucket_name) {

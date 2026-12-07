@@ -1,11 +1,13 @@
 {
   "args" : [
-    "--head-object",
+    "object",
+    "head",
     "-b",
     "bucket1",
     "-k",
     "key1",
-    "--print=false"
+    "--print",
+    "false"
   ],
   "routes" : [
     {

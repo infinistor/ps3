@@ -1,13 +1,16 @@
 {
   "args" : [
-    "--get-object-tagging",
+    "object",
+    "tagging",
+    "get",
     "-b",
     "bucket1",
     "-k",
     "key1",
     "--version-id",
     "v3",
-    "--print=false"
+    "--print",
+    "false"
   ],
   "routes" : [
     {

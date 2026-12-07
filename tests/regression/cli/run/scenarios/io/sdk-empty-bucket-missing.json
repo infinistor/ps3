@@ -1,8 +1,11 @@
 {
   "args": [
-    "--test-io",
-    "--source=srcdir",
-    "--target=dl/"
+    "test",
+    "io",
+    "--source",
+    "srcdir",
+    "--target",
+    "dl/"
   ],
   "files": {
     "srcdir/a.txt": "AAA"

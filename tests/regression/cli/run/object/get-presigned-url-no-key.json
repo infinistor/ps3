@@ -1,6 +1,7 @@
 {
   "args" : [
-    "--get-presigned-url",
+    "object",
+    "presign",
     "-b",
     "bucket1",
     "--days",

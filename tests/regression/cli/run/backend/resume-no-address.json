@@ -1,5 +1,8 @@
 {
   "args" : [
-    "--resume=replication"
+    "backend",
+    "resume",
+    "--service-type",
+    "replication"
   ]
 }

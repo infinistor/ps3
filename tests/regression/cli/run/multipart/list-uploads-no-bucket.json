@@ -1,6 +1,7 @@
 {
   "args" : [
-    "--list-multipart-uploads"
+    "multipart",
+    "list"
   ],
   "default" : {
     "status" : 200

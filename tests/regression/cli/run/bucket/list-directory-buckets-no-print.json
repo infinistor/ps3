@@ -1,7 +1,9 @@
 {
   "args" : [
-    "--list-directory-buckets",
-    "--print=false"
+    "bucket",
+    "list-directory",
+    "--print",
+    "false"
   ],
   "routes" : [
     {

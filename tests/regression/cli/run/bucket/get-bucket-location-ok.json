@@ -1,6 +1,7 @@
 {
   "args" : [
-    "--get-bucket-location",
+    "bucket",
+    "location",
     "-b",
     "bucket1"
   ],

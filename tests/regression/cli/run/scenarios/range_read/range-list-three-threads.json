@@ -1,6 +1,7 @@
 {
   "args": [
-    "--test-range-read",
+    "test",
+    "range-read",
     "-b",
     "rr",
     "-k",

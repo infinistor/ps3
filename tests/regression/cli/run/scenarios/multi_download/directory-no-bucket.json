@@ -1,6 +1,7 @@
 {
   "args": [
-    "--test-directory-download",
+    "test",
+    "directory-download",
     "-f",
     "dl"
   ]

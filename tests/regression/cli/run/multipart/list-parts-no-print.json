@@ -1,13 +1,15 @@
 {
   "args" : [
-    "--list-parts",
+    "multipart",
+    "list-parts",
     "-b",
     "bucket1",
     "-k",
     "dir/key1",
     "--upload-id",
     "UID1",
-    "--print=false"
+    "--print",
+    "false"
   ],
   "routes" : [
     {

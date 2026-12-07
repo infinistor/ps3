@@ -1,8 +1,11 @@
 {
    "args" : [
-      "--bucket-clear=bucket1",
-      "--flag=true"
-   ],
+    "bucket",
+    "clear",
+    "-b",
+    "bucket1",
+    "--delete-bucket"
+  ],
    "routes" : [
       {
          "contains" : "?versions",

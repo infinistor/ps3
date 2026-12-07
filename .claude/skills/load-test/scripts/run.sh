@@ -132,7 +132,7 @@ build_cmd() {
 	local host="$1" idx="$2" tp="${C[thread_prefix]}"
 	local nclients; nclients=$(split_hosts "${C[clients]}" | wc -w)
 	if [ "${C[client_prefix]}" = auto ] && [ "$nclients" -gt 1 ]; then tp="${tp}-$(host_dir "$host")"; fi
-	local cmd="${C[ps3_cmd]} --test-${C[type]} -c $(printf %q "${C[ps3_config]}")"
+	local cmd="${C[ps3_cmd]} test ${C[type]} -c $(printf %q "${C[ps3_config]}")"
 	cmd+=" --size ${C[size]} --thread ${C[thread]} -b $(printf %q "${C[bucket]}")"
 	cmd+=" --prefix $(printf %q "${C[prefix]}") --thread-prefix $(printf %q "$tp")"
 	[ -n "${C[count]:-}" ] && cmd+=" --count ${C[count]}"

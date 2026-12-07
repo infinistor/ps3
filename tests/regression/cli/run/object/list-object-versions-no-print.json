@@ -1,9 +1,11 @@
 {
   "args" : [
-    "--list-object-versions",
+    "object",
+    "list-versions",
     "-b",
     "bucket1",
-    "--print=false"
+    "--print",
+    "false"
   ],
   "routes" : [
     {

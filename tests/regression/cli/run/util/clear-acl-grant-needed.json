@@ -1,7 +1,8 @@
 {
    "args" : [
-      "--clear=false"
-   ],
+    "bucket",
+    "clear-all"
+  ],
    "routes" : [
       {
          "contains" : "GET /?",

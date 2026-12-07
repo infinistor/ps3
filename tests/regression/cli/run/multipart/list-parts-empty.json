@@ -1,6 +1,7 @@
 {
   "args" : [
-    "--list-parts",
+    "multipart",
+    "list-parts",
     "-b",
     "bucket1",
     "-k",

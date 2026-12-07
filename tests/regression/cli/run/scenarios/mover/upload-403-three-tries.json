@@ -1,6 +1,7 @@
 {
   "args": [
-    "--test-mover"
+    "test",
+    "mover"
   ],
   "routes": [
     {

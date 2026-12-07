@@ -1,11 +1,14 @@
 {
   "args" : [
-    "--get-bucket-metrics",
+    "bucket",
+    "metrics",
+    "get",
     "-b",
     "bucket1",
     "--id",
     "metrics1",
-    "--print=false"
+    "--print",
+    "false"
   ],
   "default" : {
     "responseBody" : "<MetricsConfiguration><Id>metrics1</Id><Filter><And><Prefix>logs/</Prefix><Tag><Key>k1</Key><Value>v1</Value></Tag></And></Filter></MetricsConfiguration>",

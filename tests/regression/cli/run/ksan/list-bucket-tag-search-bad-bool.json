@@ -1,6 +1,8 @@
 {
   "args" : [
-    "--list-bucket-tagsearch",
+    "bucket",
+    "tag-index",
+    "search",
     "-b",
     "bucket1",
     "--tag",

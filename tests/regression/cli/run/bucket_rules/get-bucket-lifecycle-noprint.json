@@ -1,9 +1,12 @@
 {
   "args" : [
-    "--get-bucket-lifecycle",
+    "bucket",
+    "lifecycle",
+    "get",
     "-b",
     "bucket1",
-    "--print=false"
+    "--print",
+    "false"
   ],
   "routes" : [
     {

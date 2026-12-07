@@ -1,6 +1,8 @@
 {
   "args" : [
-    "--get-bucket-versioning",
+    "bucket",
+    "versioning",
+    "get",
     "-b",
     "bucket1"
   ],

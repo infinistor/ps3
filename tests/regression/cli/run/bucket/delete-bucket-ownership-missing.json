@@ -1,6 +1,8 @@
 {
   "args" : [
-    "--delete-bucket-ownership-controls",
+    "bucket",
+    "ownership",
+    "delete",
     "-b",
     "bucket1"
   ],

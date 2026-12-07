@@ -1,6 +1,7 @@
 {
   "args" : [
-    "--download",
+    "object",
+    "download",
     "-b",
     "bucket1",
     "-k",

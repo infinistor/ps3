@@ -82,7 +82,7 @@ const TAGGING_EXAMPLE: &str = "{\n  \"TagSet\": [\n    {\n      \"Key\": \"0\",\
 const PUBLIC_ACCESS_BLOCK_EXAMPLE: &str = "{\n  \"BlockPublicAcls\": true,\n  \"BlockPublicPolicy\": true,\n  \"IgnorePublicAcls\": true,\n  \"RestrictPublicBuckets\": false\n}";
 
 /// 메뉴별 도움말.
-fn help_text(menu: MenuList) -> String {
+pub(super) fn help_text(menu: MenuList) -> String {
     use MenuList::*;
     let bucket_only = |flag: &str| {
         [
@@ -188,10 +188,6 @@ pub(super) async fn run(ctx: &mut CommandContext, menu: MenuList) -> CommandResu
     use MenuList::*;
     if !PORTED.contains(&menu) {
         return not_ported(menu);
-    }
-    if ctx.options.help {
-        println!("{}", help_text(menu));
-        return Ok(0);
     }
     if blank(&ctx.options.bucket_name) {
         println!("{}", usage::ERROR_BUCKET);

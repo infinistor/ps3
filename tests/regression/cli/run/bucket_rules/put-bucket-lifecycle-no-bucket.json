@@ -1,6 +1,8 @@
 {
   "args" : [
-    "--put-bucket-lifecycle",
+    "bucket",
+    "lifecycle",
+    "put",
     "-f",
     "in.json"
   ],

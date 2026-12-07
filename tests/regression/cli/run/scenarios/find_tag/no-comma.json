@@ -1,6 +1,9 @@
 {
   "args": [
-    "--test-find-tag=color",
+    "test",
+    "find-tag",
+    "--tag",
+    "color",
     "-b",
     "ft"
   ]

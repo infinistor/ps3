@@ -1,10 +1,13 @@
 {
   "args": [
-    "--test-io",
+    "test",
+    "io",
     "-b",
     "io",
-    "--source=srcdir",
-    "--target=dl/"
+    "--source",
+    "srcdir",
+    "--target",
+    "dl/"
   ],
   "dirs": [
     "srcdir"

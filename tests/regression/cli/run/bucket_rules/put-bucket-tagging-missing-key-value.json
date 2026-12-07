@@ -1,11 +1,13 @@
 {
    "args" : [
-      "--put-bucket-tagging",
-      "-b",
-      "bucket1",
-      "-f",
-      "in.json"
-   ],
+    "bucket",
+    "tagging",
+    "put",
+    "-b",
+    "bucket1",
+    "-f",
+    "in.json"
+  ],
    "files" : {
       "in.json" : "{\"TagSet\":[{\"Value\":\"v1\"},{\"Key\":\"k2\"},{\"Key\":\"k3\",\"Value\":\"v3\"}]}"
    },

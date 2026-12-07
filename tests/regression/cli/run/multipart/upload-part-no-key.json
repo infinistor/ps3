@@ -1,6 +1,7 @@
 {
   "args" : [
-    "--upload-part",
+    "multipart",
+    "upload-part",
     "-b",
     "bucket1",
     "--upload-id",

@@ -1,9 +1,12 @@
 {
   "args" : [
-    "--get-bucket-cors",
+    "bucket",
+    "cors",
+    "get",
     "-b",
     "bucket1",
-    "--print=false"
+    "--print",
+    "false"
   ],
   "default" : {
     "responseBody" : "<CORSConfiguration><CORSRule><ID>rule1</ID><AllowedHeader>*</AllowedHeader><AllowedMethod>GET</AllowedMethod><AllowedMethod>PUT</AllowedMethod><AllowedOrigin>https://a.example.com</AllowedOrigin><ExposeHeader>ETag</ExposeHeader><MaxAgeSeconds>3000</MaxAgeSeconds></CORSRule></CORSConfiguration>",

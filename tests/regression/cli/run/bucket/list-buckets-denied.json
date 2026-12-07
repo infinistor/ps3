@@ -1,6 +1,7 @@
 {
   "args" : [
-    "--list-buckets"
+    "bucket",
+    "list"
   ],
   "default" : {
     "responseBody" : "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Error><Code>AccessDenied</Code><Message>Access Denied</Message><RequestId>REQ1</RequestId></Error>",

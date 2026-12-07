@@ -1,11 +1,14 @@
 {
   "args" : [
-    "--list-bucket-tagsearch",
+    "bucket",
+    "tag-index",
+    "search",
     "-b",
     "bucket1",
     "--tag",
     "tag1:value1",
-    "--print=false"
+    "--print",
+    "false"
   ],
   "routes" : [
     {

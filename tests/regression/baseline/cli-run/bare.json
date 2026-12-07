@@ -1,5 +1,5 @@
 {
-  "abort-multipart-upload": {
+  "bucket acl get": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -9,7 +9,7 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "complete-multipart-upload": {
+  "bucket acl put": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -19,7 +19,33 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "copy-object": {
+  "bucket analytics delete": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --id <ID>",
+      "",
+      "Usage: ps3 bucket analytics delete --id <ID>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "bucket analytics get": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --id <ID>",
+      "",
+      "Usage: ps3 bucket analytics get --id <ID>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "bucket analytics list": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -29,389 +55,87 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "create-bucket": {
+  "bucket analytics put": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --file <PATH>",
+      "",
+      "Usage: ps3 bucket analytics put --file <PATH>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "bucket clear": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
     "stdout": [
       "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
+      "--bucket-clear",
+      " 버킷명을 입력해야 합니다.",
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "create-multipart-upload": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "del-object-lock": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "delete-bucket": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "delete-bucket-analytics": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "delete-bucket-cors": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "delete-bucket-encryption": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "delete-bucket-inventory": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "delete-bucket-lifecycle": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "delete-bucket-metrics": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "delete-bucket-ownership-controls": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "delete-bucket-policy": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "delete-bucket-replication": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "delete-bucket-tagging": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "delete-bucket-tagindex": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "INFO  <TIME> : DeleteBucketTagIndex Start",
-      "ERROR <TIME> : System.ArgumentNullException: Value cannot be null. (Parameter 's')",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "delete-bucket-website": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "delete-object": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "delete-object-tagging": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "delete-objects": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "delete-public-access-block": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "download": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "get-bucket-acl": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "get-bucket-analytics": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "get-bucket-cors": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "get-bucket-encryption": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "get-bucket-inventory": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "get-bucket-lifecycle": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "get-bucket-location": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "get-bucket-logging": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "get-bucket-metrics": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "get-bucket-notification": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "get-bucket-ownership-controls": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "get-bucket-policy": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "get-bucket-policy-status": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "get-bucket-replication": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "get-bucket-tagging": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "get-bucket-tagindex": {
+  "bucket clear-all": {
     "exitCode": 0,
     "requests": [
       {
         "body": null,
         "headers": [],
         "method": "GET",
-        "path": "//",
+        "path": "/",
         "query": [
-          "tag-index"
+          "max-buckets=10000"
         ]
       }
     ],
     "stderr": [],
     "stdout": [
       "INFO  <TIME> : Main start",
-      "INFO  <TIME> : GetBucketTagIndex Start",
-      "ERROR <TIME> : System.InvalidOperationException: There is an error in XML document (0, 0).",
+      "INFO  <TIME> : Clear Start",
+      "INFO  <TIME> : AllClear(, 1000, False, 20)",
+      "INFO  <TIME> : AllClear completed - Total deleted objects: 0",
+      "INFO  <TIME> : Clear complete time = <N>ms",
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "get-bucket-versioning": {
+  "bucket clear-current": {
+    "exitCode": 0,
+    "requests": [],
+    "stderr": [],
+    "stdout": [
+      "INFO  <TIME> : Main start",
+      "--current-clear",
+      " 버킷명을 입력해야 합니다.",
+      "INFO  <TIME> : Main complete time = <N>ms"
+    ]
+  },
+  "bucket clear-markers": {
+    "exitCode": 0,
+    "requests": [],
+    "stderr": [],
+    "stdout": [
+      "INFO  <TIME> : Main start",
+      "--marker-clear",
+      " 버킷명을 입력해야 합니다.",
+      "INFO  <TIME> : Main complete time = <N>ms"
+    ]
+  },
+  "bucket clear-noncurrent": {
+    "exitCode": 0,
+    "requests": [],
+    "stderr": [],
+    "stdout": [
+      "INFO  <TIME> : Main start",
+      "--noncurrent-clear",
+      " 버킷명을 입력해야 합니다.",
+      "INFO  <TIME> : Main complete time = <N>ms"
+    ]
+  },
+  "bucket cors delete": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -421,7 +145,7 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "get-bucket-website": {
+  "bucket cors get": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -431,7 +155,20 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "get-object": {
+  "bucket cors put": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --file <PATH>",
+      "",
+      "Usage: ps3 bucket cors put --file <PATH>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "bucket create": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -441,7 +178,7 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "get-object-acl": {
+  "bucket delete": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -451,7 +188,7 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "get-object-legal-hold": {
+  "bucket encryption delete": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -461,7 +198,7 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "get-object-lock": {
+  "bucket encryption disable-sse-s3": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -471,7 +208,7 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "get-object-retention": {
+  "bucket encryption enable-sse-s3": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -481,7 +218,7 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "get-object-tagging": {
+  "bucket encryption get": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -491,7 +228,20 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "get-presigned-url": {
+  "bucket encryption put": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --file <PATH>",
+      "",
+      "Usage: ps3 bucket encryption put --file <PATH>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "bucket head": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -501,7 +251,33 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "get-public-access-block": {
+  "bucket inventory delete": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --id <ID>",
+      "",
+      "Usage: ps3 bucket inventory delete --id <ID>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "bucket inventory get": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --id <ID>",
+      "",
+      "Usage: ps3 bucket inventory get --id <ID>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "bucket inventory list": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -511,7 +287,21 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "head-bucket": {
+  "bucket inventory put": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --id <ID>",
+      "  --file <PATH>",
+      "",
+      "Usage: ps3 bucket inventory put --id <ID> --file <PATH>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "bucket lifecycle delete": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -521,7 +311,7 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "head-object": {
+  "bucket lifecycle get": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -531,47 +321,20 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "list-bucket-analytics": {
-    "exitCode": 0,
+  "bucket lifecycle put": {
+    "exitCode": 2,
     "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --file <PATH>",
+      "",
+      "Usage: ps3 bucket lifecycle put --file <PATH>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
   },
-  "list-bucket-inventory": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "list-bucket-metrics": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "list-bucket-tagsearch": {
-    "exitCode": -1,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "INFO  <TIME> : ListBucketTagSearch Start",
-      "ERROR <TIME> : System.ArgumentException: 버킷 이름이 비어있습니다."
-    ]
-  },
-  "list-buckets": {
+  "bucket list": {
     "exitCode": 0,
     "requests": [
       {
@@ -593,7 +356,7 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "list-directory-buckets": {
+  "bucket list-directory": {
     "exitCode": -1,
     "requests": [
       {
@@ -613,7 +376,7 @@
       "ERROR <TIME> : System.NullReferenceException: Object reference not set to an instance of an object."
     ]
   },
-  "list-multipart-uploads": {
+  "bucket location": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -623,7 +386,7 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "list-object-versions": {
+  "bucket logging get": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -633,7 +396,46 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "list-objects": {
+  "bucket logging put": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --file <PATH>",
+      "",
+      "Usage: ps3 bucket logging put --file <PATH>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "bucket metrics delete": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --id <ID>",
+      "",
+      "Usage: ps3 bucket metrics delete --id <ID>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "bucket metrics get": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --id <ID>",
+      "",
+      "Usage: ps3 bucket metrics get --id <ID>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "bucket metrics list": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -643,7 +445,20 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "list-objects-v2": {
+  "bucket metrics put": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --file <PATH>",
+      "",
+      "Usage: ps3 bucket metrics put --file <PATH>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "bucket notification get": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -653,7 +468,20 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "list-parts": {
+  "bucket notification put": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --file <PATH>",
+      "",
+      "Usage: ps3 bucket notification put --file <PATH>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "bucket object-lock get": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -663,7 +491,7 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "put-bucket-acl": {
+  "bucket object-lock put": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -673,7 +501,7 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "put-bucket-analytics": {
+  "bucket ownership delete": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -683,7 +511,7 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "put-bucket-cors": {
+  "bucket ownership get": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -693,7 +521,20 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "put-bucket-encryption": {
+  "bucket ownership put": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --ownership <VALUE>",
+      "",
+      "Usage: ps3 bucket ownership put --ownership <VALUE>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "bucket policy delete": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -703,7 +544,7 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "put-bucket-inventory": {
+  "bucket policy get": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -713,7 +554,20 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "put-bucket-lifecycle": {
+  "bucket policy put": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --file <PATH>",
+      "",
+      "Usage: ps3 bucket policy put --file <PATH>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "bucket policy status": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -723,7 +577,7 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "put-bucket-logging": {
+  "bucket public-access-block delete": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -733,7 +587,7 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "put-bucket-metrics": {
+  "bucket public-access-block get": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -743,7 +597,20 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "put-bucket-notification": {
+  "bucket public-access-block put": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --file <PATH>",
+      "",
+      "Usage: ps3 bucket public-access-block put --file <PATH>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "bucket replication delete": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -753,7 +620,7 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "put-bucket-ownership": {
+  "bucket replication get": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -763,37 +630,52 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "put-bucket-policy": {
+  "bucket replication put": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --file <PATH>",
+      "",
+      "Usage: ps3 bucket replication put --file <PATH>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "bucket tag-index delete": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
     "stdout": [
       "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
+      "INFO  <TIME> : DeleteBucketTagIndex Start",
+      "ERROR <TIME> : System.ArgumentNullException: Value cannot be null. (Parameter 's')",
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "put-bucket-replication": {
+  "bucket tag-index get": {
     "exitCode": 0,
-    "requests": [],
+    "requests": [
+      {
+        "body": null,
+        "headers": [],
+        "method": "GET",
+        "path": "//",
+        "query": [
+          "tag-index"
+        ]
+      }
+    ],
     "stderr": [],
     "stdout": [
       "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
+      "INFO  <TIME> : GetBucketTagIndex Start",
+      "ERROR <TIME> : System.InvalidOperationException: There is an error in XML document (0, 0).",
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "put-bucket-tagging": {
-    "exitCode": 0,
-    "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
-  },
-  "put-bucket-tagindex": {
+  "bucket tag-index put": {
     "exitCode": -1,
     "requests": [],
     "stderr": [],
@@ -803,7 +685,20 @@
       "ERROR <TIME> : System.ArgumentException: 버킷 이름이 비어있습니다."
     ]
   },
-  "put-bucket-versioning": {
+  "bucket tag-index search": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --tag <TAG>",
+      "",
+      "Usage: ps3 bucket tag-index search --tag <TAG>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "bucket tagging delete": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -813,7 +708,7 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "put-bucket-website": {
+  "bucket tagging get": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -823,7 +718,20 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "put-object": {
+  "bucket tagging put": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --file <PATH>",
+      "",
+      "Usage: ps3 bucket tagging put --file <PATH>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "bucket versioning get": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -833,7 +741,20 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "put-object-acl": {
+  "bucket versioning put": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --versioning <STATE>",
+      "",
+      "Usage: ps3 bucket versioning put --versioning <STATE>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "bucket website delete": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -843,7 +764,7 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "put-object-legal-hold": {
+  "bucket website get": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -853,7 +774,62 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "put-object-lock": {
+  "bucket website put": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --file <PATH>",
+      "",
+      "Usage: ps3 bucket website put --file <PATH>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "multipart abort": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --key <KEY>",
+      "  --upload-id <ID>",
+      "",
+      "Usage: ps3 multipart abort --key <KEY> --upload-id <ID>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "multipart complete": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --key <KEY>",
+      "  --upload-id <ID>",
+      "  --file <PATH>",
+      "",
+      "Usage: ps3 multipart complete --key <KEY> --upload-id <ID> --file <PATH>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "multipart create": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --key <KEY>",
+      "",
+      "Usage: ps3 multipart create --key <KEY>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "multipart list": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -863,7 +839,240 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "put-object-retention": {
+  "multipart list-parts": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --key <KEY>",
+      "  --upload-id <ID>",
+      "",
+      "Usage: ps3 multipart list-parts --key <KEY> --upload-id <ID>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "multipart upload": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --key <KEY>",
+      "  --file <PATH>",
+      "",
+      "Usage: ps3 multipart upload --key <KEY> --file <PATH>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "multipart upload-part": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --key <KEY>",
+      "  --upload-id <ID>",
+      "  --part-number <N>",
+      "  --file <PATH>",
+      "",
+      "Usage: ps3 multipart upload-part --key <KEY> --upload-id <ID> --part-number <N> --file <PATH>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "multipart upload-part-copy": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --key <KEY>",
+      "  --source <NAME>",
+      "  --source-key <KEY>",
+      "  --upload-id <ID>",
+      "  --part-number <N>",
+      "",
+      "Usage: ps3 multipart upload-part-copy --key <KEY> --source <NAME> --source-key <KEY> --upload-id <ID> --part-number <N>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "object acl get": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --key <KEY>",
+      "",
+      "Usage: ps3 object acl get --key <KEY>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "object acl put": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --key <KEY>",
+      "",
+      "Usage: ps3 object acl put --key <KEY>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "object change-storage-class": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --key <KEY>",
+      "",
+      "Usage: ps3 object change-storage-class --key <KEY>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "object copy": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --key <KEY>",
+      "  --source-key <KEY>",
+      "",
+      "Usage: ps3 object copy --key <KEY> --source-key <KEY>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "object delete": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --key <KEY>",
+      "",
+      "Usage: ps3 object delete --key <KEY>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "object delete-many": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --file <PATH>",
+      "",
+      "Usage: ps3 object delete-many --file <PATH>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "object download": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --key <KEY>",
+      "  --file <PATH>",
+      "",
+      "Usage: ps3 object download --key <KEY> --file <PATH>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "object get": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --key <KEY>",
+      "",
+      "Usage: ps3 object get --key <KEY>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "object head": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --key <KEY>",
+      "",
+      "Usage: ps3 object head --key <KEY>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "object legal-hold get": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --key <KEY>",
+      "",
+      "Usage: ps3 object legal-hold get --key <KEY>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "object legal-hold off": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --key <KEY>",
+      "",
+      "Usage: ps3 object legal-hold off --key <KEY>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "object legal-hold on": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --key <KEY>",
+      "",
+      "Usage: ps3 object legal-hold on --key <KEY>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "object legal-hold put": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --key <KEY>",
+      "  --file <PATH>",
+      "",
+      "Usage: ps3 object legal-hold put --key <KEY> --file <PATH>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "object list": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -873,7 +1082,7 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "put-object-tagging": {
+  "object list-v2": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -883,7 +1092,7 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "put-objects": {
+  "object list-versions": {
     "exitCode": 0,
     "requests": [],
     "stderr": [],
@@ -893,74 +1102,136 @@
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
-  "put-public-access-block": {
-    "exitCode": 0,
+  "object presign": {
+    "exitCode": 2,
     "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --key <KEY>",
+      "",
+      "Usage: ps3 object presign --key <KEY>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
   },
-  "restore-object": {
-    "exitCode": 0,
+  "object put": {
+    "exitCode": 2,
     "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --key <KEY>",
+      "",
+      "Usage: ps3 object put --key <KEY>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
   },
-  "set-object-lock": {
-    "exitCode": 0,
+  "object put-dir": {
+    "exitCode": 2,
     "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --file <PATH>",
+      "",
+      "Usage: ps3 object put-dir --file <PATH>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
   },
-  "storage-move": {
-    "exitCode": 0,
+  "object restore": {
+    "exitCode": 2,
     "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --key <KEY>",
+      "",
+      "Usage: ps3 object restore --key <KEY>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
   },
-  "upload": {
-    "exitCode": 0,
+  "object retention get": {
+    "exitCode": 2,
     "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --key <KEY>",
+      "",
+      "Usage: ps3 object retention get --key <KEY>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
   },
-  "upload-part": {
-    "exitCode": 0,
+  "object retention put": {
+    "exitCode": 2,
     "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --key <KEY>",
+      "  --date <DATE>",
+      "",
+      "Usage: ps3 object retention put --key <KEY> --date <DATE>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
   },
-  "upload-part-copy": {
-    "exitCode": 0,
+  "object tagging delete": {
+    "exitCode": 2,
     "requests": [],
-    "stderr": [],
-    "stdout": [
-      "INFO  <TIME> : Main start",
-      "--bucket 버킷 이름을 입력해야 합니다.",
-      "INFO  <TIME> : Main complete time = <N>ms"
-    ]
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --key <KEY>",
+      "",
+      "Usage: ps3 object tagging delete --key <KEY>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "object tagging get": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --key <KEY>",
+      "",
+      "Usage: ps3 object tagging get --key <KEY>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "object tagging put": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --key <KEY>",
+      "  --file <PATH>",
+      "",
+      "Usage: ps3 object tagging put --key <KEY> --file <PATH>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
+  },
+  "object upload": {
+    "exitCode": 2,
+    "requests": [],
+    "stderr": [
+      "error: the following required arguments were not provided:",
+      "  --file <PATH>",
+      "",
+      "Usage: ps3 object upload --file <PATH>",
+      "",
+      "For more information, try '--help'."
+    ],
+    "stdout": []
   }
 }

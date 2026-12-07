@@ -1,5 +1,8 @@
 {
   "args" : [
-    "--pause="
+    "backend",
+    "pause",
+    "--service-type",
+    ""
   ]
 }

@@ -48,7 +48,7 @@ pub(super) const PORTED: &[MenuList] = &[
     MenuList::MarkerClear,
 ];
 
-fn help_text(menu: MenuList) -> String {
+pub(super) fn help_text(menu: MenuList) -> String {
     use MenuList::*;
     match menu {
         SetObjectLock | DelObjectLock => [
@@ -158,10 +158,6 @@ pub(super) async fn run(ctx: &mut CommandContext, menu: MenuList) -> CommandResu
     use MenuList::*;
     if !PORTED.contains(&menu) {
         return not_ported(menu);
-    }
-    if ctx.options.help {
-        println!("{}", help_text(menu));
-        return Ok(0);
     }
 
     // 버킷 이름 검증(비우기 메뉴는 문구가 다르다).

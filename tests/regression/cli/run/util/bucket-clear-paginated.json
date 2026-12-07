@@ -1,9 +1,12 @@
 {
    "args" : [
-      "--bucket-clear=bucket1",
-      "--max-keys",
-      "2"
-   ],
+    "bucket",
+    "clear",
+    "-b",
+    "bucket1",
+    "--max-keys",
+    "2"
+  ],
    "routes" : [
       {
          "contains" : "key-marker=b.log",

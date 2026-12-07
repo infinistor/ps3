@@ -1,4 +1,4 @@
-//! TESTCore `Util/TestCoreApplication.cs`: 인자 파싱, 설정 로딩, 명령 실행 흐름.
+//! 실행 흐름: 인자 파싱, 설정 로딩, 명령 실행 (TESTCore `Util/TestCoreApplication.cs`).
 
 use std::time::Instant;
 
@@ -8,20 +8,18 @@ use ps3_s3::{ChecksumAlgorithm, S3Client};
 use tracing::{error, info};
 
 use crate::bootstrap;
+use crate::cli::{self, Invocation};
 use crate::dispatch::{self, CommandContext};
 use crate::menu::MenuList;
-use crate::options::{self, CommandOptions, ParseError};
+use crate::options::CommandOptions;
 use crate::version::version_info;
 
 /// 원본 `ERROR_NORMAL`.
 pub const ERROR_NORMAL: i32 = -1;
-/// 원본 `ERROR_COMMAND_NOT_FOUND`.
-pub const ERROR_COMMAND_NOT_FOUND: i32 = -127;
-use ps3_common::dotnet_exit::unhandled;
 
 /// 원본 `Distributed.DistributedApplication.RunAsync(commandOptions)`와 그 예외 처리
 /// (`분산 실행 오류: {메시지}`, 종료 코드 -1).
-fn run_distributed(mut options: CommandOptions) -> i32 {
+fn run_distributed(mut options: CommandOptions, worker: bool) -> i32 {
     // 원격 실행에서는 자격 증명이 debug 로그로 출력되지 않게 한다(Worker는 진단 출력에 `debug`를 쓴다).
     let debug = options.debug;
     let test_type = match options.menu {
@@ -33,8 +31,8 @@ fn run_distributed(mut options: CommandOptions) -> i32 {
         _ => None,
     };
     let args = DistributedArgs {
-        worker: options.worker,
-        controller: options.controller,
+        worker,
+        controller: !worker,
         menu_selected: options.menu != MenuList::None,
         debug,
         config_path: options.config_path.clone().unwrap_or_default(),
@@ -53,7 +51,7 @@ fn run_distributed(mut options: CommandOptions) -> i32 {
         .build()
         .expect("tokio 런타임");
     let result = runtime.block_on(ps3_distributed::run(args, || {
-        if !options.worker {
+        if !worker {
             options.debug = false;
         }
         bootstrap::load(&mut options)
@@ -69,58 +67,42 @@ fn run_distributed(mut options: CommandOptions) -> i32 {
 
 /// 명령행 인자(프로그램 이름 제외)로 애플리케이션을 실행하고 종료 코드를 돌려준다.
 pub fn run(args: &[String]) -> i32 {
-    let started = Instant::now();
-    info!("Main start");
-
-    let parsed = match options::parse(args) {
-        Ok(parsed) => parsed,
-        Err(ParseError::Option {
-            message,
-            option_name,
-        }) => {
-            println!("{message}");
-            // 원본은 `e.OptionName.Replace(...)`를 그대로 불러, 이름이 없는 오류(묶음 오류)면 NullReferenceException이 난다.
-            let Some(option_name) = option_name else {
-                return unhandled(
-                    "System.NullReferenceException",
-                    "Object reference not set to an instance of an object.",
-                );
-            };
-            let description = options::find_option(&option_name.replace("--", ""))
-                .map_or("", |def| def.description);
-            println!("{option_name} : {description}");
-            return ERROR_COMMAND_NOT_FOUND;
+    let mut options = match cli::parse(args) {
+        Ok(Invocation::Run(options)) => options,
+        Ok(Invocation::Worker(options)) => return run_distributed(resolve_config(options), true),
+        Ok(Invocation::Controller(options)) => {
+            return run_distributed(resolve_config(options), false);
         }
-        Err(ParseError::Unhandled {
-            dotnet_type,
-            message,
-        }) => return unhandled(dotnet_type, &message),
-    };
-    for option in &parsed.extra {
-        println!("{option} : invalid.");
-    }
-    if !parsed.extra.is_empty() {
-        return ERROR_NORMAL;
-    }
-
-    let mut command_options = parsed.options;
-    if command_options.worker || command_options.controller {
-        if command_options.help {
-            print!("{}", options::write_option_descriptions());
+        Ok(Invocation::Completion(shell)) => {
+            cli::write_completion(shell, &mut std::io::stdout());
             return 0;
         }
-        return run_distributed(command_options);
-    }
-    if command_options.version {
-        println!("{}", version_info());
-        return 0;
-    }
+        Ok(Invocation::Version) => {
+            println!("{}", version_info());
+            return 0;
+        }
+        Ok(Invocation::Help) => {
+            println!("{}", cli::build().render_help());
+            return 0;
+        }
+        // 도움말(인자 없이 실행한 경우 포함, 종료 코드 0)과 잘못된 인자(2).
+        Err(e) => {
+            let _ = e.print();
+            return match e.kind() {
+                clap::error::ErrorKind::DisplayHelpOnMissingArgumentOrSubcommand => 0,
+                _ => e.exit_code(),
+            };
+        }
+    };
+    options = resolve_config(options);
 
-    let config = bootstrap::load(&mut command_options);
-    if config.is_none() && !command_options.help {
+    let started = Instant::now();
+    info!("Main start");
+    let config = bootstrap::load(&mut options);
+    if config.is_none() {
         println!(
             "설정 파일을 불러오지 못했습니다: {}",
-            command_options.config_path.as_deref().unwrap_or("")
+            options.config_path.as_deref().unwrap_or("")
         );
         return ERROR_NORMAL;
     }
@@ -129,21 +111,19 @@ pub fn run(args: &[String]) -> i32 {
         .enable_all()
         .build()
         .expect("tokio 런타임");
-    let help = command_options.help;
     let result = runtime.block_on(async {
-        let client = match (&config, help) {
-            (Some(config), false) => Some(S3Client::from_user(
+        let client = config.as_ref().map(|config| {
+            S3Client::from_user(
                 &config.main_user,
-                command_options.admin,
+                options.admin,
                 config.main.retry_count,
-                command_options.menu == MenuList::PutObject
-                    && command_options.checksum_type != ChecksumAlgorithm::None,
-            )),
-            _ => None,
-        };
+                options.menu == MenuList::PutObject
+                    && options.checksum_type != ChecksumAlgorithm::None,
+            )
+        });
         let mut context = CommandContext {
             config,
-            options: command_options,
+            options,
             client,
             cancel: tokio_util::sync::CancellationToken::new(),
         };
@@ -156,9 +136,14 @@ pub fn run(args: &[String]) -> i32 {
             return ERROR_NORMAL;
         }
     };
-
-    if !help {
-        info!("Main complete time = {}ms", started.elapsed().as_millis());
-    }
+    info!("Main complete time = {}ms", started.elapsed().as_millis());
     result
+}
+
+/// `--config`를 주지 않았으면 기본 설정 파일 경로를 채운다.
+fn resolve_config(mut options: CommandOptions) -> CommandOptions {
+    if options.config_path.is_none() {
+        options.config_path = Some(bootstrap::default_config_path());
+    }
+    options
 }

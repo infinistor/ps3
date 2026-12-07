@@ -1,9 +1,12 @@
 {
    "args" : [
-      "--bucket-clear=bucket1",
-      "--suffix",
-      ".txt"
-   ],
+    "bucket",
+    "clear",
+    "-b",
+    "bucket1",
+    "--suffix",
+    ".txt"
+  ],
    "routes" : [
       {
          "contains" : "?versions",

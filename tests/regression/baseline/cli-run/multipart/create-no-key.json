@@ -1,10 +1,13 @@
 {
-  "exitCode": -1,
+  "exitCode": 2,
   "requests": [],
-  "stderr": [],
-  "stdout": [
-    "INFO  <TIME> : Main start",
-    "INFO  <TIME> : InitiateMultipartUpload Start",
-    "ERROR <TIME> : System.ArgumentException: Key is a required property and must be set before making this call. (Parameter 'InitiateMultipartUploadRequest.Key')"
-  ]
+  "stderr": [
+    "error: the following required arguments were not provided:",
+    "  --key <KEY>",
+    "",
+    "Usage: ps3 multipart create --key <KEY> --bucket <NAME>",
+    "",
+    "For more information, try '--help'."
+  ],
+  "stdout": []
 }

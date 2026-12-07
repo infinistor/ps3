@@ -1,6 +1,8 @@
 {
   "args" : [
-    "--get-object-acl",
+    "object",
+    "acl",
+    "get",
     "-b",
     "bucket1",
     "-k",

@@ -1,6 +1,8 @@
 {
   "args" : [
-    "--list-bucket-metrics",
+    "bucket",
+    "metrics",
+    "list",
     "-b",
     "bucket1"
   ],
