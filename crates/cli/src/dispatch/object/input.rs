@@ -1,6 +1,6 @@
 //! 입력 JSON 파일을 읽는 DTO. 원본의 `JsonSerializer.Deserialize<T>(text)`(대소문자를 구분하는 기본 옵션).
 //!
-//! - `List<KeyVersion>`(`DeleteObjects`): `Key`, `VersionId`, `ETag`, `LastModifiedTime`, `Size`.
+//! - `List<KeyVersion>`(`DeleteObjects`): `Key`, `VersionId`, `ETag`, `LastModifiedTime`, `Size`. 모두 `null`일 수 있다.
 //! - `ObjectLockLegalHold`(`PutObjectLegalHold`): `Status`는 `ObjectLockLegalHoldStatus`(생성자 `value`로
 //!   바인딩되는 `ConstantClass`)라 `{ "Value": "ON" }` 모양이다.
 //! - `Tagging`(`PutObjectTagging`): `TagSet`은 `List<Tag>`(`Key`, `Value`).
@@ -44,8 +44,19 @@ impl FromJson for KeyVersion {
                 "Key" => o.key = d.read_nullable()?,
                 "VersionId" => o.version_id = d.read_nullable()?,
                 "ETag" => o.etag = d.read_nullable()?,
-                "LastModifiedTime" => o.last_modified_time = d.read_nullable()?,
-                "Size" => o.size = d.read_nullable()?,
+                // 도움말 예제처럼 `null`이면 비워 둔다(.NET `DateTime`·`long`은 `null`을 받지 않았다).
+                "LastModifiedTime" => {
+                    o.last_modified_time = match d.read_token()? {
+                        Token::Null => None,
+                        tok => DotnetDateTime::from_json(d, tok)?,
+                    }
+                }
+                "Size" => {
+                    o.size = match d.read_token()? {
+                        Token::Null => None,
+                        tok => i64::from_json(d, tok)?,
+                    }
+                }
                 _ => return Ok(false),
             }
             Ok(true)

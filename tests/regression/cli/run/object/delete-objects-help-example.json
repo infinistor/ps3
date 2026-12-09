@@ -1,0 +1,23 @@
+{
+  "args": [
+    "object",
+    "delete-many",
+    "-b",
+    "bucket1",
+    "-f",
+    "keys.json"
+  ],
+  "files": {
+    "keys.json": "[\n  {\n    \"ETag\": null,\n    \"Key\": \"Key1\",\n    \"LastModifiedTime\": null,\n    \"Size\": null,\n    \"VersionId\": \"VersionId1\"\n  }\n]"
+  },
+  "routes": [
+    {
+      "contains": "?delete",
+      "responseBody": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<DeleteResult xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\"><Deleted><Key>Key1</Key><VersionId>VersionId1</VersionId></Deleted></DeleteResult>",
+      "responseHeaders": {
+        "Content-Type": "application/xml"
+      },
+      "status": 200
+    }
+  ]
+}
