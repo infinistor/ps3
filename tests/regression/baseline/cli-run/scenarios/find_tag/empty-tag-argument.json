@@ -4,6 +4,7 @@
   "stderr": [],
   "stdout": [
     "INFO  <TIME> : Main start",
-    "ERROR <TIME> : System.IndexOutOfRangeException: Index was outside the bounds of the array."
+    "--tag는 키:값 형식이어야 합니다. (예: --tag TagValue:tag1)",
+    "INFO  <TIME> : Main complete time = <N>ms"
   ]
 }

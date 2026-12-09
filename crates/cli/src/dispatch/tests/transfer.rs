@@ -10,7 +10,7 @@ use ps3_scenarios::multi_upload::MultiUploadTest;
 use ps3_scenarios::range_read;
 use tracing::info;
 
-use super::super::{CommandContext, CommandError, CommandResult, not_ported};
+use super::super::{CommandContext, CommandResult, not_ported};
 use crate::menu::MenuList;
 
 pub(super) async fn run(ctx: &mut CommandContext, menu: MenuList) -> CommandResult {
@@ -64,20 +64,16 @@ async fn download_test(ctx: &mut CommandContext, menu: MenuList) -> CommandResul
     Ok(0)
 }
 
-/// 원본 `case MenuList.FindTagTest`. `--test-find-tag` 값이 없으면 `NullReferenceException`,
-/// 쉼표가 없으면 `IndexOutOfRangeException`이다(원본은 검증하지 않는다).
+/// 원본 `case MenuList.FindTagTest`. `--tag`는 `키:값`(도움말 형식) 또는 `키,값`(원본 형식)이다.
+/// 원본은 쉼표로만 나누고 검증하지 않아, 도움말대로 `키:값`을 주면 `IndexOutOfRangeException`이었다.
 async fn find_tag_test(ctx: &mut CommandContext) -> CommandResult {
     let o = &ctx.options;
     let Some(tags) = &o.tags else {
         return Err(super::super::input::null_reference());
     };
-    let mut parts = tags.split(',');
-    let tag_key = parts.next().unwrap_or_default();
-    let Some(tag_value) = parts.next() else {
-        return Err(CommandError::new(
-            "System.IndexOutOfRangeException",
-            "Index was outside the bounds of the array.",
-        ));
+    let Some((tag_key, tag_value)) = split_tag(tags) else {
+        println!("--tag는 키:값 형식이어야 합니다. (예: --tag TagValue:tag1)");
+        return Ok(-1);
     };
 
     let test = FindTagTest::new(
@@ -87,6 +83,13 @@ async fn find_tag_test(ctx: &mut CommandContext) -> CommandResult {
     test.start(o.bucket_name.as_deref(), tag_key, tag_value)
         .await?;
     Ok(0)
+}
+
+/// `키:값` 또는 `키,값`을 처음 나오는 구분자에서 나눈다. 키가 비거나 구분자가 없으면 `None`.
+fn split_tag(tag: &str) -> Option<(&str, &str)> {
+    let index = tag.find([':', ','])?;
+    let (key, value) = (&tag[..index], &tag[index + 1..]);
+    (!key.is_empty()).then_some((key, value))
 }
 
 /// 원본 `case MenuList.RangeReadTest`(검증은 `tests/mod.rs`).
@@ -176,4 +179,20 @@ async fn manual_upload(ctx: &mut CommandContext) -> CommandResult {
         sw.elapsed().as_millis()
     );
     Ok(0)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::split_tag;
+
+    #[test]
+    fn splits_tag_argument() {
+        assert_eq!(split_tag("TagValue:tag1"), Some(("TagValue", "tag1")));
+        assert_eq!(split_tag("color,red"), Some(("color", "red")));
+        assert_eq!(split_tag("color:"), Some(("color", "")));
+        assert_eq!(split_tag("k:a,b"), Some(("k", "a,b")));
+        assert_eq!(split_tag("color"), None);
+        assert_eq!(split_tag(":red"), None);
+        assert_eq!(split_tag(""), None);
+    }
 }

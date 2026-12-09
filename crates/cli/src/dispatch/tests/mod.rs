@@ -415,7 +415,7 @@ pub(super) fn help_text(menu: MenuList) -> Option<String> {
             usage::main_flag_value(
                 usage::TEST_FIND_TAG,
                 "string",
-                " : 찾을 태그명 ex> tag1:value1",
+                " : 찾을 태그 (키:값) ex> TagValue:tag1",
             ),
             usage::sub_flag(usage::BUCKET, "string", ""),
             usage::optional(usage::THREAD_COUNT, ""),

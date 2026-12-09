@@ -4,7 +4,7 @@
 
 ## 시나리오 오류
 
--   [ ] **`test find-tag`**: `--tag 1`처럼 `:`이 없는 값을 주면 `System.IndexOutOfRangeException`. 도움말 형식은 `tag1:value1`이므로 형식을 검사해 안내 메시지를 내야 한다.
+-   [ ] **`test find-tag` 빈 버킷**: 객체가 하나도 없으면 `System.ArgumentNullException: Value cannot be null. (Parameter 'source')`로 끝난다(원본 특이점, `crates/scenarios/src/find_tag.rs` 모듈 주석). 0건으로 정상 종료할지 결정 필요.
 -   [ ] **`bucket clear-current`**: 빈 버킷이면 `System.NullReferenceException`을 `ERROR`로 남긴다. 이식 때 원본 동작대로 둔 것(`crates/scenarios/src/clear.rs` 모듈 주석). 빈 버킷은 정상 종료로 바꿀지 결정 필요.
 -   [ ] **`test get-v3`**: 같은 버킷에 `test prepare-dir`이 만든 디렉터리 객체(`.../dir/_00000/`, 크기 0)를 읽어 `FileSize does not match!(64000 != 0)`. 테스트 순서 문제인지 시나리오가 디렉터리 객체를 걸러야 하는지 확인 필요.
 
