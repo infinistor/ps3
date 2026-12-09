@@ -437,6 +437,12 @@ pub(super) async fn run(ctx: &mut CommandContext, menu: MenuList) -> CommandResu
             let ms = sw.elapsed().as_millis();
             if response.status == 200 {
                 info!("{key} Upload Part! complete time = {ms}ms");
+                // complete에 넣을 값(PartNumber, ETag)
+                println!(
+                    "PartNumber : {}, ETag : {}",
+                    o.part_number,
+                    response.output.e_tag().unwrap_or_default()
+                );
             } else {
                 error!("{key} Upload Part failed({})", status_name(response.status));
             }
@@ -470,6 +476,15 @@ pub(super) async fn run(ctx: &mut CommandContext, menu: MenuList) -> CommandResu
             let ms = sw.elapsed().as_millis();
             if response.status == 200 {
                 info!("UploadPartCopy : Create! complete time = {ms}ms");
+                println!(
+                    "PartNumber : {}, ETag : {}",
+                    o.part_number,
+                    response
+                        .output
+                        .copy_part_result()
+                        .and_then(|r| r.e_tag())
+                        .unwrap_or_default()
+                );
             } else {
                 error!("UploadPartCopy() : Create failed");
             }

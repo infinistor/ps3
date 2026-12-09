@@ -20,6 +20,7 @@
     "INFO  <TIME> : Main start",
     "INFO  <TIME> : UploadPartCopy Start",
     "INFO  <TIME> : UploadPartCopy : Create! complete time = <N>ms",
+    "PartNumber : 2, ETag : \"copy-etag\"",
     "INFO  <TIME> : Main complete time = <N>ms"
   ]
 }

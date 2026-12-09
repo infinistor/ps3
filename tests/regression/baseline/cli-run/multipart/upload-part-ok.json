@@ -17,6 +17,7 @@
     "INFO  <TIME> : Main start",
     "INFO  <TIME> : UploadPart Start",
     "INFO  <TIME> : dir/key1 Upload Part! complete time = <N>ms",
+    "PartNumber : 3, ETag : \"part-etag\"",
     "INFO  <TIME> : Main complete time = <N>ms"
   ]
 }
