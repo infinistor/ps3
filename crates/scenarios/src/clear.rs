@@ -11,7 +11,6 @@
 //!
 //! 원본 특이점(그대로 둔다)
 //!
-//! - `CurrentClear`는 객체가 하나도 없는 응답에서 `S3Objects`가 `null`이라 `NullReferenceException`을 로그로 남긴다.
 //! - `ObjectClear`의 접미사 비교(`EndsWith`)는 문화권 비교이지만 여기서는 서수 비교다.
 //! - 버전과 삭제 마커를 한 목록(`Versions`)으로 다루지만, SDK 응답에서는 따로 와서 버전 다음에 삭제 마커 순으로 합친다.
 
@@ -26,7 +25,6 @@ use tokio::task::JoinSet;
 use tracing::{error, info, warn};
 
 use crate::ScenarioError;
-use crate::input::null_reference;
 
 /// 삭제할 (키, 버전 ID).
 type Keys = Vec<(String, Option<String>)>;
@@ -218,8 +216,7 @@ impl ClearTest {
             };
             let contents = response.output.contents();
             if contents.is_empty() {
-                // `response.S3Objects`가 `null`
-                error!("{}", null_reference());
+                // 원본은 빈 응답(`S3Objects`가 `null`)에서 `NullReferenceException`을 로그로 남겼으나, 지울 것이 없는 것으로 본다.
                 return total_deleted;
             }
             let keys: Keys = contents

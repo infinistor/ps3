@@ -17,7 +17,6 @@
     "INFO  <TIME> : Main start",
     "INFO  <TIME> : CurrentClear Start",
     "INFO  <TIME> : CurrentClear(bucket1)",
-    "ERROR <TIME> : System.NullReferenceException: Object reference not set to an instance of an object.",
     "INFO  <TIME> : WaitTasks(0)",
     "INFO  <TIME> : Finish",
     "INFO  <TIME> : CurrentClear completed - Total deleted objects: 0",
