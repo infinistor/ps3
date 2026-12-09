@@ -89,7 +89,38 @@ rpm -Uvh ps3-1.0.1-115.g20629ea.x86_64.rpm
 | `[Main User]` | `URL`, `AccessKey`, `SecretKey`, `RegionName` | 기본 대상 사용자 |
 | `[Alt User]` | `URL`, `AccessKey`, `SecretKey`, `RegionName` | 비교/복제 테스트의 상대 사용자 |
 
-`--user <섹션 이름>`을 지정하면 해당 이름의 섹션을 Main User 대신 사용한다. 따라서 사용자 섹션은 임의의 이름으로 여러 개 정의할 수 있다.
+`--user <섹션 이름>`을 지정하면 해당 이름의 섹션을 Main User 대신 사용한다. 따라서 사용자 섹션은 임의의 이름으로 여러 개 정의할 수 있다. 없는 섹션 이름을 주면 실행하지 않고 오류로 끝난다.
+
+사용자 섹션(`AccessKey` 키가 있는 섹션)은 `ps3 user`로 관리할 수 있다. 파일은 바꿀 줄만 고치므로 주석·순서·BOM·줄바꿈 형식은 그대로 남는다. RPM 설치본의 `/etc/ps3/config.ini`를 고치려면 root 권한이 필요하다.
+
+```text
+$ ps3 user list
+설정 파일: /etc/ps3/config.ini
+이름        URL                    Region  Access Key       구분
+Main User   http://localhost:8080          aaaaaaaaaaaaaaa  기본
+Alt User    http://localhost:8080          aaaaaaaaaaaaaaa  보조
+
+$ ps3 user add "Bench User"          # 새 사용자: 항목마다 묻는다
+URL: http://192.168.11.151:8080
+Access Key: AK123
+Secret Key:                          # 입력 내용은 보이지 않는다
+Region []:
+[Bench User] 추가됨 (/etc/ps3/config.ini)
+
+$ ps3 user add "Main User"           # 있는 사용자: [ ]에 현재 값, Enter면 그대로
+URL [http://localhost:8080]: http://192.168.11.151:8080
+Access Key [aaaaaaaaaaaaaaa]:
+Secret Key [****aaaa]:
+Region []:
+[Main User] 수정됨: URL (/etc/ps3/config.ini)
+```
+
+| 명령 | 설명 |
+| --- | --- |
+| `user list` | 사용자 목록(Secret Key는 출력하지 않는다) |
+| `user add <이름>` | 추가·수정. `--url`, `--access-key`, `--secret-key`, `--region`으로 준 항목은 묻지 않는다. 터미널이 아니면 묻지 않고, 새 사용자에 필요한 값이 빠지면 오류로 끝난다 |
+| `user remove <이름> [-y]` | 삭제(확인을 묻는다). `Main User`, `Alt User`는 지울 수 없다 |
+| `user check <이름>` | ListBuckets를 보내 접속과 키를 확인한다 |
 
 ### 기능별 섹션
 
@@ -156,6 +187,7 @@ rpm -Uvh ps3-1.0.1-115.g20629ea.x86_64.rpm
 | `ps3 test` | 부하 테스트(`prepare`, `put`, `get`, `delete`, `mix`, `all` 등)와 기능 테스트(`compare`, `replication`, `used-size`, `mover` 등) |
 | `ps3 local` | 로컬 파일시스템 I/O 테스트(S3 없이) |
 | `ps3 controller` / `ps3 worker` | 분산 부하 테스트 ([DISTRIBUTED.md](DISTRIBUTED.md)) |
+| `ps3 user` | config.ini 사용자 관리([사용자 섹션](#사용자-섹션)) |
 | `ps3 completion` | 셸 자동완성 스크립트 출력 |
 
 ## Claude Code 부하 테스트 스킬 (`/load-test`)

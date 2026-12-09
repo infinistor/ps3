@@ -16,6 +16,9 @@ serde_json.workspace = true
 thiserror.workspace = true
 tracing.workspace = true
 
+[dev-dependencies]
+tempfile.workspace = true
+
 [[test]]
 name = "regression_ini"
 path = "../../tests/regression/ini.rs"

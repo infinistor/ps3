@@ -10,6 +10,7 @@ use clap_complete::Shell;
 use crate::dispatch;
 use crate::menu::MenuList;
 use crate::options::CommandOptions;
+use crate::user::UserAction;
 
 /// 파싱 결과.
 #[derive(Debug)]
@@ -20,6 +21,8 @@ pub enum Invocation {
     Worker(CommandOptions),
     /// 분산 테스트 Controller. `options.menu`가 `None`이면 설정 파일의 테스트 목록을 돌린다.
     Controller(CommandOptions),
+    /// config.ini 사용자 관리. 설정 파일은 `--config`로 준 경로(없으면 `None`).
+    User(UserAction, Option<String>),
     /// 셸 자동완성 스크립트 출력.
     Completion(Shell),
     /// 버전 출력.
@@ -722,6 +725,74 @@ fn controller_command() -> Command {
     )
 }
 
+fn user_name_arg() -> Arg {
+    Arg::new("name")
+        .required(true)
+        .value_name("NAME")
+        .help_heading("인자")
+        .help("사용자 섹션 이름(공백이 있으면 따옴표로 감싼다. 예: \"Main User\")")
+}
+
+fn user_command() -> Command {
+    base_command("user", "config.ini의 사용자(URL·Access Key·Secret Key) 관리")
+        .subcommand_required(true)
+        .arg_required_else_help(true)
+        .subcommand(base_command("list", "사용자 목록 출력(Secret Key는 출력하지 않는다)"))
+        .subcommand(
+            base_command("add", "사용자 추가·수정: 항목마다 묻고, 이미 있는 값은 [ ]에 보여 준다(Enter면 그대로)")
+                .after_help(
+                    "공통 옵션 --url, --access-key, --secret-key와 --region으로 준 항목은 묻지 않는다. 터미널이 아니면 묻지 않고 기존 값을 쓴다.",
+                )
+                .arg(user_name_arg())
+                .arg(
+                    Arg::new("region")
+                        .long("region")
+                        .value_name("REGION")
+                        .help_heading("옵션")
+                        .help("RegionName 값"),
+                ),
+        )
+        .subcommand(
+            base_command("remove", "사용자 삭제(Main User, Alt User는 지울 수 없다)")
+                .arg(user_name_arg())
+                .arg(
+                    Arg::new("yes")
+                        .short('y')
+                        .long("yes")
+                        .action(ArgAction::SetTrue)
+                        .help_heading("옵션")
+                        .help("확인 없이 지운다"),
+                ),
+        )
+        .subcommand(
+            base_command("check", "ListBuckets로 접속과 키를 확인한다").arg(user_name_arg()),
+        )
+}
+
+fn parse_user(matches: &ArgMatches) -> Invocation {
+    let (action, sub) = matches.subcommand().expect("clap이 확인한 하위 명령");
+    let mut o = CommandOptions::default();
+    apply_names(GLOBAL.iter().copied(), sub, &mut o);
+    let name = || sub.get_one::<String>("name").expect("필수 인자").clone();
+    let action = match action {
+        "list" => UserAction::List,
+        "add" => UserAction::Add {
+            name: name(),
+            url: o.url.take(),
+            access_key: o.access_key.take(),
+            secret_key: o.secret_key.take(),
+            region: sub.get_one::<String>("region").cloned(),
+        },
+        "remove" => UserAction::Remove {
+            name: name(),
+            yes: sub.get_flag("yes"),
+        },
+        "check" => UserAction::Check { name: name() },
+        _ => unreachable!("등록한 하위 명령"),
+    };
+    Invocation::User(action, o.config_path)
+}
+
 /// `ps3` 명령 전체.
 pub fn build() -> Command {
     let mut root = base_command("ps3", "S3 호환 스토리지 기능·성능 검증 도구")
@@ -754,6 +825,7 @@ pub fn build() -> Command {
     }
     root.subcommands(TREE.iter().map(node_command))
         .subcommand(controller_command())
+        .subcommand(user_command())
         .subcommand(base_command("worker", "분산 테스트 Worker HTTP 서버 실행"))
         .subcommand(
             base_command("completion", "셸 자동완성 스크립트 출력")
@@ -854,6 +926,7 @@ where
     let mut o = CommandOptions::default();
     match name {
         "version" => return Ok(Invocation::Version),
+        "user" => return Ok(parse_user(sub)),
         "completion" => {
             let shell = *sub.get_one::<Shell>("shell").expect("필수 인자");
             return Ok(Invocation::Completion(shell));

@@ -8,4 +8,5 @@ pub mod logging;
 pub mod menu;
 pub mod options;
 pub mod usage;
+pub mod user;
 pub mod version;

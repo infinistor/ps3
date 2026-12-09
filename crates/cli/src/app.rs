@@ -73,6 +73,10 @@ pub fn run(args: &[String]) -> i32 {
         Ok(Invocation::Controller(options)) => {
             return run_distributed(resolve_config(options), false);
         }
+        Ok(Invocation::User(action, config_path)) => {
+            let path = config_path.unwrap_or_else(bootstrap::default_config_path);
+            return crate::user::run(action, &path);
+        }
         Ok(Invocation::Completion(shell)) => {
             cli::write_completion(shell, &mut std::io::stdout());
             return 0;

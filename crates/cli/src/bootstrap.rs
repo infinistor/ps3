@@ -3,8 +3,8 @@
 use std::path::Path;
 
 use ps3_common::to_dotnet_json;
-use ps3_config::{Config, EnumBucketTypes};
-use tracing::info;
+use ps3_config::{Config, EnumBucketTypes, IniFile};
+use tracing::{error, info};
 
 use crate::options::CommandOptions;
 
@@ -25,12 +25,16 @@ pub fn default_config_path() -> String {
 
 /// 원본 `ConfigBootstrapper.Load`. 실패하면 `None`(원본은 `(null, false)`).
 /// 버킷 이름을 주지 않았으면 설정의 버킷 이름을 `options`에 채운다.
+/// `--user`로 고른 사용자 섹션이 없으면 오류를 남기고 `None`(빈 자격 증명으로 실행하지 않는다).
 pub fn load(options: &mut CommandOptions) -> Option<Config> {
-    let mut config = Config::load(
-        options.config_path.as_deref().unwrap_or(""),
-        options.user_name.as_deref(),
-    )
-    .ok()?;
+    let path = options.config_path.as_deref().unwrap_or("");
+    let mut config = Config::load(path, options.user_name.as_deref()).ok()?;
+    if let Some(user) = &options.user_name
+        && !IniFile::load(path).is_ok_and(|ini| ini.contains_section(user))
+    {
+        error!("{path}에 [{user}] 사용자가 없습니다. 사용자 목록은 `ps3 user list`로 확인합니다.");
+        return None;
+    }
 
     if options.admin {
         config.main.set_is_admin(true);
