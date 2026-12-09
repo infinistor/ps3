@@ -11,7 +11,7 @@ use ps3_s3::s3_client::PutBody;
 use ps3_s3::s3_client::PutObjectRequest;
 use tracing::{error, info};
 
-use super::input::{KeyVersionList, parse};
+use super::input::{KeyVersionList, TaggingInput, parse};
 use super::{S3Result, blank, bucket_name, key_name};
 use crate::dispatch::output::print_json;
 use crate::dispatch::{CommandContext, CommandError, CommandResult};
@@ -146,22 +146,20 @@ pub(super) async fn restore_object(ctx: &CommandContext) -> CommandResult {
     Ok(0)
 }
 
-/// `tags.Split(',').Select(tag => new Tag { Key = tag.Split('=')[0], Value = tag.Split('=')[1] })`.
-/// `=`이 없는 항목은 `IndexOutOfRangeException`.
-fn parse_tag_set(tags: &str) -> Result<Vec<Tag>, CommandError> {
-    tags.split(',')
-        .map(|tag| {
-            let mut parts = tag.split('=');
-            let key = parts.next().unwrap_or_default();
-            let Some(value) = parts.next() else {
-                return Err(CommandError::new(
-                    "System.IndexOutOfRangeException",
-                    "Index was outside the bounds of the array.",
-                ));
-            };
+/// `--tag-set` 태그 파일(`object tagging put`과 같은 `{"TagSet":[{"Key":..,"Value":..}]}` JSON)을 읽는다.
+/// `null` 요소와 키가 없는 요소는 건너뛰고, 값이 없으면 빈 문자열이다.
+fn parse_tag_set(text: &str) -> Result<Vec<Tag>, CommandError> {
+    let input = parse::<TaggingInput>(text)?.unwrap_or_default();
+    input
+        .tag_set
+        .iter()
+        .flatten()
+        .flatten()
+        .filter_map(|tag| tag.key.clone().map(|key| (key, tag.value.clone())))
+        .map(|(key, value)| {
             Tag::builder()
                 .key(key)
-                .value(value)
+                .value(value.unwrap_or_default())
                 .build()
                 .map_err(|e| CommandError::from(S3Error::Request(e.to_string())))
         })
@@ -223,7 +221,12 @@ pub(super) async fn put_object(ctx: &CommandContext) -> CommandResult {
     }
     // 태그 추가시
     if !blank(&o.tags) {
-        request.tag_set = Some(parse_tag_set(o.tags.as_deref().unwrap_or_default())?);
+        let path = o.tags.as_deref().unwrap_or_default();
+        if !file_exists(path) {
+            println!("{} ({path})", usage::ERROR_FILE);
+            return Ok(-1);
+        }
+        request.tag_set = Some(parse_tag_set(&read_all_text(path)?)?);
     }
 
     request.use_chunk_encoding = o.checksum;
@@ -306,12 +309,11 @@ mod tests {
     use super::*;
 
     #[test]
-    fn tags_split_on_comma_and_equals() {
-        let tags = parse_tag_set("a=1,b=x=y,c=").unwrap();
+    fn tag_set_file_is_tagging_json() {
+        let text = r#"{"TagSet":[{"Key":"a","Value":"1"},null,{"Value":"no key"},{"Key":"c"}]}"#;
+        let tags = parse_tag_set(text).unwrap();
         let pairs: Vec<_> = tags.iter().map(|t| (t.key(), t.value())).collect();
-        // `Split('=')[1]`은 두 번째 `=` 앞까지다.
-        assert_eq!(pairs, [("a", "1"), ("b", "x"), ("c", "")]);
-        let error = parse_tag_set("a=1,b").unwrap_err();
-        assert_eq!(error.dotnet_type, "System.IndexOutOfRangeException");
+        assert_eq!(pairs, [("a", "1"), ("c", "")]);
+        assert!(parse_tag_set("a=1,b=2").is_err());
     }
 }

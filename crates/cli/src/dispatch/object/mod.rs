@@ -16,7 +16,7 @@
 //!   `Governance`가 아니면 `Compliance`다.
 //! - `DeleteObjects`·`PutObjectLock`의 로그는 `--key`(보통 비어 있음)를 출력한다. `GetObjectLock`도 같다.
 //! - `PutObject`에서 `--file`이 없는 파일이거나, `--file`·`--body` 없이 `--size`만 주면 업로드하지 않고 -1로 끝난다.
-//!   키가 없으면 요청을 만들 때 `ArgumentException`이다. 태그에 `=`가 없으면 `IndexOutOfRangeException`.
+//!   키가 없으면 요청을 만들 때 `ArgumentException`이다. `--tag-set`은 `object tagging put`과 같은 JSON 태그 파일이다.
 //! - `PutObjects`의 키는 파일의 전체 경로에서 `:`만 `/`로 바꾼 값이다.
 //! - `GetPresignedUrl`·`PutObjectRetention`은 `DateTime.Now`/`DateTime.TryParse`를 쓰므로 현지 시간대에 따라 달라진다.
 //!

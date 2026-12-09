@@ -1,5 +1,5 @@
 {
-  "args" : [
+  "args": [
     "object",
     "put",
     "-b",
@@ -9,14 +9,17 @@
     "--body",
     "x",
     "--tag-set",
-    "tag1=value1,tag2=value 2"
+    "tags.json"
   ],
-  "default" : {
-    "responseHeaders" : {
-      "ETag" : "\"5d41402abc4b2a76b9719d911017c592\"",
-      "x-amz-version-id" : "vput1"
+  "default": {
+    "responseHeaders": {
+      "ETag": "\"5d41402abc4b2a76b9719d911017c592\"",
+      "x-amz-version-id": "vput1"
     },
-    "status" : 200
+    "status": 200
   },
-  "dump" : true
+  "dump": true,
+  "files": {
+    "tags.json": "{ \"TagSet\": [ { \"Key\": \"tag1\", \"Value\": \"value1\" }, { \"Key\": \"tag2\", \"Value\": \"value 2\" } ] }"
+  }
 }

@@ -199,7 +199,7 @@ pub(in crate::dispatch) fn text(menu: MenuList) -> String {
             usage::optional_value(
                 usage::TAG_SET,
                 "string",
-                " : 태그 설정 정보(ex>tag1=value1,tag2=value2)",
+                " : 태그 파일 경로(JSON, object tagging put과 같은 형식)",
             ),
         ]
         .concat(),

@@ -3304,7 +3304,7 @@
       "      --acl <ACL>              Canned ACL (private, public-read, public-read-write, authenticated-read, ...)",
       "      --storage-class <CLASS>  스토리지 클래스 (STANDARD, GLACIER, ...)",
       "      --encryption-key <KEY>   SSE-C 암호화 키",
-      "      --tag-set <PATH>         태그 파일",
+      "      --tag-set <PATH>         태그 파일 (JSON, object tagging put과 같은 형식)",
       "      --lock-enable            Object Lock 사용",
       "      --checksum               체크섬 모드",
       "      --checksum-type <TYPE>   체크섬 알고리즘 [possible values: CRC32, CRC32C, CRC64NVME, SHA1, SHA256, NONE]",
