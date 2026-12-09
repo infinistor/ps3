@@ -12,11 +12,11 @@ PowerShell에서 실행한다(Git Bash의 `/usr/bin/link`가 MSVC `link.exe`를 
 cargo build --release
 ```
 
-산출물은 `target\release\ps3.exe`다. 이 파일 하나와 `config.ini`만 옮기면 되고 .NET 런타임은 필요 없다.
+산출물은 `target\release\ps3.exe`다. 이 파일 하나와 `config.ini`만 옮기면 된다.
 
 ### Linux (정적 musl 바이너리)
 
-Windows 실행 파일(`.exe`)은 Linux에서 쓸 수 없다. Docker Desktop이 있는 Windows에서 저장소 루트의 `build-linux.ps1`(TESTCore `build.ps1`·`upload.ps1`과 같은 흐름)을 실행하면 `rust:alpine` 컨테이너에서 `x86_64-unknown-linux-musl` 정적 바이너리를 만들어 RPM으로 묶고, 대상 장비에 설치까지 한다. 대상 장비의 glibc 버전과 무관하게 실행되고 런타임 설치도 필요 없다. 대상은 RedHat 계열이며 CentOS 7.9, Rocky 8.10, Rocky 10.1에서 설치를 확인했다.
+Windows 실행 파일(`.exe`)은 Linux에서 쓸 수 없다. Docker Desktop이 있는 Windows에서 저장소 루트의 `build-linux.ps1`을 실행하면 `rust:alpine` 컨테이너에서 `x86_64-unknown-linux-musl` 정적 바이너리를 만들어 RPM으로 묶고, 대상 장비에 설치까지 한다. 대상 장비의 glibc 버전과 무관하게 실행된다. 대상은 RedHat 계열이며 CentOS 7.9, Rocky 8.10, Rocky 10.1에서 설치를 확인했다.
 
 ```powershell
 pwsh ./build-linux.ps1                 # 빌드 후 기본 대상(root@192.168.11.156)에 설치

@@ -1,6 +1,6 @@
 # ps3
 
-Controller·Worker 분산 부하 테스트와 CSV 통계 수집은 [분산 테스트 사용법](DISTRIBUTED.md)을 참고하세요. 설정 예제: [일반](sample.ini), [Controller](controller.sample.ini), [Worker](worker.sample.ini). 빌드·배포·전환·롤백 절차는 [운영 절차](docs/operations.md)에 있습니다.
+Controller·Worker 분산 부하 테스트와 CSV 통계 수집은 [분산 테스트 사용법](DISTRIBUTED.md)을 참고하세요. 설정 예제: [일반](sample.ini), [Controller](controller.sample.ini), [Worker](worker.sample.ini). 빌드·배포·릴리스 절차는 [운영 절차](docs/operations.md)에 있습니다.
 
 Claude Code에서 부하 테스트 실행·서버 모니터링·결과 수집을 자동화하려면 [부하 테스트 스킬](#claude-code-부하-테스트-스킬-load-test)을 참고하세요.
 
@@ -22,7 +22,7 @@ cargo build --release
 ```
 
 -   요구 사항: Rust stable. Windows에서는 Visual Studio Build Tools의 C++ 워크로드(MSVC 타깃 `x86_64-pc-windows-msvc`)가 필요하며, cargo는 PowerShell에서 실행한다(Git Bash의 `/usr/bin/link`가 MSVC `link.exe`를 가려 링크가 실패한다).
--   Release 빌드 산출물: `target/release/ps3`(Windows는 `ps3.exe`). 런타임 설치는 필요 없다.
+-   Release 빌드 산출물: `target/release/ps3`(Windows는 `ps3.exe`).
 -   Windows 실행 파일(`.exe`)은 Linux에서 쓸 수 없다. Linux용 정적 바이너리(musl)는 Docker Desktop이 있으면 `pwsh ./build-linux.ps1`로 빌드해 RPM으로 묶고 테스트 장비에 설치한다(기본 대상 `root@192.168.11.156`, `-SkipDeploy`면 빌드만, 대상은 `-Targets`로 지정. [운영 절차](docs/operations.md#linux-정적-musl-바이너리) 참고). `rust:alpine` 컨테이너에서 직접 만들 때는 다음과 같다.
     ```bash
     cargo build --release --target x86_64-unknown-linux-musl
@@ -48,7 +48,7 @@ ps3 controller -c controller.ini prepare
     ```
 -   공통 옵션(`-c, --config`, `--user`, `--url`, `--access-key`, `--secret-key`, `--admin`, `--debug`)은 어느 명령에나 붙일 수 있다.
 -   버전: `ps3 --version`(또는 `-v`, `ps3 version`).
--   전체 명령은 아래 [명령 목록](#명령-목록)에 있다. 옛 옵션식 명령(`--list-objects`, `--test-put` 등)은 v1.0.x까지만 쓸 수 있다.
+-   전체 명령은 아래 [명령 목록](#명령-목록)에 있다.
 
 ### 셸 자동완성
 
@@ -67,7 +67,7 @@ PowerShell은 `ps3 completion powershell | Out-String | Invoke-Expression`을 �
 `pwsh ./build-linux.ps1`이 만든 `dist/linux/ps3-<버전>-<릴리스>.x86_64.rpm`을 설치한다(정적 바이너리라 의존 패키지가 없다). RedHat 계열 x86_64 대상이며 CentOS 7.9, Rocky 8.10, Rocky 10.1에서 확인했다. `pwsh ./build-linux.ps1`을 `-SkipDeploy` 없이 실행하면 대상 장비에 올려 설치까지 한다.
 
 ```bash
-rpm -Uvh ps3-1.0.1-115.g20629ea.x86_64.rpm
+rpm -Uvh ps3-<버전>-<릴리스>.x86_64.rpm
 ```
 
 | 경로 | 내용 |
@@ -225,6 +225,7 @@ Claude Code에서 `/load-test`로 Linux 클라이언트의 ps3 부하 테스트�
 ## 명령 목록
 
 명령 트리는 `crates/cli/src/cli.rs`의 `TREE`에 있다. 명령마다 받는 옵션은 `ps3 <명령> --help`로 확인한다.
+
 #### `ps3 bucket`: 버킷 명령
 
 | 명령 | 설명 |
@@ -433,10 +434,9 @@ TESTCore(.NET)를 Rust로 옮겨 `v1.0.0`에서 이식을 마쳤고, 2026-12-05�
 -   [테스트 시나리오](docs/design/scenarios.md)
 -   [분산 실행](docs/design/distributed.md)
 
-## 알려진 이슈 (원본 동작을 그대로 옮긴 것)
+## 알려진 이슈
 
--   `[Jenkins]` 섹션의 DB 포트는 현재 `Port` 키로 읽히고 `JenkinsPort` 키가 Jenkins 포트가 아닌 DB 포트로 전달된다(원본 `ReadJenkinsConfig`, Rust는 `crates/config/src/config.rs`의 `jenkins_config`). Jenkins 연동 사용 시 값 확인이 필요하다.
--   `sample.ini`의 `[Third User]` 섹션은 현재 코드에서 읽지 않는다.
+-   `[Jenkins]` 섹션의 DB 포트는 현재 `Port` 키로 읽히고 `JenkinsPort` 키가 Jenkins 포트가 아닌 DB 포트로 전달된다(TESTCore `ReadJenkinsConfig`에서 옮겨 온 동작, `crates/config/src/config.rs`의 `jenkins_config`). Jenkins 연동 사용 시 값 확인이 필요하다.
 
 ## 참고 문서
 
