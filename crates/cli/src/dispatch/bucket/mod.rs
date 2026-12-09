@@ -217,6 +217,7 @@ pub(super) async fn run(ctx: &mut CommandContext, menu: MenuList) -> CommandResu
                 info!("{bucket_name} is exist!");
             } else {
                 error!("{bucket_name} is not exist.");
+                return Ok(-1);
             }
         }
         ListBuckets => {
