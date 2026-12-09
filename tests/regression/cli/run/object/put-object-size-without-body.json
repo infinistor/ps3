@@ -1,0 +1,16 @@
+{
+  "args": [
+    "object",
+    "put",
+    "-b",
+    "bucket1",
+    "-k",
+    "key1",
+    "--size",
+    "1M"
+  ],
+  "default": {
+    "status": 200
+  },
+  "dump": true
+}

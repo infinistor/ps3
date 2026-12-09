@@ -181,11 +181,12 @@ pub(super) async fn put_object(ctx: &CommandContext) -> CommandResult {
 
     if !blank(&o.file_path) {
         let path = o.file_path.as_deref().unwrap_or_default();
+        // 없는 파일이면 본문 없이 올리지 않고 실패한다.
         if !file_exists(path) {
-            println!("{}", usage::ERROR_FILE);
-        } else {
-            request.body = Some(PutBody::File(path.into()));
+            println!("{} ({path})", usage::ERROR_FILE);
+            return Ok(-1);
         }
+        request.body = Some(PutBody::File(path.into()));
 
         // md5sum 옵션이 활성화된 경우 또는 lock 모드 업로드시
         if o.md5sum || o.flag {
@@ -202,6 +203,10 @@ pub(super) async fn put_object(ctx: &CommandContext) -> CommandResult {
             request.content_md5 = Some(md5);
         }
         request.body = Some(PutBody::Text(body));
+    } else if o.file_size != -1 {
+        // 본문 없이 Content-Length만 보내면 서버가 본문을 기다리다 시간 초과로 끝난다.
+        println!("--size는 --file 또는 --body와 함께 써야 합니다.");
+        return Ok(-1);
     }
 
     // 객체의 이름 설정시

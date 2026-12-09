@@ -16,7 +16,7 @@
 //!   days·years를 둘 다 주거나 하나도 안 줘도 안내만 출력하고 요청을 보낸다. `PutObjectRetention`은 반대로
 //!   `Governance`가 아니면 `Compliance`다.
 //! - `DeleteObjects`·`PutObjectLock`의 로그는 `--key`(보통 비어 있음)를 출력한다. `GetObjectLock`도 같다.
-//! - `PutObject`에서 `--file`이 없는 파일이면 안내만 하고 본문 없이 업로드한다(`--md5sum`이면 `FileNotFoundException`).
+//! - `PutObject`에서 `--file`이 없는 파일이거나, `--file`·`--body` 없이 `--size`만 주면 업로드하지 않고 -1로 끝난다.
 //!   키가 없으면 요청을 만들 때 `ArgumentException`이다. 태그에 `=`가 없으면 `IndexOutOfRangeException`.
 //! - `PutObjects`의 키는 파일의 전체 경로에서 `:`만 `/`로 바꾼 값이다.
 //! - `GetPresignedUrl`·`PutObjectRetention`은 `DateTime.Now`/`DateTime.TryParse`를 쓰므로 현지 시간대에 따라 달라진다.

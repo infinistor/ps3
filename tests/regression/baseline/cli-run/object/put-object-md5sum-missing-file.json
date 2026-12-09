@@ -4,8 +4,7 @@
   "stderr": [],
   "stdout": [
     "INFO  <TIME> : Main start",
-    "파일을 찾을 수 없습니다.",
-    "ERROR <TIME> : System.IO.FileNotFoundException: Could not find file '<DIR>\\missing.txt'.",
-    "File name: '<DIR>\\missing.txt'"
+    "파일을 찾을 수 없습니다. (missing.txt)",
+    "INFO  <TIME> : Main complete time = <N>ms"
   ]
 }
