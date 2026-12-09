@@ -4,7 +4,6 @@
 
 ## 시나리오 오류
 
--   [ ] **`test multi-delete`**: `test multi-delete ... --count 4 -k same.bin`에서 서버가 `The XML you provided was not well-formed or did not validate against our published schema.`로 거부한다. 요청 XML 확인 필요.
 -   [ ] **`test find-tag`**: `--tag 1`처럼 `:`이 없는 값을 주면 `System.IndexOutOfRangeException`. 도움말 형식은 `tag1:value1`이므로 형식을 검사해 안내 메시지를 내야 한다.
 -   [ ] **`bucket clear-current`**: 빈 버킷이면 `System.NullReferenceException`을 `ERROR`로 남긴다. 이식 때 원본 동작대로 둔 것(`crates/scenarios/src/clear.rs` 모듈 주석). 빈 버킷은 정상 종료로 바꿀지 결정 필요.
 -   [ ] **`test get-v3`**: 같은 버킷에 `test prepare-dir`이 만든 디렉터리 객체(`.../dir/_00000/`, 크기 0)를 읽어 `FileSize does not match!(64000 != 0)`. 테스트 순서 문제인지 시나리오가 디렉터리 객체를 걸러야 하는지 확인 필요.
@@ -23,7 +22,7 @@ KSAN 서버(192.168.11.156:7070)에서 실패했지만 서버 미지원·권한 
 
 -   `bucket list-directory`, `bucket policy put`, `object retention put`: `Forbidden`
 -   `bucket acl put`(canned ACL): `Your request is missing a required header.`
--   `bucket lifecycle put`: 스모크 테스트 형식이 `not well-formed`로 거부됨
+-   `bucket lifecycle put`: KSAN은 규칙마다 `Filter`가 있어야 하고 `Expiration`에 `Days`와 `ExpiredObjectDeleteMarker`를 함께 쓰면 거부한다(AWS 규격과 같음). 도움말 예제(`Filter: null`)는 이 서버에서 실패하므로 예제에 `"Filter": {"Prefix": ""}`를 넣을지 결정 필요.
 -   `bucket analytics put`: `InternalServerError`, `analytics list`: `Error Code OK`
 -   `object change-storage-class`: `403 Forbidden, ErrorCode : InvalidAccessKeyId`
 -   `test used-size`: MySQL 접속 필요(테스트 환경에 없음)

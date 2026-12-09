@@ -39,7 +39,7 @@ use std::sync::{Arc, Mutex};
 
 use aws_sdk_s3::types::{
     BucketLifecycleConfiguration, BucketVersioningStatus, ExpirationStatus, LifecycleExpiration,
-    LifecycleRule, NoncurrentVersionExpiration,
+    LifecycleRule, LifecycleRuleFilter, NoncurrentVersionExpiration,
 };
 use ps3_clients::file_util::create_random_file;
 use ps3_clients::up_down::{UpDownClient, UpDownError};
@@ -494,15 +494,14 @@ impl UpDownTest {
         self.client
             .put_bucket_versioning(&bucket, Some(BucketVersioningStatus::Enabled))
             .await?;
-        let rule = LifecycleRule::builder()
+        // 원본은 규칙 하나에 `Days`와 `ExpiredObjectDeleteMarker`를 함께 넣고 `Filter`도 없어 S3 규격에 맞지 않았다
+        // (KSAN·AWS 모두 MalformedXML). 버킷 전체(`Prefix` 빈 값)에 두 규칙으로 나눠 건다.
+        let all_objects = || LifecycleRuleFilter::builder().prefix("").build();
+        let expire = LifecycleRule::builder()
             .id("Rule1")
             .status(ExpirationStatus::Enabled)
-            .expiration(
-                LifecycleExpiration::builder()
-                    .days(1)
-                    .expired_object_delete_marker(true)
-                    .build(),
-            )
+            .filter(all_objects())
+            .expiration(LifecycleExpiration::builder().days(1).build())
             .noncurrent_version_expiration(
                 NoncurrentVersionExpiration::builder()
                     .noncurrent_days(1)
@@ -510,8 +509,20 @@ impl UpDownTest {
             )
             .build()
             .map_err(|e| ScenarioError::new("System.ArgumentException", e.to_string()))?;
+        let delete_marker = LifecycleRule::builder()
+            .id("Rule2")
+            .status(ExpirationStatus::Enabled)
+            .filter(all_objects())
+            .expiration(
+                LifecycleExpiration::builder()
+                    .expired_object_delete_marker(true)
+                    .build(),
+            )
+            .build()
+            .map_err(|e| ScenarioError::new("System.ArgumentException", e.to_string()))?;
         let lifecycle = BucketLifecycleConfiguration::builder()
-            .rules(rule)
+            .rules(expire)
+            .rules(delete_marker)
             .build()
             .map_err(|e| ScenarioError::new("System.ArgumentException", e.to_string()))?;
         self.client
