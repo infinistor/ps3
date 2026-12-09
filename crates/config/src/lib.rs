@@ -20,5 +20,5 @@ pub use sections::{
     CompareConfig, DbConfig, DuplicateConfig, ListObjConfig, MainConfig, MultiSystemConfig,
     MultiSystemView, UpDownConfig, UsedSizeConfig,
 };
-pub use user_data::UserData;
+pub use user_data::{UserData, mask_secret};
 pub use util::UtilError;

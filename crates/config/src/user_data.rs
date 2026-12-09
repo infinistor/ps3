@@ -42,6 +42,14 @@ impl UserData {
         }
     }
 
+    /// 화면·로그 출력용 사본. SecretKey는 끝 4자만 남긴다(`****abcd`).
+    pub fn masked(&self) -> Self {
+        Self {
+            secret_key: mask_secret(&self.secret_key),
+            ..self.clone()
+        }
+    }
+
     /// `IsEmpty`(JSON 제외): AccessKey, SecretKey, URL 중 하나라도 공백이면 true.
     pub fn is_empty(&self) -> bool {
         self.access_key.trim().is_empty()
@@ -98,6 +106,19 @@ impl UserData {
     }
 }
 
+/// 비밀 값을 끝 4자만 남기고 가린다. 4자 이하면 모두 `*`이다.
+pub fn mask_secret(secret: &str) -> String {
+    let chars: Vec<char> = secret.chars().collect();
+    if chars.len() <= 4 {
+        "*".repeat(chars.len())
+    } else {
+        format!(
+            "****{}",
+            chars[chars.len() - 4..].iter().collect::<String>()
+        )
+    }
+}
+
 fn find_slashes(units: &[u16]) -> Option<usize> {
     units.windows(2).position(|w| w == [b'/' as u16; 2])
 }
@@ -110,6 +131,18 @@ fn null_as_empty<'de, D: Deserializer<'de>>(deserializer: D) -> Result<String, D
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn masks_secret() {
+        assert_eq!(mask_secret(""), "");
+        assert_eq!(mask_secret("abc"), "***");
+        assert_eq!(mask_secret("abcdefgh"), "****efgh");
+        let u = UserData::new("http://a", "", "ak", "secretkey").masked();
+        assert_eq!(
+            (u.access_key.as_str(), u.secret_key.as_str()),
+            ("ak", "****tkey")
+        );
+    }
 
     #[test]
     fn host_and_port() {

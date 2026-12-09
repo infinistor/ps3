@@ -46,15 +46,7 @@ fn is_user(section: &IniSection) -> bool {
 
 /// Secret Key는 끝 4자리만 보인다.
 fn mask(secret: &str) -> String {
-    let chars: Vec<char> = secret.chars().collect();
-    if chars.len() <= 4 {
-        "*".repeat(chars.len().min(4))
-    } else {
-        format!(
-            "****{}",
-            chars[chars.len() - 4..].iter().collect::<String>()
-        )
-    }
+    ps3_config::mask_secret(secret)
 }
 
 /// 명령을 실행하고 종료 코드를 돌려준다.

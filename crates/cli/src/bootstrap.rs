@@ -98,9 +98,9 @@ pub fn load(options: &mut CommandOptions) -> Option<Config> {
         config.main_user.set_secret_key(secret_key);
     }
     if options.debug {
-        info!("{}", to_dotnet_json(&config.main_user));
+        info!("{}", to_dotnet_json(&config.main_user.masked()));
         if options.another {
-            info!("{}", to_dotnet_json(&config.alt_user));
+            info!("{}", to_dotnet_json(&config.alt_user.masked()));
         }
     }
     Some(config)
