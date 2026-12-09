@@ -5,10 +5,16 @@ use crate::xml_doc::XmlError;
 
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 pub enum KsanError {
-    /// `System.ArgumentException`. 입력 검증 실패와, 200/204가 아닌 응답(원본 `KsanException`이
-    /// 응답 본문을 두 번 읽다가 `Stream was not readable.`로 실패하는 동작)이 여기에 해당한다.
+    /// `System.ArgumentException`. 입력 검증 실패.
     #[error("{0}")]
     Argument(String),
+    /// 서버가 200/204가 아닌 상태로 응답한 경우. `code`·`message`는 응답 `Error` XML 값(없으면 빈 문자열).
+    #[error("{}", service_message(*status, code, message))]
+    Service {
+        status: u16,
+        code: String,
+        message: String,
+    },
     /// `System.ArgumentNullException`. `DeleteBucketTagIndex`처럼 리전이 없는 서명.
     #[error("Value cannot be null. (Parameter '{0}')")]
     ArgumentNull(&'static str),
@@ -26,14 +32,29 @@ pub enum KsanError {
     Http(String),
 }
 
-/// 원본 `KsanException(HttpResponseMessage)`가 결국 던지는 메시지.
-pub const STREAM_NOT_READABLE: &str = "Stream was not readable.";
+/// `StatusCode : 403 Forbidden, ErrorCode : AccessDenied, Message : ...` 형식(없는 항목은 뺀다).
+fn service_message(status: u16, code: &str, message: &str) -> String {
+    let reason = http::StatusCode::from_u16(status)
+        .ok()
+        .and_then(|s| s.canonical_reason())
+        .map(|r| format!(" {r}"))
+        .unwrap_or_default();
+    let mut text = format!("StatusCode : {status}{reason}");
+    if !code.is_empty() {
+        text.push_str(&format!(", ErrorCode : {code}"));
+    }
+    if !message.is_empty() {
+        text.push_str(&format!(", Message : {message}"));
+    }
+    text
+}
 
 impl KsanError {
     /// 원본에서 던지던 예외의 전체 형식 이름(`_log.Error(e)` 출력의 첫 부분).
     pub fn dotnet_type(&self) -> &'static str {
         match self {
             Self::Argument(_) => "System.ArgumentException",
+            Self::Service { .. } => "Amazon.S3.AmazonS3Exception",
             Self::ArgumentNull(_) => "System.ArgumentNullException",
             Self::InvalidOperation(_) => "System.InvalidOperationException",
             Self::Format(_) => "System.FormatException",

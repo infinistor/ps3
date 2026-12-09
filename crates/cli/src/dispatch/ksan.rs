@@ -8,11 +8,10 @@
 //! - `ListBucketTagSearch --debug`는 응답을 JSON으로 먼저 출력한다. 목록 출력의 수정 시각은 `yyyy-mm-dd HH:MM:ss`로
 //!   분과 월이 뒤바뀐다. 객체 이름이 없으면(`Key == null`) `NullReferenceException`이다.
 //!
+//! - 서버 오류는 `Amazon.S3.AmazonS3Exception: StatusCode : 404 Not Found, ErrorCode : ..., Message : ...`로 기록한다.
+//!
 //! 원본 버그(그대로 둔다)
 //!
-//! - `DeleteBucketTagIndex`는 서명 리전이 `null`이라 요청을 보내기 전에 항상
-//!   `System.ArgumentNullException: Value cannot be null. (Parameter 's')`로 실패한다.
-//! - `KsanException`은 응답 본문을 두 번 읽어 오류 내용과 관계없이 `Stream was not readable.`이다.
 //! - `ListBucketTagSearch`의 날짜 형식 `yyyy-mm-dd HH:MM:ss`(분 `mm`과 월 `MM`이 뒤바뀜).
 
 use std::time::Instant;

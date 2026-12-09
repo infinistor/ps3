@@ -5,7 +5,7 @@
   "stdout": [
     "INFO  <TIME> : Main start",
     "INFO  <TIME> : DeleteBucketTagIndex Start",
-    "ERROR <TIME> : System.ArgumentNullException: Value cannot be null. (Parameter 's')",
+    "ERROR <TIME> : System.ArgumentException: 버킷 이름이 비어있습니다.",
     "INFO  <TIME> : Main complete time = <N>ms"
   ]
 }

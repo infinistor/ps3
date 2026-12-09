@@ -32,8 +32,8 @@
   },
   "result": null,
   "error": {
-    "type": "System.InvalidOperationException",
-    "message": "There is an error in XML document (1, 1).",
+    "type": "Amazon.S3.AmazonS3Exception",
+    "message": "StatusCode : 500 Internal Server Error",
     "errorResponse": null
   }
 }

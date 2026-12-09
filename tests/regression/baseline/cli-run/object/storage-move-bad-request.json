@@ -20,6 +20,6 @@
   "stdout": [
     "INFO  <TIME> : Main start",
     "INFO  <TIME> : StorageMove Start",
-    "ERROR <TIME> : System.ArgumentException: Stream was not readable."
+    "ERROR <TIME> : Amazon.S3.AmazonS3Exception: StatusCode : 400 Bad Request"
   ]
 }

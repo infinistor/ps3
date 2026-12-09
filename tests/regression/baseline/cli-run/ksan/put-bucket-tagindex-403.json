@@ -15,6 +15,6 @@
   "stdout": [
     "INFO  <TIME> : Main start",
     "INFO  <TIME> : PutBucketTagIndex Start",
-    "ERROR <TIME> : System.ArgumentException: Stream was not readable."
+    "ERROR <TIME> : Amazon.S3.AmazonS3Exception: StatusCode : 403 Forbidden, ErrorCode : AccessDenied, Message : Access Denied"
   ]
 }

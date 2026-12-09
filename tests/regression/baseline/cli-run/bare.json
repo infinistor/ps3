@@ -650,28 +650,18 @@
     "stdout": [
       "INFO  <TIME> : Main start",
       "INFO  <TIME> : DeleteBucketTagIndex Start",
-      "ERROR <TIME> : System.ArgumentNullException: Value cannot be null. (Parameter 's')",
+      "ERROR <TIME> : System.ArgumentException: 버킷 이름이 비어있습니다.",
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },
   "bucket tag-index get": {
     "exitCode": 0,
-    "requests": [
-      {
-        "body": null,
-        "headers": [],
-        "method": "GET",
-        "path": "//",
-        "query": [
-          "tag-index"
-        ]
-      }
-    ],
+    "requests": [],
     "stderr": [],
     "stdout": [
       "INFO  <TIME> : Main start",
       "INFO  <TIME> : GetBucketTagIndex Start",
-      "ERROR <TIME> : System.InvalidOperationException: There is an error in XML document (0, 0).",
+      "ERROR <TIME> : System.ArgumentException: 버킷 이름이 비어있습니다.",
       "INFO  <TIME> : Main complete time = <N>ms"
     ]
   },

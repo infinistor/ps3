@@ -8,9 +8,9 @@
 //! - 보내는 헤더는 원본과 같은 것만 보낸다(`X-Amz-Content-SHA256`, `X-Amz-Date`, `Host`, `Authorization`,
 //!   `Content-Type: text/plain`, `Content-Length`와 storagemove의 백엔드 헤더). GET·DELETE에도
 //!   `Content-Length: 0`을 보낸다. 그래서 기본 헤더를 붙이는 reqwest 대신 hyper를 직접 쓴다.
-//! - `DeleteBucketTagIndex`만 리전을 지정하지 않아 서명 단계에서 `ArgumentNullException`으로 실패한다.
-//! - 200(DELETE는 204)이 아닌 응답은 오류 XML 내용과 관계없이 `Stream was not readable.`로 실패한다.
-//!   본문이 `Error` XML이 아니면 그 전에 XML 오류(`InvalidOperationException`)로 실패한다.
+//! - 200(DELETE는 204)이 아닌 응답은 상태 코드와 `Error` XML의 코드·메시지를 담은 [`KsanError::Service`]다.
+//!   (원본은 응답 본문을 두 번 읽어 내용과 관계없이 `Stream was not readable.`이었고, `DeleteBucketTagIndex`는
+//!   리전 없이 서명해 요청 전에 실패했다.)
 
 pub mod error;
 pub mod model;
@@ -32,7 +32,6 @@ use crate::signer::{
     AuthorizationHeaderSigner, EMPTY_BODY_SHA256, Headers, X_AMZ_CONTENT_SHA256, add_header,
     to_hex_string,
 };
-use error::STREAM_NOT_READABLE;
 
 const HEADER_DATA: &str = "NONE";
 const HEADER_BACKEND: &str = "x-ifs-backend";
@@ -51,13 +50,6 @@ pub struct KsanClient {
     secret_key: String,
     debug: bool,
     http: HttpTransport,
-}
-
-/// 서명에 넘길 리전. 원본은 `DeleteBucketTagIndex`만 지정하지 않았다(`null`).
-#[derive(Clone, Copy)]
-enum Region {
-    Empty,
-    Null,
 }
 
 impl KsanClient {
@@ -117,7 +109,6 @@ impl KsanClient {
         &self,
         uri: &DotnetUri,
         method: &str,
-        region: Region,
         headers: &mut Headers,
         query: &str,
         body_hash: &str,
@@ -126,10 +117,7 @@ impl KsanClient {
             endpoint: uri,
             http_method: method,
             service: Some(SERVICE),
-            region: match region {
-                Region::Empty => Some(""),
-                Region::Null => None,
-            },
+            region: Some(""),
         };
         let authorization = signer.compute_signature(
             headers,
@@ -144,19 +132,15 @@ impl KsanClient {
         Ok(())
     }
 
-    /// 원본 `DeleteBucketTagIndex`. 리전이 없어 항상 `ArgumentNullException`으로 실패한다.
+    /// 원본 `DeleteBucketTagIndex`.
     pub async fn delete_bucket_tag_index(&self, bucket_name: &str) -> Result<(), KsanError> {
+        if bucket_name.is_empty() {
+            return Err(KsanError::Argument("버킷 이름이 비어있습니다.".into()));
+        }
         let query = "tag-index";
         let uri = self.uri(&format!("{bucket_name}/?{query}"))?;
         let mut headers = Self::base_headers(EMPTY_BODY_SHA256, 0);
-        self.sign(
-            &uri,
-            "DELETE",
-            Region::Null,
-            &mut headers,
-            query,
-            EMPTY_BODY_SHA256,
-        )?;
+        self.sign(&uri, "DELETE", &mut headers, query, EMPTY_BODY_SHA256)?;
         let response = self.send(&uri, Method::DELETE, &headers, "").await?;
         expect_status(&response, 204)
     }
@@ -166,17 +150,13 @@ impl KsanClient {
         &self,
         bucket_name: &str,
     ) -> Result<TagIndexingConfiguration, KsanError> {
+        if bucket_name.is_empty() {
+            return Err(KsanError::Argument("버킷 이름이 비어있습니다.".into()));
+        }
         let query = "tag-index";
         let uri = self.uri(&format!("{bucket_name}/?{query}"))?;
         let mut headers = Self::base_headers(EMPTY_BODY_SHA256, 0);
-        self.sign(
-            &uri,
-            "GET",
-            Region::Empty,
-            &mut headers,
-            query,
-            EMPTY_BODY_SHA256,
-        )?;
+        self.sign(&uri, "GET", &mut headers, query, EMPTY_BODY_SHA256)?;
         let response = self.send(&uri, Method::GET, &headers, "").await?;
         expect_status(&response, 200)?;
         Ok(TagIndexingConfiguration::from_xml(&response.body)?)
@@ -206,14 +186,7 @@ impl KsanClient {
         );
         let uri = self.uri(&format!("{bucket_name}/?{query}"))?;
         let mut headers = Self::base_headers(EMPTY_BODY_SHA256, 0);
-        self.sign(
-            &uri,
-            "GET",
-            Region::Empty,
-            &mut headers,
-            &query,
-            EMPTY_BODY_SHA256,
-        )?;
+        self.sign(&uri, "GET", &mut headers, &query, EMPTY_BODY_SHA256)?;
         let response = self.send(&uri, Method::GET, &headers, "").await?;
         expect_status(&response, 200)?;
         Ok(ListBucketTagSearchResult::from_xml(&response.body)?)
@@ -230,14 +203,7 @@ impl KsanClient {
         let content_hash = to_hex_string(&Sha256::digest(content.as_bytes()), true);
         // 원본은 string.Length(UTF-16 길이)를 쓴다. 내용이 ASCII라 바이트 수와 같다.
         let mut headers = Self::base_headers(&content_hash, content.encode_utf16().count());
-        self.sign(
-            &uri,
-            "PUT",
-            Region::Empty,
-            &mut headers,
-            query,
-            &content_hash,
-        )?;
+        self.sign(&uri, "PUT", &mut headers, query, &content_hash)?;
         let response = self.send(&uri, Method::PUT, &headers, &content).await?;
         expect_status(&response, 200)
     }
@@ -261,14 +227,7 @@ impl KsanClient {
         let mut headers = Self::base_headers(EMPTY_BODY_SHA256, 0);
         headers.push((HEADER_BACKEND.into(), HEADER_DATA.into()));
         headers.push((HEADER_KSAN_BACKEND.into(), HEADER_DATA.into()));
-        self.sign(
-            &uri,
-            "POST",
-            Region::Empty,
-            &mut headers,
-            &query,
-            EMPTY_BODY_SHA256,
-        )?;
+        self.sign(&uri, "POST", &mut headers, &query, EMPTY_BODY_SHA256)?;
         let response = self.send(&uri, Method::POST, &headers, "").await?;
         expect_status(&response, 200)
     }
@@ -295,17 +254,18 @@ impl KsanClient {
     }
 }
 
-/// 기대한 상태 코드가 아니면 원본 `new KsanException(response)`와 같은 오류를 만든다.
+/// 기대한 상태 코드가 아니면 상태 코드와 서버가 보낸 `Error` XML의 코드·메시지로 오류를 만든다.
+/// 본문이 비었거나 `Error` XML이 아니면 코드·메시지 없이 상태 코드만 담는다.
 fn expect_status(response: &Response, expected: u16) -> Result<(), KsanError> {
     if response.status == expected {
         return Ok(());
     }
-    // 첫 번째 `GetErrorResponse`: 공백 본문이면 통과, 아니면 `Error` XML로 읽는다(실패하면 그 예외).
-    if !response.body.trim().is_empty() {
-        KsanErrorResponse::from_xml(&response.body)?;
-    }
-    // 두 번째 `GetErrorResponse`: 이미 닫힌 스트림을 다시 읽다가 실패한다.
-    Err(KsanError::Argument(STREAM_NOT_READABLE.into()))
+    let error = KsanErrorResponse::from_xml(&response.body).unwrap_or_default();
+    Err(KsanError::Service {
+        status: response.status,
+        code: error.code.unwrap_or_default(),
+        message: error.message.unwrap_or_default(),
+    })
 }
 
 /// .NET `WebUtility.UrlEncode`: 영숫자와 `-_.!*()`는 그대로, 공백은 `+`, 나머지는 UTF-8 `%XX`(대문자).
@@ -338,5 +298,29 @@ mod tests {
     fn web_utility_encoding() {
         assert_eq!(web_utility_url_encode("a b~é"), "a+b%7E%C3%A9");
         assert_eq!(web_utility_url_encode("!()*-._09AZaz"), "!()*-._09AZaz");
+    }
+
+    #[test]
+    fn error_status_keeps_server_message() {
+        let response = |status, body: &str| Response {
+            status,
+            body: body.into(),
+        };
+        assert!(expect_status(&response(204, ""), 204).is_ok());
+        let error = expect_status(
+            &response(
+                404,
+                "<Error><Code>NoSuchBucket</Code><Message>The specified bucket does not exist</Message></Error>",
+            ),
+            200,
+        )
+        .unwrap_err();
+        assert_eq!(error.dotnet_type(), "Amazon.S3.AmazonS3Exception");
+        assert_eq!(
+            error.to_string(),
+            "StatusCode : 404 Not Found, ErrorCode : NoSuchBucket, Message : The specified bucket does not exist"
+        );
+        let error = expect_status(&response(501, "not xml"), 200).unwrap_err();
+        assert_eq!(error.to_string(), "StatusCode : 501 Not Implemented");
     }
 }

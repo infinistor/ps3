@@ -1,11 +1,21 @@
 {
   "exitCode": 0,
-  "requests": [],
+  "requests": [
+    {
+      "body": null,
+      "headers": [],
+      "method": "DELETE",
+      "path": "/bucket1/",
+      "query": [
+        "tag-index"
+      ]
+    }
+  ],
   "stderr": [],
   "stdout": [
     "INFO  <TIME> : Main start",
     "INFO  <TIME> : DeleteBucketTagIndex Start",
-    "ERROR <TIME> : System.ArgumentNullException: Value cannot be null. (Parameter 's')",
+    "INFO  <TIME> : Success! complete time = <N>ms",
     "INFO  <TIME> : Main complete time = <N>ms"
   ]
 }

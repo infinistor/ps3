@@ -1,21 +1,11 @@
 {
   "exitCode": 0,
-  "requests": [
-    {
-      "body": null,
-      "headers": [],
-      "method": "GET",
-      "path": "//",
-      "query": [
-        "tag-index"
-      ]
-    }
-  ],
+  "requests": [],
   "stderr": [],
   "stdout": [
     "INFO  <TIME> : Main start",
     "INFO  <TIME> : GetBucketTagIndex Start",
-    "INFO  <TIME> : Bucket() TagIndex Config is Enabled. complete time = <N>ms",
+    "ERROR <TIME> : System.ArgumentException: 버킷 이름이 비어있습니다.",
     "INFO  <TIME> : Main complete time = <N>ms"
   ]
 }

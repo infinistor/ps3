@@ -32,8 +32,8 @@
   },
   "result": null,
   "error": {
-    "type": "System.ArgumentException",
-    "message": "Stream was not readable.",
+    "type": "Amazon.S3.AmazonS3Exception",
+    "message": "StatusCode : 204 No Content",
     "errorResponse": null
   }
 }

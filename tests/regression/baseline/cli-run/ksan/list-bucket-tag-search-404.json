@@ -18,6 +18,6 @@
   "stdout": [
     "INFO  <TIME> : Main start",
     "INFO  <TIME> : ListBucketTagSearch Start",
-    "ERROR <TIME> : System.ArgumentException: Stream was not readable."
+    "ERROR <TIME> : Amazon.S3.AmazonS3Exception: StatusCode : 404 Not Found, ErrorCode : NoSuchBucket, Message : The specified bucket does not exist"
   ]
 }
