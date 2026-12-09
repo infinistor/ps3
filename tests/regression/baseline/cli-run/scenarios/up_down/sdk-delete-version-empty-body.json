@@ -1,5 +1,5 @@
 {
-  "exitCode": -1073741819,
+  "exitCode": 0,
   "requests": [
     {
       "body": null,
@@ -22,12 +22,22 @@
       ]
     }
   ],
-  "stderr": [
-    "Unhandled exception. System.NullReferenceException: Object reference not set to an instance of an object."
-  ],
+  "stderr": [],
   "stdout": [
     "INFO  <TIME> : Main start",
     "INFO  <TIME> : ListVersions Delete Test Initialize",
-    "INFO  <TIME> : ListVersions Delete Test Start"
+    "INFO  <TIME> : ListVersions Delete Test Start",
+    "INFO  <TIME> : ",
+    "--------------------------------------------------------------",
+    " [DELETE TEST FINAL RESULTS]",
+    " Delete Success  :         0",
+    " Delete Error    :         0",
+    " Total Average   : <N> file/sec",
+    " Total Bandwidth : <N>/s",
+    " Success Ratio   :     0.000 %",
+    " Total Time      : <N> sec",
+    "--------------------------------------------------------------",
+    "INFO  <TIME> : ListVersions Delete Test End",
+    "INFO  <TIME> : Main complete time = <N>ms"
   ]
 }

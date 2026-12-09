@@ -635,8 +635,13 @@ impl UpDownClient {
             if self.quit.get() {
                 break;
             }
-            // 원본 `Versions`는 버전과 삭제 마커를 문서 순서로 담는다(`null`이면 `NullReferenceException`).
-            let versions = response.entries().ok_or(UpDownError::NullReference)?;
+            // `Versions`는 버전과 삭제 마커를 문서 순서로 담는다. 원본은 빈 목록(`null`)이면
+            // `NullReferenceException`으로 프로세스가 끝났으나, 지울 버전이 없는 것으로 보고 끝낸다.
+            let versions = response.entries().unwrap_or_default();
+            if versions.is_empty() {
+                self.quit.set(true);
+                break;
+            }
             if bulk {
                 let keys: Vec<(String, Option<String>)> = versions
                     .iter()
@@ -652,11 +657,14 @@ impl UpDownClient {
                     .delete_objects(&self.bucket_name, &keys, None, None)
                     .await?
                     .output;
-                // 원본은 null 확인 없이 `.Count`를 읽는다.
-                let deleted = delete.deleted.as_ref().ok_or(UpDownError::NullReference)?;
-                self.stats.delete.add_success(deleted.len() as i64);
-                let errors = delete.errors.as_ref().ok_or(UpDownError::NullReference)?;
-                self.stats.delete.add_error(errors.len() as i64);
+                // 원본은 null 확인 없이 `.Count`를 읽어, 오류가 없거나(`Errors` 없음) 모두 실패하면
+                // (`Deleted` 없음) `NullReferenceException`으로 끝났다. 없는 목록은 0개로 센다.
+                self.stats
+                    .delete
+                    .add_success(delete.deleted.as_ref().map_or(0, Vec::len) as i64);
+                self.stats
+                    .delete
+                    .add_error(delete.errors.as_ref().map_or(0, Vec::len) as i64);
             } else {
                 for item in versions {
                     if self.quit.get() {

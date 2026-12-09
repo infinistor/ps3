@@ -1,6 +1,6 @@
 {
   "port": 62285,
-  "quit": false,
+  "quit": true,
   "requests": [
     "GET /my-bucket/?versions&max-keys=1000&prefix=TH_001 HTTP/1.1",
     "POST /my-bucket/?delete HTTP/1.1"
@@ -30,8 +30,5 @@
     "loopEnd": 0
   },
   "logs": [],
-  "error": {
-    "type": "System.NullReferenceException",
-    "message": "Object reference not set to an instance of an object."
-  }
+  "error": null
 }

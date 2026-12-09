@@ -4,8 +4,6 @@
 
 ## 우선 처리
 
--   [ ] **`test delete-version`: 비정상 종료**
-    -   버전 관리 버킷에서 `test delete-version -b <버킷> --thread 2 --count 10 --size 4K`가 `ListVersions Delete Test Start` 직후 `Unhandled exception. System.NullReferenceException`으로 죽는다.
 -   [ ] **`test head`: `--times`를 무시**
     -   `--times 5`(config `Times = 5`)를 줘도 끝나지 않고 계속 돌았다(180초 제한으로 강제 종료). 다른 시간 기반 시나리오(put, get, mix 등)는 `--times`대로 끝났다.
     -   위치: `crates/scenarios/src/up_down.rs`의 `head()`.
