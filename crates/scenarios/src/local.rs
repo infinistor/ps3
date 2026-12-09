@@ -1,4 +1,5 @@
-//! `Test/LocalTest.cs`: 로컬 파일시스템 대상 Prepare·Put·Get·GetV2·PutGet·Delete 부하 테스트.
+//! `Test/LocalTest.cs`: 로컬 파일시스템 대상 Prepare·Put·Get·GetV2·PutGet 부하 테스트.
+//! 원본의 `Delete`는 스레드끼리 같은 파일을 지우려다 끝없이 실패해 없앴다.
 //!
 //! 원본과 같게 맞춘 동작
 //!
@@ -10,8 +11,8 @@
 //! 원본 특이점(그대로 둔다)
 //!
 //! - Ctrl+C 처리가 없다. 클라이언트의 종료 신호는 테스트가 갖는 토큰(취소되지 않는다)에만 묶는다.
-//! - `Read`·`ReadV2`·`Delete`는 대상 디렉터리가 없으면 `Target directory not found`만 남기고 끝난다(결과 출력·저장 없음).
-//! - `Delete`·`ReadV2`는 시간 제한 없이 스레드가 끝날 때까지 기다린다.
+//! - `Read`·`ReadV2`는 대상 디렉터리가 없으면 `Target directory not found`만 남기고 끝난다(결과 출력·저장 없음).
+//! - `ReadV2`는 시간 제한 없이 스레드가 끝날 때까지 기다린다.
 //! - 스레드 작업 시작은 항상 성공한다(스레드가 0개여도 최종 결과를 출력한다).
 
 use std::path::Path;
@@ -42,7 +43,6 @@ enum Report {
     Read,
     ReadV2,
     Mix,
-    Delete,
 }
 
 /// 원본 `LocalTest`.
@@ -188,8 +188,6 @@ impl LocalTest {
             (Report::ReadV2, true) => stats.read_v2_final_message(total, times),
             (Report::Mix, false) => stats.mix_message(times),
             (Report::Mix, true) => stats.mix_final_message(times),
-            (Report::Delete, false) => stats.delete_message(times),
-            (Report::Delete, true) => stats.delete_final_message(times),
         };
         log_info(&message);
     }
@@ -277,25 +275,6 @@ impl LocalTest {
         self.print(Report::Mix, true);
         self.save_result_to_json("Local Write/Read(1:1)");
         info!("Local PutGet Test End");
-        Ok(())
-    }
-
-    /// 로컬 파일 삭제 테스트(원본 `Delete`).
-    pub async fn delete(&mut self) -> Result<(), ScenarioError> {
-        self.mark_start();
-        info!("Local Delete Test Initialize");
-        if !self.target_exists() {
-            return Ok(());
-        }
-        self.add_clients(false, |client| client.delete());
-        info!("Local Delete Test Start");
-        self.start().await;
-        // 삭제는 시간 제한 없이 파일이 없을 때까지
-        self.watch(false, Report::Delete).await;
-        self.test_stop().await;
-        self.print(Report::Delete, true);
-        self.save_result_to_json("Local Delete");
-        info!("Local Delete Test End");
         Ok(())
     }
 

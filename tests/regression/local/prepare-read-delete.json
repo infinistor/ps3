@@ -13,9 +13,6 @@
       "etagCheck": true,
       "op": "read-v2",
       "maxCount": 3
-    },
-    {
-      "op": "delete"
     }
   ]
 }

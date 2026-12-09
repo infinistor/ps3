@@ -17,7 +17,6 @@ pub(super) async fn run(ctx: &mut CommandContext, menu: MenuList) -> CommandResu
         | LocalGetTest
         | LocalGetTestV2
         | LocalPutGetTest
-        | LocalDeleteTest
         | LocalMultipartPrepareTest
         | LocalMultipartPutTest
         | LocalMultipartGetTest
@@ -106,8 +105,7 @@ async fn local(ctx: &mut CommandContext, menu: MenuList) -> CommandResult {
         LocalPutTest | LocalMultipartPutTest => test.write().await?,
         LocalGetTest | LocalMultipartGetTest => test.read().await?,
         LocalGetTestV2 | LocalMultipartGetTestV2 => test.read_v2(start).await?,
-        LocalPutGetTest | LocalMultipartPutGetTest => test.put_get().await?,
-        _ => test.delete().await?,
+        _ => test.put_get().await?,
     }
     Ok(0)
 }

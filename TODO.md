@@ -4,10 +4,6 @@
 
 ## 우선 처리
 
--   [ ] **`local delete`: 파일이 없으면 무한 반복**
-    -   `local delete`를 `local prepare`/`put` 없이(또는 이미 지운 뒤) 실행하면 `Thread N: File not found - .../TH_000/00000/FILE_00000`을 같은 파일에 대해 끝없이 찍는다.
-    -   3분 만에 `/var/log/ps3` 로그가 11GB가 됐다. 없는 파일은 한 번 기록하고 다음 파일로 넘어가거나 스레드를 끝내야 한다.
-    -   위치: `crates/clients/src/local.rs`의 `not_found()`를 부르는 delete 루프.
 -   [ ] **`test delete-version`: 비정상 종료**
     -   버전 관리 버킷에서 `test delete-version -b <버킷> --thread 2 --count 10 --size 4K`가 `ListVersions Delete Test Start` 직후 `Unhandled exception. System.NullReferenceException`으로 죽는다.
 -   [ ] **`test head`: `--times`를 무시**

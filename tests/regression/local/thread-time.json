@@ -11,9 +11,6 @@
       "op": "prepare",
       "bucketType": "Thread",
       "maxCount": 2
-    },
-    {
-      "op": "delete"
     }
   ]
 }

@@ -168,7 +168,6 @@ fn local_client_matches_dotnet() {
                 "prepare" => client.prepare(max_count, flag("check"), start),
                 "read-v2" => client.read_v2(max_count, start),
                 "read" => client.read(),
-                "delete" => client.delete(),
                 other => panic!("알 수 없는 op: {other}"),
             };
             let stats = client.stats();

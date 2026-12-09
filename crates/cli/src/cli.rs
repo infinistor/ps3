@@ -575,7 +575,6 @@ pub static TREE: &[Node] = &[
         leaf("get", "랜덤 Get", M::LocalGetTest, &[LOCAL]),
         leaf("get-v2", "순차 Get", M::LocalGetTestV2, &[LOCAL]),
         leaf("put-get", "Put, Get", M::LocalPutGetTest, &[LOCAL]),
-        leaf("delete", "Delete", M::LocalDeleteTest, &[LOCAL]),
         leaf("multipart-prepare", "멀티파트 Prepare", M::LocalMultipartPrepareTest, &[LOCAL]),
         leaf("multipart-put", "멀티파트 Put", M::LocalMultipartPutTest, &[LOCAL]),
         leaf("multipart-get", "멀티파트 랜덤 Get", M::LocalMultipartGetTest, &[LOCAL]),

@@ -3,7 +3,6 @@
 //! 파일 입출력만 하므로 원본처럼 동기 메서드로 두고, 호출하는 테스트가 스레드(`spawn_blocking`)에서 돌린다.
 //!
 //! 원본 그대로 둔 점:
-//! - `Delete()`는 삭제에 실패한 파일을 목록에서 빼지 않아 `Quit`까지 같은 파일을 계속 시도한다.
 //! - `Read()`는 대상 디렉터리 전체(다른 스레드가 만든 파일 포함)에서 임의의 파일을 고른다.
 //! - 오류 로그는 원본 `log.Error(message, exception)`처럼 메시지 다음 줄에 예외(형식: 메시지)를 붙인다.
 
@@ -240,30 +239,6 @@ impl LocalClient {
         Ok(())
     }
 
-    /// 원본 `Delete()`: 목록의 첫 파일부터 지운다. 실패한 파일은 목록에 남는다.
-    pub fn delete(&self) -> Result<(), LocalError> {
-        let mut files: VecDeque<PathBuf> = self.target_file_list().into();
-        if files.is_empty() {
-            warn!(
-                "Thread {}: No files found in target directory",
-                self.thread_number
-            );
-            self.quit.set(true);
-            return Ok(());
-        }
-        while !self.quit.get() && !files.is_empty() {
-            let file = files[0].clone();
-            if self.delete_file(&file) {
-                files.pop_front();
-                self.stats.delete.add_success(1);
-            } else {
-                self.stats.delete.add_error(1);
-            }
-        }
-        self.quit.set(true);
-        Ok(())
-    }
-
     /// 원본 `PutFile`: 원본 파일 전체를 읽어 한 번에 쓴다.
     fn put_file(&self, source: &Path, target: &Path) -> bool {
         let result = (|| -> io::Result<()> {
@@ -402,27 +377,6 @@ impl LocalClient {
                 log_exception(
                     format!(
                         "Thread {}: GetFileMultipart failed - {}",
-                        self.thread_number,
-                        target.display()
-                    ),
-                    &e,
-                );
-                false
-            }
-        }
-    }
-
-    /// 원본 `DeleteFile`.
-    fn delete_file(&self, target: &Path) -> bool {
-        if self.not_found(target) {
-            return false;
-        }
-        match fs::remove_file(target) {
-            Ok(()) => true,
-            Err(e) => {
-                log_exception(
-                    format!(
-                        "Thread {}: DeleteFile failed - {}",
                         self.thread_number,
                         target.display()
                     ),

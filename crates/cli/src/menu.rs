@@ -165,7 +165,6 @@ pub enum MenuList {
     LocalGetTest,
     LocalGetTestV2,
     LocalPutGetTest,
-    LocalDeleteTest,
     LocalMultipartPrepareTest,
     LocalMultipartPutTest,
     LocalMultipartGetTest,

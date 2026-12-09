@@ -12,9 +12,6 @@
       "op": "read-v2",
       "bucketType": "One",
       "maxCount": 2
-    },
-    {
-      "op": "delete"
     }
   ]
 }

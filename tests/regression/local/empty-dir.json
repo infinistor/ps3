@@ -2,9 +2,6 @@
   "steps": [
     {
       "op": "read"
-    },
-    {
-      "op": "delete"
     }
   ]
 }

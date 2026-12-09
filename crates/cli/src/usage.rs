@@ -185,7 +185,6 @@ pub const TEST_LOCAL_PUT: &str = "test-local-put";
 pub const TEST_LOCAL_GET: &str = "test-local-get";
 pub const TEST_LOCAL_GET_V2: &str = "test-local-get-v2";
 pub const TEST_LOCAL_PUT_GET: &str = "test-local-put-get";
-pub const TEST_LOCAL_DELETE: &str = "test-local-delete";
 pub const TEST_LOCAL_MULTIPART_PREPARE: &str = "test-local-multipart-prepare";
 pub const TEST_LOCAL_MULTIPART_PUT: &str = "test-local-multipart-put";
 pub const TEST_LOCAL_MULTIPART_GET: &str = "test-local-multipart-get";
@@ -325,7 +324,6 @@ pub const TEST_USAGE_LOCAL_PUT: &str = "\n----- Config Setting -------\n[Default
 pub const TEST_USAGE_LOCAL_GET: &str = "\n----- Config Setting -------\n[Default]FileSize = [string] : 생성할 파일 크기(ex> 128K, 10M, 1G)\n[UpDown]ThreadCount = [int] : 쓰레드 개수\nTimes = [int] : 테스트 할 시간(sec)\n----------------------------\n";
 pub const TEST_USAGE_LOCAL_GET_V2: &str = "\n----- Config Setting -------\n[Default]FileSize = [string] : 생성할 파일 크기(ex> 128K, 10M, 1G)\n[UpDown]ThreadCount = [int] : 쓰레드 개수\nFileCount = [int] : 스레드 당 생성할 파일 개수\n----------------------------\n";
 pub const TEST_USAGE_LOCAL_PUT_GET: &str = "\n----- Config Setting -------\n[Default]FileSize = [string] : 생성할 파일 크기(ex> 128K, 10M, 1G)\n[UpDown]ThreadCount = [int] : 쓰레드 개수\nTimes = [int] : 테스트 할 시간(sec)\nETagCheck = [bool] : ETag 비교 여부\n----------------------------\n";
-pub const TEST_USAGE_LOCAL_DELETE: &str = "\n----- Config Setting -------\n[Default][UpDown]ThreadCount = [int] : 쓰레드 개수\n----------------------------\n";
 pub const SERVICE_TYPE: &str = "service-type";
 pub const ADDRESS: &str = "address";
 pub const PORT: &str = "port";
@@ -501,7 +499,6 @@ pub const CONSTANTS: &[(&str, &str)] = &[
     ("TEST_LOCAL_GET", TEST_LOCAL_GET),
     ("TEST_LOCAL_GET_V2", TEST_LOCAL_GET_V2),
     ("TEST_LOCAL_PUT_GET", TEST_LOCAL_PUT_GET),
-    ("TEST_LOCAL_DELETE", TEST_LOCAL_DELETE),
     ("TEST_LOCAL_MULTIPART_PREPARE", TEST_LOCAL_MULTIPART_PREPARE),
     ("TEST_LOCAL_MULTIPART_PUT", TEST_LOCAL_MULTIPART_PUT),
     ("TEST_LOCAL_MULTIPART_GET", TEST_LOCAL_MULTIPART_GET),
@@ -643,7 +640,6 @@ pub const CONSTANTS: &[(&str, &str)] = &[
     ("TEST_USAGE_LOCAL_GET", TEST_USAGE_LOCAL_GET),
     ("TEST_USAGE_LOCAL_GET_V2", TEST_USAGE_LOCAL_GET_V2),
     ("TEST_USAGE_LOCAL_PUT_GET", TEST_USAGE_LOCAL_PUT_GET),
-    ("TEST_USAGE_LOCAL_DELETE", TEST_USAGE_LOCAL_DELETE),
     ("SERVICE_TYPE", SERVICE_TYPE),
     ("ADDRESS", ADDRESS),
     ("PORT", PORT),

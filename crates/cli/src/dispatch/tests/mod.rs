@@ -47,7 +47,6 @@ pub(super) const PORTED: &[MenuList] = &[
     MenuList::LocalGetTest,
     MenuList::LocalGetTestV2,
     MenuList::LocalPutGetTest,
-    MenuList::LocalDeleteTest,
     MenuList::LocalMultipartPrepareTest,
     MenuList::LocalMultipartPutTest,
     MenuList::LocalMultipartGetTest,
@@ -312,12 +311,6 @@ pub(super) fn help_text(menu: MenuList) -> Option<String> {
             usage::TEST_USAGE_LOCAL_PUT_GET.to_string(),
         ]
         .concat(),
-        LocalDeleteTest => [
-            usage::main_flag(usage::TEST_LOCAL_DELETE, ""),
-            usage::optional_value(usage::TARGET_PATH, "string", ""),
-            usage::TEST_USAGE_LOCAL_DELETE.to_string(),
-        ]
-        .concat(),
         LocalMultipartPrepareTest => [
             usage::main_flag(usage::TEST_LOCAL_MULTIPART_PREPARE, ""),
             usage::optional_value(usage::TARGET_PATH, "string", ""),
@@ -514,7 +507,6 @@ pub(super) async fn run(ctx: &mut CommandContext, menu: MenuList) -> CommandResu
         | LocalGetTest
         | LocalGetTestV2
         | LocalPutGetTest
-        | LocalDeleteTest
         | LocalMultipartPrepareTest
         | LocalMultipartPutTest
         | LocalMultipartGetTest
@@ -577,7 +569,6 @@ pub(super) async fn run(ctx: &mut CommandContext, menu: MenuList) -> CommandResu
         | LocalGetTest
         | LocalGetTestV2
         | LocalPutGetTest
-        | LocalDeleteTest
         | LocalMultipartPrepareTest
         | LocalMultipartPutTest
         | LocalMultipartGetTest
