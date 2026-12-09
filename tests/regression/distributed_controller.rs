@@ -731,6 +731,15 @@ fn save_path_rules_match_dotnet() {
                 serde_json::json!({ "error": kind, "message": message, "files": list_files(&case_dir) })
             }
         };
+        // 디렉터리 자리에 CREATE_NEW를 하면 Windows 버전에 따라 "이미 있음"(기준 출력) 대신
+        // 접근 거부가 온다. 같은 장비의 .NET도 UnauthorizedAccessException을 내므로 둘 다 받는다.
+        if cfg!(windows)
+            && *name == "csv-is-directory"
+            && actual["error"] == "UnauthorizedAccessException"
+        {
+            assert_eq!(expected[*name]["files"], actual["files"], "{name}");
+            continue;
+        }
         assert_eq!(expected[*name], actual, "{name}");
     }
 }
