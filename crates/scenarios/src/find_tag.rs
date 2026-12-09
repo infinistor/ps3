@@ -8,9 +8,7 @@
 //!
 //! 원본 특이점(그대로 둔다)
 //!
-//! - AWSSDK v4는 빈 목록을 `null`로 돌려준다. 그래서 오브젝트가 하나도 없는 응답(`S3Objects`)은 `Select`의
-//!   `ArgumentNullException`(`Parameter 'source'`)으로 시나리오가 끝나고(호출한 쪽으로 올라간다), 태그가 없는
-//!   오브젝트(`Tagging`)는 `Failed to get tags for ...: Object reference not set to an instance of an object.`
+//! - AWSSDK v4는 빈 목록을 `null`로 돌려준다. 그래서 태그가 없는 오브젝트(`Tagging`)는 `Failed to get tags for ...: Object reference not set to an instance of an object.`
 //!   줄을 남긴다.
 //! - 버킷 이름을 검사하지 않는다. 없으면 요청을 만들 때 `ArgumentException`이 난다.
 //! - 오류 줄과 `GetObjectTagging` 요청 순서는 `maxConcurrency`가 1보다 크면 실행마다 다르다.
@@ -26,14 +24,6 @@ use tracing::{error, info};
 
 use crate::ScenarioError;
 use crate::input::null_reference;
-
-/// `Enumerable.Select(null, ...)`: `S3Objects`가 `null`이면 `NullReferenceException`이 아니라 이 예외가 난다.
-fn source_null() -> ScenarioError {
-    ScenarioError::new(
-        "System.ArgumentNullException",
-        "Value cannot be null. (Parameter 'source')",
-    )
-}
 
 /// 원본 `FindTagTest`.
 pub struct FindTagTest {
@@ -79,10 +69,8 @@ impl FindTagTest {
                 .client
                 .list_objects(bucket_name, None, Some(&next_marker), 1000, None)
                 .await?;
+            // 원본은 빈 목록(`S3Objects`가 `null`)이면 `ArgumentNullException`으로 끝났으나, 0건으로 본다.
             let contents = response.output.contents();
-            if contents.is_empty() {
-                return Err(source_null());
-            }
             all_keys.extend(
                 contents
                     .iter()

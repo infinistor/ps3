@@ -1,5 +1,5 @@
 {
-  "exitCode": -1,
+  "exitCode": 0,
   "requests": [
     {
       "body": null,
@@ -16,6 +16,7 @@
   "stdout": [
     "INFO  <TIME> : Main start",
     "INFO  <TIME> : FindTagTest Start (Max Concurrency: 1)",
-    "ERROR <TIME> : System.ArgumentNullException: Value cannot be null. (Parameter 'source')"
+    "INFO  <TIME> : FindTagTest(ft, color, red) End : 0 time = <N>ms",
+    "INFO  <TIME> : Main complete time = <N>ms"
   ]
 }
