@@ -1,9 +1,8 @@
 //! `Data/S3/MyAnalyticsConfiguration.cs`, `MyDestination.cs`: 분석 설정 입력과 SDK 형식 변환.
 //!
-//! 원본 동작 그대로 둔 것
-//! - `Filter`나 `Destination`이 없으면(`null`) `NullReferenceException`.
-//! - 필터 조건이 없으면(`Prefix`도 `Tag`도 없는 `{}`) SDK가 요청 XML을 만들다 `NullReferenceException`.
-//!   `Id` 검사(`AmazonS3Exception`)가 먼저다.
+//! - `Filter`가 없거나(`null`) 조건이 없으면(`{}`) 버킷 전체 대상으로 필터 없이 보낸다.
+//! - `Destination`이 없으면(`null`) 내보내기 없이 저장소 클래스 분석만 켠다(도움말 예제가 이 형식이다).
+//! - `Id`가 없으면 `AmazonS3Exception`.
 
 use aws_sdk_s3::types::{
     AnalyticsAndOperator, AnalyticsConfiguration, AnalyticsExportDestination, AnalyticsFilter,
@@ -14,7 +13,7 @@ use ps3_common::json::{Deserializer, FromJson, JsonError, Token};
 use ps3_s3::UNSET;
 
 use super::filter::{MyFilter, Predicate};
-use super::{CommandError, built, null_reference, required_id};
+use super::{CommandError, built, required_id};
 
 /// `MyDestination`
 #[derive(Debug, Default, Clone)]
@@ -92,18 +91,12 @@ impl FromJson for MyAnalyticsConfiguration {
 impl MyAnalyticsConfiguration {
     /// `GetAnalyticsConfiguration()`에 클라이언트 호출 안에서 나는 오류(`Id` 검사, 빈 필터)까지 이어 붙인 것.
     pub(super) fn analytics_configuration(&self) -> Result<AnalyticsConfiguration, CommandError> {
-        let predicate = self
-            .filter
-            .as_ref()
-            .ok_or_else(null_reference)?
-            .predicate()?;
-        let destination = self
-            .destination
-            .as_ref()
-            .ok_or_else(null_reference)?
-            .export_destination();
+        let predicate = match &self.filter {
+            Some(filter) => filter.predicate()?,
+            None => None,
+        };
         let id = required_id(self.id.as_deref(), "AnalyticsId")?;
-        let filter = match predicate.ok_or_else(null_reference)? {
+        let filter = predicate.map(|predicate| match predicate {
             Predicate::Prefix(prefix) => AnalyticsFilter::Prefix(prefix),
             Predicate::Tag(tag) => AnalyticsFilter::Tag(tag),
             Predicate::And { prefix, tags } => AnalyticsFilter::And(
@@ -112,20 +105,22 @@ impl MyAnalyticsConfiguration {
                     .set_tags(Some(tags))
                     .build(),
             ),
-        };
-        let data_export = built(
-            StorageClassAnalysisDataExport::builder()
-                .output_schema_version(StorageClassAnalysisSchemaVersion::V1)
-                .destination(destination)
-                .build(),
-        );
+        });
+        let data_export = self.destination.as_ref().map(|destination| {
+            built(
+                StorageClassAnalysisDataExport::builder()
+                    .output_schema_version(StorageClassAnalysisSchemaVersion::V1)
+                    .destination(destination.export_destination())
+                    .build(),
+            )
+        });
         Ok(built(
             AnalyticsConfiguration::builder()
                 .id(id)
-                .filter(filter)
+                .set_filter(filter)
                 .storage_class_analysis(
                     StorageClassAnalysis::builder()
-                        .data_export(data_export)
+                        .set_data_export(data_export)
                         .build(),
                 )
                 .build(),

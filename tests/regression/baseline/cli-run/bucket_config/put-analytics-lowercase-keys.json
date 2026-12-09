@@ -5,6 +5,6 @@
   "stdout": [
     "INFO  <TIME> : Main start",
     "INFO  <TIME> : PutBucketAnalytics Start",
-    "ERROR <TIME> : System.NullReferenceException: Object reference not set to an instance of an object."
+    "ERROR <TIME> : Amazon.S3.AmazonS3Exception: Request object does not have required field AnalyticsId set"
   ]
 }

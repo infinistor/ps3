@@ -1,0 +1,21 @@
+{
+  "args": [
+    "bucket",
+    "analytics",
+    "put",
+    "-b",
+    "bucket1",
+    "-f",
+    "conf.json"
+  ],
+  "default": {
+    "responseBody": "",
+    "responseHeaders": {
+      "Content-Type": "application/xml"
+    },
+    "status": 200
+  },
+  "files": {
+    "conf.json": "{\n  \"Id\": \"analytics1\",\n  \"Filter\": {\n    \"Prefix\": \"prefix1\",\n    \"Tag\": [\n      {\n        \"Key\": \"key1\",\n        \"Value\": \"value1\"\n      }\n    ]\n  },\n  \"Destination\": null\n}"
+  }
+}
