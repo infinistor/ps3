@@ -1492,7 +1492,18 @@
       "      --debug             디버그 로그 출력",
       "",
       "Policy",
-      "System.Collections.Generic.Dictionary`2[System.String,System.Object]"
+      "{",
+      "  \"Version\": \"2012-10-17\",",
+      "  \"Statement\": [",
+      "    {",
+      "      \"Sid\": \"PublicRead\",",
+      "      \"Effect\": \"Allow\",",
+      "      \"Principal\": \"*\",",
+      "      \"Action\": \"s3:GetObject\",",
+      "      \"Resource\": \"arn:aws:s3:::BucketName/*\"",
+      "    }",
+      "  ]",
+      "}"
     ]
   },
   "bucket policy status": {

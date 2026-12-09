@@ -81,6 +81,20 @@ const TAGGING_EXAMPLE: &str = "{\n  \"TagSet\": [\n    {\n      \"Key\": \"0\",\
 /// 원본 도움말의 `PublicAccessBlock` 예제(.NET `JsonSerializer.Serialize` 출력).
 const PUBLIC_ACCESS_BLOCK_EXAMPLE: &str = "{\n  \"BlockPublicAcls\": true,\n  \"BlockPublicPolicy\": true,\n  \"IgnorePublicAcls\": true,\n  \"RestrictPublicBuckets\": false\n}";
 
+/// 정책 파일은 내용을 그대로 보낸다(S3 버킷 정책 JSON).
+const POLICY_EXAMPLE: &str = "{
+  \"Version\": \"2012-10-17\",
+  \"Statement\": [
+    {
+      \"Sid\": \"PublicRead\",
+      \"Effect\": \"Allow\",
+      \"Principal\": \"*\",
+      \"Action\": \"s3:GetObject\",
+      \"Resource\": \"arn:aws:s3:::BucketName/*\"
+    }
+  ]
+}";
+
 /// 메뉴별 도움말.
 pub(super) fn help_text(menu: MenuList) -> String {
     use MenuList::*;
@@ -123,8 +137,7 @@ pub(super) fn help_text(menu: MenuList) -> String {
             usage::PUT_BUCKET_POLICY,
             " : 정책 파일 경로",
             "Policy",
-            // 원본은 `Dictionary.ToString()`이라 형식 이름이 나온다.
-            "System.Collections.Generic.Dictionary`2[System.String,System.Object]",
+            POLICY_EXAMPLE,
         ),
         PutBucketTagging => with_file(
             usage::PUT_BUCKET_TAGGING,
