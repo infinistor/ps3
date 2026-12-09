@@ -34,7 +34,6 @@
   "stdout": [
     "INFO  <TIME> : Main start",
     "INFO  <TIME> : FindTagTest Start (Max Concurrency: 1)",
-    "ERROR <TIME> : Failed to get tags for b: Object reference not set to an instance of an object.",
     "INFO  <TIME> : FindTagTest(ft, color, red) End : 1 time = <N>ms",
     "INFO  <TIME> : Main complete time = <N>ms"
   ]

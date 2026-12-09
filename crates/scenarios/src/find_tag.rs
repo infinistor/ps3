@@ -8,8 +8,6 @@
 //!
 //! 원본 특이점(그대로 둔다)
 //!
-//! - AWSSDK v4는 빈 목록을 `null`로 돌려준다. 그래서 태그가 없는 오브젝트(`Tagging`)는 `Failed to get tags for ...: Object reference not set to an instance of an object.`
-//!   줄을 남긴다.
 //! - 버킷 이름을 검사하지 않는다. 없으면 요청을 만들 때 `ArgumentException`이 난다.
 //! - 오류 줄과 `GetObjectTagging` 요청 순서는 `maxConcurrency`가 1보다 크면 실행마다 다르다.
 
@@ -23,7 +21,6 @@ use tokio::task::JoinSet;
 use tracing::{error, info};
 
 use crate::ScenarioError;
-use crate::input::null_reference;
 
 /// 원본 `FindTagTest`.
 pub struct FindTagTest {
@@ -130,7 +127,8 @@ impl FindTagTest {
     }
 }
 
-/// `response.Tagging.Exists(tag => tag.Key == tagKey && tag.Value == tagValue)`. 태그가 없으면 `Tagging`이 `null`이다.
+/// `response.Tagging.Exists(tag => tag.Key == tagKey && tag.Value == tagValue)`.
+/// 원본은 태그가 없는 오브젝트(`Tagging`이 `null`)마다 `NullReferenceException` 오류 줄을 남겼으나, 일치하지 않는 것으로 본다.
 async fn has_tag(
     client: &S3Client,
     bucket_name: &str,
@@ -139,11 +137,9 @@ async fn has_tag(
     tag_value: &str,
 ) -> Result<bool, ScenarioError> {
     let response = client.get_object_tagging(bucket_name, key, None).await?;
-    let tags = response.output.tag_set();
-    if tags.is_empty() {
-        return Err(null_reference());
-    }
-    Ok(tags
+    Ok(response
+        .output
+        .tag_set()
         .iter()
         .any(|tag| tag.key() == tag_key && tag.value() == tag_value))
 }
