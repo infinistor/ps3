@@ -2,12 +2,6 @@
 
 2026-12-09 Linux 장비(192.168.11.156, `v1.0.1_131_95f42e7`) 전체 스모크 테스트에서 찾은 문제. 고칠 때마다 항목을 지우고, 동작을 바꾸면 회귀 기준 출력을 갱신한다.
 
-## 우선 처리
-
--   [ ] **`test head`: `--times`를 무시**
-    -   `--times 5`(config `Times = 5`)를 줘도 끝나지 않고 계속 돌았다(180초 제한으로 강제 종료). 다른 시간 기반 시나리오(put, get, mix 등)는 `--times`대로 끝났다.
-    -   위치: `crates/scenarios/src/up_down.rs`의 `head()`.
-
 ## 시나리오 오류
 
 -   [ ] **`test multi-delete`**: `test multi-delete ... --count 4 -k same.bin`에서 서버가 `The XML you provided was not well-formed or did not validate against our published schema.`로 거부한다. 요청 XML 확인 필요.

@@ -24,7 +24,6 @@
 //!   MultipartUploadV2(`PrintMultiUploadV2`), Download(`PrintDownload`), UploadTag(`PrintPrepare`), AWSTest(`PrintAWS`).
 //! - `X Test End` 로그가 없는 시나리오: Write, Mix, MixV2, MixNew, PutGet, All, Upload, Download, UploadTag, AWSTest,
 //!   MultipartUpload(V2), ListObjectTest.
-//! - `HeadTest`는 시간 제한이 없다(`Head`가 끝나지 않고 감시 루프에도 `IsEnd` 검사가 없다). Ctrl+C로만 끝난다.
 //! - `Head`는 더미 파일 이름 대신 `Main.FilePath`를 파일로 넘긴다.
 //! - `AWSTest`는 `BucketType`을 무시하고 `Main.BucketName`을 쓴다(버킷 생성도 항상 한다).
 //! - `DeleteOne`은 버킷 생성·버저닝(Enabled)·수명 주기 설정을 `try/catch` 없이 한다. 예외는 호출한 쪽으로 올라간다.
@@ -252,6 +251,7 @@ impl UpDownTest {
     }
 
     /// 순차적으로 파일을 조회한다(사전에 올려 둬야 한다). 원본은 `Main.FilePath`를 파일로 넘긴다.
+    /// 원본은 시간 제한이 없어 Ctrl+C로만 끝났으나, 다른 시간 기반 시나리오처럼 `Times`초가 지나면 끝낸다.
     pub async fn head(&mut self) -> Result<(), ScenarioError> {
         self.test_start_time = DotnetDateTime::now();
         info!("Head Test Initialize");
@@ -264,7 +264,7 @@ impl UpDownTest {
         }
         info!("Head Test Start");
         if self
-            .watch(Report::Head, Report::HeadFinal, "Head", false)
+            .watch(Report::Head, Report::HeadFinal, "Head", true)
             .await?
         {
             info!("Head Test End");
