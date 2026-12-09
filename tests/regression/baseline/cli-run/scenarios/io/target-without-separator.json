@@ -2,7 +2,7 @@
   "exitCode": 0,
   "outputs": {
     "dla.txt": [
-      "<없음>"
+      "AAA"
     ],
     "dlsub/b.txt": [
       "BBBB"
@@ -83,7 +83,6 @@
     "INFO  <TIME> : Main start",
     "IO Test Start",
     "Upload Complete",
-    "ERROR <TIME> : System.ArgumentException: The value cannot be an empty string. (Parameter 'path')",
     "Download Complete",
     "Compare Fail",
     "Delete S3 Object List",

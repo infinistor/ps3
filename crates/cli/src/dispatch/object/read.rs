@@ -53,7 +53,9 @@ pub(super) async fn get_object(ctx: &CommandContext) -> CommandResult {
             verify_checksums(file_path, output).await?;
         } else if let Some(path) = file_path {
             if o.file_size == -1 {
-                save_file(Some(path), output.body).await;
+                if !save_file(Some(path), output.body).await {
+                    return Ok(-1);
+                }
             } else {
                 save_limited(path, o.file_size, output).await?;
             }

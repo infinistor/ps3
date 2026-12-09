@@ -79,8 +79,7 @@ fn directory_name(path: &str) -> Option<String> {
 /// `Utility.SaveFile(filePath, stream)`: 필요한 디렉터리를 만들고 덮어쓴다. 실패하면 예외를 로그로 남기고
 /// `false`다(원본 `catch (Exception e) { log.Error(e); return false; }`).
 ///
-/// 원본은 `Directory.CreateDirectory(Path.GetDirectoryName(filePath))`를 부르므로 디렉터리가 없는 상대 경로
-/// (`out.txt`)는 `ArgumentException`으로 실패한다(원본 버그, 그대로 둔다).
+/// 디렉터리가 없는 상대 경로(`out.txt`)는 현재 디렉터리에 저장한다.
 pub async fn save_file(path: Option<&str>, body: ByteStream) -> bool {
     match write_stream(path, body).await {
         Ok(()) => true,
@@ -101,13 +100,8 @@ async fn write_stream(path: Option<&str>, mut body: ByteStream) -> Result<(), Sc
                 "Value cannot be null. (Parameter 'path')",
             ));
         }
-        // `GetDirectoryName`이 "": `Directory.CreateDirectory("")`
-        Some(dir) if dir.is_empty() => {
-            return Err(ScenarioError::new(
-                "System.ArgumentException",
-                "The value cannot be an empty string. (Parameter 'path')",
-            ));
-        }
+        // 디렉터리 부분이 없으면(`out.txt`) 현재 디렉터리에 저장한다.
+        Some(dir) if dir.is_empty() => {}
         Some(dir) => {
             let dir = full_path(&dir);
             if !dir.is_dir() {

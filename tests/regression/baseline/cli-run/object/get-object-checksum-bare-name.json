@@ -1,5 +1,5 @@
 {
-  "exitCode": -1,
+  "exitCode": 0,
   "requests": [
     {
       "body": null,
@@ -13,8 +13,8 @@
   "stdout": [
     "INFO  <TIME> : Main start",
     "INFO  <TIME> : GetObject Start",
-    "ERROR <TIME> : System.ArgumentException: The value cannot be an empty string. (Parameter 'path')",
-    "ERROR <TIME> : System.IO.FileNotFoundException: 파일을 찾을 수 없습니다.",
-    "File name: 'out.txt'"
+    "INFO  <TIME> : CRC32 체크섬 검증 성공 : NhCmhg== == NhCmhg==",
+    "INFO  <TIME> : key1 Get Object! complete time = <N>ms",
+    "INFO  <TIME> : Main complete time = <N>ms"
   ]
 }

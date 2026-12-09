@@ -2,7 +2,7 @@
   "exitCode": 0,
   "outputs": {
     "out.txt": [
-      "<없음>"
+      "hello"
     ]
   },
   "requests": [
@@ -18,7 +18,6 @@
   "stdout": [
     "INFO  <TIME> : Main start",
     "INFO  <TIME> : GetObject Start",
-    "ERROR <TIME> : System.ArgumentException: The value cannot be an empty string. (Parameter 'path')",
     "INFO  <TIME> : key1 Get Object! complete time = <N>ms",
     "INFO  <TIME> : Main complete time = <N>ms"
   ]

@@ -5,8 +5,7 @@
 //!
 //! 원본 동작 중 그대로 둔 것(버그 포함):
 //!
-//! - `GetObject`는 `Utility.SaveFile`이 `Directory.CreateDirectory(Path.GetDirectoryName(path))`를 부르므로 디렉터리가
-//!   없는 상대 경로(`--file out.txt`)는 `ArgumentException`을 로그로 남기고 파일을 저장하지 않는다. 그래도 성공 로그를 낸다.
+//! - `GetObject --file`은 디렉터리가 없는 상대 경로(`out.txt`)면 현재 디렉터리에 저장한다. 저장에 실패하면 -1로 끝난다.
 //!   `--checksum`에서 저장에 실패하고 응답에 체크섬이 있으면 `FileNotFoundException`으로 끝난다.
 //! - `GetObject --size`는 본문을 한 번만 읽고(`Read(buffer, 0, size)`) 디렉터리를 만들지 않는다(`File.Create`).
 //! - `ListObjectsV2`는 다음 페이지를 `ContinuationToken`이 아니라 `StartAfter`로 요청하고, 로그에는 새 토큰이 아닌
