@@ -320,9 +320,15 @@ impl UpDownClient {
                 .contents
                 .as_ref()
                 .ok_or(UpDownError::NullReference)?;
+            // 디렉터리 객체(`/`로 끝나는 키, `prepare-dir`이 만든다)는 읽지 않는다. 원본은 일반 파일처럼 읽어
+            // `FileSize does not match!(N != 0)` 오류로 셌다.
+            let files: Vec<_> = objects
+                .iter()
+                .filter(|o| !o.key().unwrap_or_default().ends_with('/'))
+                .collect();
             self.object_count
-                .fetch_add(objects.len() as i32, std::sync::atomic::Ordering::Relaxed);
-            for item in objects {
+                .fetch_add(files.len() as i32, std::sync::atomic::Ordering::Relaxed);
+            for item in files {
                 if self.quit.get() {
                     break;
                 }

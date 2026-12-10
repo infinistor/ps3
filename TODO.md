@@ -2,10 +2,6 @@
 
 2026-12-09 Linux 장비(192.168.11.156, `v1.0.1_131_95f42e7`) 전체 스모크 테스트에서 찾은 문제. 고칠 때마다 항목을 지우고, 동작을 바꾸면 회귀 기준 출력을 갱신한다.
 
-## 시나리오 오류
-
--   [ ] **`test get-v3`**: 같은 버킷에 `test prepare-dir`이 만든 디렉터리 객체(`.../dir/_00000/`, 크기 0)를 읽어 `FileSize does not match!(64000 != 0)`. 테스트 순서 문제인지 시나리오가 디렉터리 객체를 걸러야 하는지 확인 필요.
-
 ## 명령 오류
 
 -   [ ] **`bucket replication put`**: 도움말 예제 형식(`"DeleteMarkerReplication": {"Status": {"Value": ...}}`)을 읽지 못하고 `JsonException`. 문자열로 줘도 `NullReferenceException`.

@@ -1,0 +1,42 @@
+{
+  "exitCode": 0,
+  "requests": [
+    {
+      "body": null,
+      "headers": [],
+      "method": "GET",
+      "path": "/bkt/",
+      "query": [
+        "list-type=2",
+        "max-keys=1000",
+        "prefix=TH_000",
+        "start-after="
+      ]
+    },
+    {
+      "body": null,
+      "headers": [],
+      "method": "GET",
+      "path": "/bkt/TH_000/00000/temp_00000",
+      "query": []
+    }
+  ],
+  "stderr": [],
+  "stdout": [
+    "INFO  <TIME> : Main start",
+    "INFO  <TIME> : Listing Read Test Initialize",
+    "INFO  <TIME> : Listing Read Test Start",
+    "INFO  <TIME> : ",
+    "--------------------------------------------------------------",
+    " [READ TEST FINAL RESULTS]",
+    " Read Success    :         1",
+    " Read Error      :         0",
+    " Total Average   : <N> file/sec",
+    " Total Bandwidth : <N>/s",
+    " Success Ratio   :   100.000 %",
+    " Total Time      : <N> sec",
+    "--------------------------------------------------------------",
+    "INFO  <TIME> : Listing Read Test End",
+    "INFO  <TIME> : Main complete time = <N>ms"
+  ]
+}
