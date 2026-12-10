@@ -2,7 +2,7 @@
   "exitCode": 0,
   "requests": [
     {
-      "body": "<ReplicationConfiguration><Rule><Destination><Bucket>arn:aws:s3:::T</Bucket></Destination><ID>Rule1</ID><Priority>1</Priority><Status>Enabled</Status></Rule></ReplicationConfiguration>",
+      "body": "<ReplicationConfiguration><Rule><Destination><Bucket>arn:aws:s3:::T</Bucket></Destination><Filter><Prefix></Prefix></Filter><ID>Rule1</ID><Priority>1</Priority><Status>Enabled</Status></Rule></ReplicationConfiguration>",
       "headers": [],
       "method": "PUT",
       "path": "/bucket1/",

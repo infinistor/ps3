@@ -17,7 +17,6 @@
 //! - `PutBucketPolicy` 도움말은 `Dictionary.ToString()`이라 형식 이름만 출력한다.
 //! - `--target` 치환은 `Rules`·`Destination`·`Bucket`이 없으면 `NullReferenceException`이다.
 //! - 수명주기 `Filter`는 `Prefix`만 옮기고(`LifecyclePrefixPredicate`), `Prefix`가 없어도 빈 `<Prefix>`를 보낸다.
-//!   복제 `Filter`는 읽기만 하고 요청에 넣지 않는다.
 //!
 //! .NET과 다른 점(SDK 모델이 필수 값을 요구해 같은 요청을 만들 수 없는 경우)
 //!
@@ -25,6 +24,9 @@
 //!   S3 클라이언트가 서명 전에 그 요소를 지워 .NET처럼 생략한다. 수명주기 `Status`가 없으면 .NET처럼 `Disabled`,
 //!   복제 규칙 `Status`가 없으면 .NET처럼 `ArgumentNullException`이다.
 //!   `TagSet`이 없는 입력은 .NET이 `<Tagging/>`을 보내지만 여기서는 빈 `<TagSet/>`이 붙는다.
+//! - 복제 규칙은 항상 `<Filter><Prefix>`를 보낸다(`Filter.Prefix`, 없으면 규칙의 `Prefix`, 없으면 빈 값).
+//!   원본은 `Filter`를 읽고 버려 `Filter` 없는 규칙을 보냈고, KSAN은 이를 `InvalidRequest`로 거부했다.
+//!   `Filter`의 태그·`And` 조건은 옮기지 않는다.
 //! - PublicAccessBlock 파일이 JSON `null`이면 .NET은 본문 없는 요청을 보내지만 여기서는 빈 설정을 보낸다.
 //! - 수명주기 `Expiration.Date`의 소수 초는 .NET이 밀리초 3자리(`.500`)로, SDK가 최소 자릿수(`.5`)로 쓴다.
 

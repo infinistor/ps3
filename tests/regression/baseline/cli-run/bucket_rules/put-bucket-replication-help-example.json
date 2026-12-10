@@ -2,7 +2,7 @@
   "exitCode": 0,
   "requests": [
     {
-      "body": "<ReplicationConfiguration><Role>arn:aws:iam::635518764071:role/awsreplicationtest</Role><Rule><DeleteMarkerReplication><Status>Disabled</Status></DeleteMarkerReplication><Destination><Bucket>arn:aws:s3:::TargetBucketName</Bucket></Destination><ID>Rule1</ID><Priority>1</Priority><Status>Enabled</Status></Rule></ReplicationConfiguration>",
+      "body": "<ReplicationConfiguration><Role>arn:aws:iam::635518764071:role/awsreplicationtest</Role><Rule><DeleteMarkerReplication><Status>Disabled</Status></DeleteMarkerReplication><Destination><Bucket>arn:aws:s3:::TargetBucketName</Bucket></Destination><Filter><Prefix></Prefix></Filter><ID>Rule1</ID><Priority>1</Priority><Status>Enabled</Status></Rule></ReplicationConfiguration>",
       "headers": [],
       "method": "PUT",
       "path": "/bucket1/",

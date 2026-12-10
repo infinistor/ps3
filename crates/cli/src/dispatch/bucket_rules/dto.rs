@@ -10,7 +10,7 @@ use aws_sdk_s3::types::{
     AbortIncompleteMultipartUpload, DeleteMarkerReplication, DeleteMarkerReplicationStatus,
     Destination, ExpirationStatus, LifecycleExpiration, LifecycleRule, LifecycleRuleFilter,
     NoncurrentVersionExpiration, PublicAccessBlockConfiguration, ReplicationConfiguration,
-    ReplicationRule, ReplicationRuleStatus, StorageClass, Tag,
+    ReplicationRule, ReplicationRuleFilter, ReplicationRuleStatus, StorageClass, Tag,
 };
 use ps3_common::DotnetDateTime;
 use ps3_common::json::{Deserializer, FromJson, JsonError, Token};
@@ -34,17 +34,25 @@ fn read_nullable_value<T: FromJson>(d: &mut Deserializer<'_>) -> Result<Option<T
     })
 }
 
-/// 값을 쓰지 않고 객체이기만 하면 되는 속성(`ReplicationRuleFilter`: 원본은 읽고 버린다).
-struct IgnoredObject;
+/// 복제 규칙 `Filter`(`Amazon.S3.Model.ReplicationRuleFilter`). `Prefix`만 옮기고 태그·`And` 조건은 건너뛴다.
+#[derive(Debug, Default)]
+pub(super) struct ReplicationFilterInput {
+    pub prefix: Option<String>,
+}
 
-impl FromJson for IgnoredObject {
+impl FromJson for ReplicationFilterInput {
     fn type_name() -> String {
         "Amazon.S3.Model.ReplicationRuleFilter".into()
     }
 
     fn from_json(d: &mut Deserializer<'_>, tok: Token) -> Result<Option<Self>, JsonError> {
-        d.read_object(tok, &Self::type_name(), (), |_, _, _| Ok(false))
-            .map(|o| o.map(|()| Self))
+        d.read_object(tok, &Self::type_name(), Self::default(), |d, o, name| {
+            if name == "Prefix" {
+                o.prefix = d.read_nullable()?;
+                return Ok(true);
+            }
+            Ok(false)
+        })
     }
 }
 
@@ -360,6 +368,8 @@ pub(super) struct MyReplicationRule {
     pub id: Option<String>,
     pub priority: i32,
     pub status: Option<String>,
+    pub filter: Option<ReplicationFilterInput>,
+    pub prefix: Option<String>,
     pub destination: Option<MyReplicationDestination>,
     pub delete_marker_replication: Option<MyDeleteMarkerReplication>,
 }
@@ -435,10 +445,8 @@ impl FromJson for MyReplicationRule {
             match name {
                 "Id" => o.id = d.read_nullable()?,
                 "Priority" => o.priority = d.read_value()?,
-                // `ReplicationRuleFilter`는 읽기만 하고 SDK 규칙에는 넣지 않는다.
-                "Filter" => {
-                    d.read_nullable::<IgnoredObject>()?;
-                }
+                "Filter" => o.filter = d.read_nullable()?,
+                "Prefix" => o.prefix = d.read_nullable()?,
                 "Status" => o.status = read_status(d)?,
                 "Destination" => o.destination = d.read_nullable()?,
                 "DeleteMarkerReplication" => o.delete_marker_replication = d.read_nullable()?,
@@ -503,6 +511,16 @@ impl MyReplicationConfiguration {
 }
 
 impl MyReplicationRule {
+    /// 요청 `<Filter><Prefix>`: `Filter.Prefix`, 없으면 규칙의 `Prefix`, 둘 다 없으면 빈 값.
+    /// KSAN은 `Filter`가 없는 규칙을 `InvalidRequest`(Conflicting values ...)로 거부하므로 항상 보낸다.
+    fn filter_prefix(&self) -> String {
+        self.filter
+            .as_ref()
+            .and_then(|f| f.prefix.clone())
+            .or_else(|| self.prefix.clone())
+            .unwrap_or_default()
+    }
+
     fn to_sdk(&self) -> Result<ReplicationRule, CommandError> {
         let client_error = |e: aws_sdk_s3::error::BuildError| {
             CommandError::new("Amazon.Runtime.AmazonClientException", e.to_string())
@@ -517,7 +535,12 @@ impl MyReplicationRule {
         let mut rule = ReplicationRule::builder()
             .set_id(self.id.clone())
             .priority(self.priority)
-            .status(ReplicationRuleStatus::from(status));
+            .status(ReplicationRuleStatus::from(status))
+            .filter(
+                ReplicationRuleFilter::builder()
+                    .prefix(self.filter_prefix())
+                    .build(),
+            );
         if let Some(destination) = &self.destination {
             rule = rule.destination(
                 Destination::builder()
