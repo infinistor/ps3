@@ -19,7 +19,7 @@
     "INFO  <TIME> : Main start",
     "INFO  <TIME> : ListBucketTagSearch Start",
     "--------------------------------------------------------------------------",
-    "k    0001-00-01 00:01:00      5.000 Byte",
+    "k    0001-01-01 00:00:00      5.000 Byte",
     "--------------------------------------------------------------------------",
     "INFO  <TIME> : 1 files. complete time = <N>ms",
     "INFO  <TIME> : Main complete time = <N>ms"

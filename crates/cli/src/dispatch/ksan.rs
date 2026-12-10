@@ -3,16 +3,14 @@
 //! 원본과 같게 맞춘 동작
 //!
 //! - 필수 값 검증이 없다. 버킷 이름이 없으면 그대로 요청하거나 `KsanClient`가 던지는 예외로 끝난다.
-//! - `DeleteBucketTagIndex`·`GetBucketTagIndex`는 예외를 잡아 `ERROR`로 기록하고 종료 코드 0으로 끝난다.
-//!   `ListBucketTagSearch`·`PutBucketTagIndex`는 예외를 잡지 않아 최상위가 -1로 끝낸다.
-//! - `ListBucketTagSearch --debug`는 응답을 JSON으로 먼저 출력한다. 목록 출력의 수정 시각은 `yyyy-mm-dd HH:MM:ss`로
-//!   분과 월이 뒤바뀐다. 객체 이름이 없으면(`Key == null`) `NullReferenceException`이다.
+//! - `ListBucketTagSearch --debug`는 응답을 JSON으로 먼저 출력한다. 객체 이름이 없으면(`Key == null`)
+//!   `NullReferenceException`이다.
+//!
+//! 원본과 달라진 동작
 //!
 //! - 서버 오류는 `Amazon.S3.AmazonS3Exception: StatusCode : 404 Not Found, ErrorCode : ..., Message : ...`로 기록한다.
-//!
-//! 원본 버그(그대로 둔다)
-//!
-//! - `ListBucketTagSearch`의 날짜 형식 `yyyy-mm-dd HH:MM:ss`(분 `mm`과 월 `MM`이 뒤바뀜).
+//! - `DeleteBucketTagIndex`·`GetBucketTagIndex`는 오류를 `ERROR`로 기록하고 종료 코드 -1로 끝난다(원본은 0).
+//! - `ListBucketTagSearch` 목록의 수정 시각은 `yyyy-MM-dd HH:mm:ss`다(원본은 `yyyy-mm-dd HH:MM:ss`로 분과 월이 뒤바뀌었다).
 
 use std::time::Instant;
 
@@ -84,7 +82,10 @@ pub(super) async fn run(ctx: &mut CommandContext, menu: MenuList) -> CommandResu
             .await;
             match result {
                 Ok(millis) => info!("Success! complete time = {millis}ms"),
-                Err(e) => error!("{}", CommandError::from(e)),
+                Err(e) => {
+                    error!("{}", CommandError::from(e));
+                    return Ok(-1);
+                }
             }
         }
         GetBucketTagIndex => {
@@ -100,7 +101,10 @@ pub(super) async fn run(ctx: &mut CommandContext, menu: MenuList) -> CommandResu
                 Ok((status, millis)) => info!(
                     "Bucket({bucket}) TagIndex Config is {status}. complete time = {millis}ms"
                 ),
-                Err(e) => error!("{}", CommandError::from(e)),
+                Err(e) => {
+                    error!("{}", CommandError::from(e));
+                    return Ok(-1);
+                }
             }
         }
         ListBucketTagSearch => {
@@ -130,7 +134,7 @@ pub(super) async fn run(ctx: &mut CommandContext, menu: MenuList) -> CommandResu
                     max_object_length = max_object_length.max(utf16_len(key));
                     rows.push((
                         key,
-                        data.last_modified.format("yyyy-mm-dd HH:MM:ss"),
+                        data.last_modified.format("yyyy-MM-dd HH:mm:ss"),
                         // `Utility.GetFileSizeUint(size)`
                         ps3_model::units::file_size_unit(i64::from(data.size).into(), false, false),
                     ));

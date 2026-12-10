@@ -644,7 +644,7 @@
     "stdout": []
   },
   "bucket tag-index delete": {
-    "exitCode": 0,
+    "exitCode": -1,
     "requests": [],
     "stderr": [],
     "stdout": [
@@ -655,7 +655,7 @@
     ]
   },
   "bucket tag-index get": {
-    "exitCode": 0,
+    "exitCode": -1,
     "requests": [],
     "stderr": [],
     "stdout": [
