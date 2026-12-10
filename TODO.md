@@ -12,3 +12,4 @@ KSAN 서버(192.168.11.156:7070)에서 실패했지만 서버 미지원·권한 
 -   `bucket analytics put`: `InternalServerError`, `analytics list`: `Error Code OK`
 -   `object change-storage-class`: `403 Forbidden, ErrorCode : InvalidAccessKeyId`
 -   `test used-size`: MySQL 접속 필요(테스트 환경에 없음)
+-   `bucket replication put`(2026-12-10, `v1.0.1_145_6800a64`): 도움말 예제 형식을 읽어 요청은 보내지만 서버가 `Conflicting values provided in HTTP headers and query parameters.`로 거부한다. 원인 미확인.
