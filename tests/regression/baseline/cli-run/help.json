@@ -3281,7 +3281,10 @@
       "      --access-key <KEY>  MainUser의 Access Key를 바꾼다",
       "      --secret-key <KEY>  MainUser의 Secret Key를 바꾼다",
       "      --admin             관리자 모드",
-      "      --debug             디버그 로그 출력"
+      "      --debug             디버그 로그 출력",
+      "",
+      "Object Lock이 켜진 버킷에 올릴 때는 --md5sum(또는 --lock-enable)을 준다.",
+      "서버가 Content-MD5 헤더를 요구한다."
     ]
   },
   "object put-dir": {

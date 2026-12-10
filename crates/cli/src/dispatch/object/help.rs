@@ -201,6 +201,7 @@ pub(in crate::dispatch) fn text(menu: MenuList) -> String {
                 "string",
                 " : 태그 파일 경로(JSON, object tagging put과 같은 형식)",
             ),
+            "\nObject Lock이 켜진 버킷에 올릴 때는 --md5sum(또는 --lock-enable)을 준다.\n서버가 Content-MD5 헤더를 요구한다.\n".to_string(),
         ]
         .concat(),
         PutObjects => [
