@@ -1,8 +1,9 @@
 //! `Data/S3/MyFilter.cs`, `MyTag.cs`: 분석·메트릭 설정 입력의 필터.
 //!
 //! `GetAnalyticsFilter`와 `GetMetricsFilter`는 같은 분기를 쓰므로 한 번만 옮기고 SDK 형식은 각 설정이 만든다.
+//! 원본은 `Prefix` 없이 태그가 정확히 2개면 `Tag.Count > 2` 조건 때문에 첫 태그만 썼다. 여기서는 2개부터 `And`로 묶는다.
+//!
 //! 원본 동작 그대로 둔 것
-//! - `Tag`가 둘 이하(`Prefix`가 없을 때)이면 첫 태그 하나만 쓴다(`Tag.Count > 2`일 때만 `And`로 묶는다).
 //! - 태그 요소가 `null`이면 `item.Key`에서 `NullReferenceException`.
 
 use aws_sdk_s3::types::Tag;
@@ -100,7 +101,7 @@ impl MyFilter {
             (Some(prefix), None) => Some(Predicate::Prefix(prefix.clone())),
             // Tag만 있을 경우
             (None, Some(tags)) if !tags.is_empty() => {
-                if tags.len() > 2 {
+                if tags.len() > 1 {
                     Some(Predicate::And {
                         prefix: None,
                         tags: tags.iter().map(tag_of).collect::<Result<_, _>>()?,

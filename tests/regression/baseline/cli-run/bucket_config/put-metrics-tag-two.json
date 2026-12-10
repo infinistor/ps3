@@ -2,7 +2,7 @@
   "exitCode": 0,
   "requests": [
     {
-      "body": "<MetricsConfiguration><Filter><Tag><Key>k1</Key><Value>v1</Value></Tag></Filter><Id>m4</Id></MetricsConfiguration>",
+      "body": "<MetricsConfiguration><Filter><And><Tag><Key>k1</Key><Value>v1</Value></Tag><Tag><Key>k2</Key><Value>v2</Value></Tag></And></Filter><Id>m4</Id></MetricsConfiguration>",
       "headers": [],
       "method": "PUT",
       "path": "/bucket1/",

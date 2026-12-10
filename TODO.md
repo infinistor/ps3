@@ -5,7 +5,6 @@
 ## 명령 오류
 
 -   [ ] **`bucket replication put`**: 도움말 예제 형식(`"DeleteMarkerReplication": {"Status": {"Value": ...}}`)을 읽지 못하고 `JsonException`. 문자열로 줘도 `NullReferenceException`.
--   [ ] **버킷 필터 태그 2개**: `crates/cli/src/dispatch/bucket_config/filter.rs`의 `tags.len() > 2` 조건 때문에 태그가 정확히 2개면 And 조건이 되지 않고 두 번째 태그가 빠진다.
 -   [ ] **`bucket tag-index get`·`delete` 종료 코드**: 오류가 나도 `ERROR`만 남기고 종료 코드 0(`crates/cli/src/dispatch/ksan.rs` 모듈 주석). put·search는 -1.
 -   [ ] **`bucket tag-search` 날짜 형식**: `yyyy-mm-dd HH:MM:ss`로 분과 월이 뒤바뀌어 출력된다(`crates/cli/src/dispatch/ksan.rs` 모듈 주석).
 -   [ ] **`bucket lock put`**: `--md5sum` 없이는 서버가 거부한다. 자동으로 Content-MD5를 붙일지, 도움말에 필수로 적을지 결정 필요.
