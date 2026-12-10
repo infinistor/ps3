@@ -1,0 +1,20 @@
+{
+  "args": [
+    "bucket",
+    "replication",
+    "put",
+    "-b",
+    "bucket1",
+    "-f",
+    "in.json"
+  ],
+  "files": {
+    "in.json": "{\n  \"Role\": \"arn:aws:iam::635518764071:role/awsreplicationtest\",\n  \"Rules\": [\n    {\n      \"DeleteMarkerReplication\": {\n        \"Status\": {\n          \"Value\": \"Disabled\"\n        }\n      },\n      \"Destination\": {\n        \"AccessControlTranslation\": null,\n        \"AccountId\": null,\n        \"BucketArn\": \"arn:aws:s3:::TargetBucketName\",\n        \"EncryptionConfiguration\": null,\n        \"Metrics\": null,\n        \"ReplicationTime\": null,\n        \"StorageClass\": null\n      },\n      \"ExistingObjectReplication\": null,\n      \"Filter\": null,\n      \"Id\": \"Rule1\",\n      \"Prefix\": null,\n      \"Priority\": 1,\n      \"SourceSelectionCriteria\": null,\n      \"Status\": {\n        \"Value\": \"Enabled\"\n      }\n    }\n  ]\n}"
+  },
+  "routes": [
+    {
+      "contains": "?replication HTTP",
+      "status": 200
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "exitCode": 0,
+  "requests": [
+    {
+      "body": "<ReplicationConfiguration><Role>arn:aws:iam::635518764071:role/awsreplicationtest</Role><Rule><DeleteMarkerReplication><Status>Disabled</Status></DeleteMarkerReplication><Destination><Bucket>arn:aws:s3:::TargetBucketName</Bucket></Destination><ID>Rule1</ID><Priority>1</Priority><Status>Enabled</Status></Rule></ReplicationConfiguration>",
+      "headers": [],
+      "method": "PUT",
+      "path": "/bucket1/",
+      "query": [
+        "replication"
+      ]
+    }
+  ],
+  "stderr": [],
+  "stdout": [
+    "INFO  <TIME> : Main start",
+    "INFO  <TIME> : PutBucketReplication Start",
+    "INFO  <TIME> : bucket1 Put Bucket Replication! complete time = <N>ms",
+    "INFO  <TIME> : Main complete time = <N>ms"
+  ]
+}

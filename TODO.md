@@ -4,7 +4,6 @@
 
 ## 명령 오류
 
--   [ ] **`bucket replication put`**: 도움말 예제 형식(`"DeleteMarkerReplication": {"Status": {"Value": ...}}`)을 읽지 못하고 `JsonException`. 문자열로 줘도 `NullReferenceException`.
 -   [ ] **`bucket lock put`**: `--md5sum` 없이는 서버가 거부한다. 자동으로 Content-MD5를 붙일지, 도움말에 필수로 적을지 결정 필요.
 
 ## 서버 쪽(ps3 수정 대상 아님, 참고)

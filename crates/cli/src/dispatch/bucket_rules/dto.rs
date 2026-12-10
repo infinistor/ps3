@@ -376,6 +376,35 @@ pub(super) struct MyDeleteMarkerReplication {
     pub status: Option<String>,
 }
 
+/// 복제 규칙의 `Status`. 문자열(`"Enabled"`)과 도움말 예제의 상수 클래스 모양(`{"Value": "Enabled"}`)을 모두 받는다.
+/// 원본은 문자열만 받아 도움말 예제를 그대로 쓰면 `JsonException`이었다.
+struct StatusText(Option<String>);
+
+impl FromJson for StatusText {
+    fn type_name() -> String {
+        "System.String".into()
+    }
+
+    fn from_json(d: &mut Deserializer<'_>, tok: Token) -> Result<Option<Self>, JsonError> {
+        match tok {
+            Token::Null => Ok(None),
+            Token::String(s) => Ok(Some(Self(Some(s)))),
+            Token::StartObject => d.read_object(tok, "System.String", Self(None), |d, o, name| {
+                if name == "Value" {
+                    o.0 = d.read_nullable::<String>()?;
+                    return Ok(true);
+                }
+                Ok(false)
+            }),
+            _ => Err(d.conversion_error("System.String")),
+        }
+    }
+}
+
+fn read_status(d: &mut Deserializer<'_>) -> Result<Option<String>, JsonError> {
+    Ok(d.read_nullable::<StatusText>()?.and_then(|s| s.0))
+}
+
 impl FromJson for MyReplicationConfiguration {
     fn type_name() -> String {
         format!("{NS}.MyReplicationConfiguration")
@@ -410,7 +439,7 @@ impl FromJson for MyReplicationRule {
                 "Filter" => {
                     d.read_nullable::<IgnoredObject>()?;
                 }
-                "Status" => o.status = d.read_nullable()?,
+                "Status" => o.status = read_status(d)?,
                 "Destination" => o.destination = d.read_nullable()?,
                 "DeleteMarkerReplication" => o.delete_marker_replication = d.read_nullable()?,
                 _ => return Ok(false),
@@ -428,7 +457,8 @@ impl FromJson for MyReplicationDestination {
     fn from_json(d: &mut Deserializer<'_>, tok: Token) -> Result<Option<Self>, JsonError> {
         d.read_object(tok, &Self::type_name(), Self::default(), |d, o, name| {
             match name {
-                "Bucket" => o.bucket = d.read_nullable()?,
+                // 도움말 예제(SDK 모델)는 `BucketArn`이다.
+                "Bucket" | "BucketArn" => o.bucket = d.read_nullable()?,
                 "StorageClass" => o.storage_class = d.read_nullable()?,
                 "AccountId" => o.account_id = d.read_nullable()?,
                 _ => return Ok(false),
@@ -446,7 +476,7 @@ impl FromJson for MyDeleteMarkerReplication {
     fn from_json(d: &mut Deserializer<'_>, tok: Token) -> Result<Option<Self>, JsonError> {
         d.read_object(tok, &Self::type_name(), Self::default(), |d, o, name| {
             match name {
-                "Status" => o.status = d.read_nullable()?,
+                "Status" => o.status = read_status(d)?,
                 _ => return Ok(false),
             }
             Ok(true)
