@@ -4,7 +4,6 @@
 
 ## ps3 쪽(고칠지 결정 필요)
 
--   `bucket acl put --acl <canned>`: `--acl` 값을 요청에 넣지 않아(원본 버그, `crates/cli/src/dispatch/acl/mod.rs`) 본문도 `x-amz-acl` 헤더도 없는 요청이 나가고 서버가 `MissingSecurityHeader`로 거부한다. `object acl put`은 `--acl`을 보낸다.
 -   `bucket analytics list`: KSAN이 응답 루트를 `ListBucketAnalyticsConfigurationsResult`(복수)로 보내는데 규격은 `ListBucketAnalyticsConfigurationResult`다. Rust SDK가 해석에 실패해 `Error Code OK and Http Status Code OK`가 난다. 서버 쪽 차이지만 ps3에서 루트 이름을 받아 주게 할 수 있다.
 -   도움말 예제 중 이 서버에서 그대로 쓰면 실패하는 것. 예제를 바꿀지 결정 필요.
     -   `bucket lifecycle put`: `Filter: null`. KSAN은 규칙마다 `Filter`가 있어야 한다(`"Filter": {"Prefix": ""}`).

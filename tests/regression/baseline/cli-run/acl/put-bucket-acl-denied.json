@@ -3,7 +3,9 @@
   "requests": [
     {
       "body": null,
-      "headers": [],
+      "headers": [
+        "x-amz-acl: private"
+      ],
       "method": "PUT",
       "path": "/bucket1/",
       "query": [

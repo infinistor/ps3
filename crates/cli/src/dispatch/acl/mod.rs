@@ -2,15 +2,18 @@
 //!
 //! 원본 동작 중 그대로 둔 것
 //!
-//! - `PutBucketAcl`은 `--acl`(미리 정해 둔 ACL)을 읽어 `PutACLRequest.CannedACL`에 넣지만 요청에는
-//!   `request.AccessControlList`만 넘겨 `--acl`이 무시된다. `--file`도 `--acl`도 없으면 오류 로그만 남기고
-//!   (또는 입력 파일이 없어 `파일을 찾을 수 없습니다.`를 출력한 뒤에도) 본문 없이 `PUT ?acl`을 보낸다.
-//! - `PutObjectAcl`도 `--file`이 없을 때(파일이 없거나 `--file`·`--acl` 모두 없을 때)에도 요청을 보낸다.
+//! - `PutBucketAcl`·`PutObjectAcl`은 `--file`도 `--acl`도 없으면 오류 로그만 남기고(또는 입력 파일이 없어
+//!   `파일을 찾을 수 없습니다.`를 출력한 뒤에도) 본문 없이 `PUT ?acl`을 보낸다.
 //!   `--acl`만 주면 `x-amz-acl` 헤더만 보낸다. `--file`과 `--acl`을 함께 주면 `--file`만 쓴다.
 //! - 입력 파일의 `Permission`이 없는 `Grant`가 있으면 .NET SDK가 요청을 만들다
 //!   `ArgumentNullException (Parameter 'key')`을 던진다(`PutBucketAcl Start` 로그 뒤).
 //! - `S3Grantee.Type`은 입력에서 읽지 않고 `EmailAddress` > `URI` > `CanonicalUser` 순으로 정해진다.
 //! - `GetBucketAcl`·`GetObjectAcl`의 성공 로그는 `Get bucket ACL!`·`Get Object ACL!`로 대소문자가 다르다.
+//!
+//! 원본과 다른 점
+//!
+//! - 원본 `PutBucketAcl`은 `--acl`을 `PutACLRequest.CannedACL`에만 넣고 요청에는 쓰지 않아 `--acl`이 무시됐다.
+//!   여기서는 `PutObjectAcl`처럼 `x-amz-acl` 헤더로 보낸다.
 //!
 //! Rust SDK의 `Grantee`는 `Type`이 필수라 `CanonicalUser`·`URI`·`EmailAddress`가 모두 없는 `Grantee`(예:
 //! `DisplayName`만 있는 입력)는 표식(`UNSET`)으로 만들고, S3 클라이언트가 서명 전에 `xsi:type`을 지워 .NET처럼 생략한다.
@@ -21,7 +24,7 @@ use super::input::blank;
 use std::path::Path;
 use std::time::Instant;
 
-use aws_sdk_s3::types::ObjectCannedAcl;
+use aws_sdk_s3::types::{BucketCannedAcl, ObjectCannedAcl};
 use ps3_common::dotnet_http::status_name;
 use ps3_common::json::{ReadOptions, deserialize};
 use tracing::{error, info};
@@ -199,12 +202,14 @@ pub(super) async fn run(ctx: &mut CommandContext, menu: MenuList) -> CommandResu
         }
         PutBucketAcl => {
             let mut policy = Option::None;
+            let mut canned = Option::None;
             if !blank(&o.file_path) {
                 policy = read_policy(o.file_path.as_deref().unwrap_or_default())?;
-            } else if ctx.acl().is_none() {
+            } else if let Some(acl) = ctx.acl() {
+                canned = Some(BucketCannedAcl::from(constant::canned_acl(acl).as_str()));
+            } else {
                 error!("--file 로 설정파일 경로를 입력하거나 --acl 로 권한을 입력해야 합니다.");
             }
-            // `--acl`은 `request.CannedACL`에만 들어가고 요청에는 쓰이지 않는다(원본 버그).
             let sdk_policy = policy
                 .as_ref()
                 .map(MyAccessControlList::to_policy)
@@ -214,7 +219,7 @@ pub(super) async fn run(ctx: &mut CommandContext, menu: MenuList) -> CommandResu
             let sw = Instant::now();
             let response = ctx
                 .client()
-                .put_bucket_acl(&bucket_name, Option::None, sdk_policy)
+                .put_bucket_acl(&bucket_name, canned, sdk_policy)
                 .await
                 .map_err(CommandError::from)?;
             let ms = sw.elapsed().as_millis();
