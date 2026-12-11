@@ -1,0 +1,16 @@
+{
+  "args": [
+    "bucket",
+    "object-lock",
+    "put",
+    "-b",
+    "bucket1",
+    "--years",
+    "2",
+    "--lock-mode",
+    "legal"
+  ],
+  "default": {
+    "status": 200
+  }
+}

@@ -43,6 +43,32 @@ pub(super) async fn put_object_legal_hold(ctx: &CommandContext) -> CommandResult
     Ok(0)
 }
 
+/// `--lock-mode` 값(대소문자 무시). 값이 없으면 `default`, 알 수 없는 값이면 `None`.
+/// 원본은 `"Compliance"`·`"Governance"`와 글자 그대로 비교해, 도움말대로 대문자를 주면 반대 모드가 됐다.
+fn lock_mode(
+    value: Option<&str>,
+    default: ObjectLockRetentionMode,
+) -> Option<ObjectLockRetentionMode> {
+    match value {
+        None => Some(default),
+        Some(v) if v.eq_ignore_ascii_case("compliance") => {
+            Some(ObjectLockRetentionMode::Compliance)
+        }
+        Some(v) if v.eq_ignore_ascii_case("governance") => {
+            Some(ObjectLockRetentionMode::Governance)
+        }
+        Some(_) => None,
+    }
+}
+
+/// 알 수 없는 `--lock-mode` 안내.
+fn print_bad_lock_mode(value: Option<&str>) {
+    println!(
+        "--lock-mode는 COMPLIANCE 또는 GOVERNANCE여야 합니다. (입력: {})",
+        value.unwrap_or_default()
+    );
+}
+
 pub(super) async fn put_object_lock(ctx: &CommandContext) -> CommandResult {
     let o = &ctx.options;
     let bucket = bucket_name(ctx);
@@ -57,10 +83,10 @@ pub(super) async fn put_object_lock(ctx: &CommandContext) -> CommandResult {
         println!("year, days 중 하나만 입력해야 합니다.");
     }
 
-    let mode = if o.lock_mode.as_deref() == Some("Compliance") {
-        ObjectLockRetentionMode::Compliance
-    } else {
-        ObjectLockRetentionMode::Governance
+    // 값이 없으면 원본처럼 GOVERNANCE.
+    let Some(mode) = lock_mode(o.lock_mode.as_deref(), ObjectLockRetentionMode::Governance) else {
+        print_bad_lock_mode(o.lock_mode.as_deref());
+        return Ok(-1);
     };
     let retention = DefaultRetention::builder()
         .mode(mode)
@@ -146,10 +172,10 @@ pub(super) async fn put_object_retention(ctx: &CommandContext) -> CommandResult 
         return Ok(-1);
     };
 
-    let mode = if o.lock_mode.as_deref() == Some("Governance") {
-        ObjectLockRetentionMode::Governance
-    } else {
-        ObjectLockRetentionMode::Compliance
+    // 값이 없으면 원본처럼 COMPLIANCE.
+    let Some(mode) = lock_mode(o.lock_mode.as_deref(), ObjectLockRetentionMode::Compliance) else {
+        print_bad_lock_mode(o.lock_mode.as_deref());
+        return Ok(-1);
     };
     let setting = ObjectLockRetention::builder()
         .mode(mode)
@@ -214,6 +240,18 @@ pub(super) async fn put_object_tagging(ctx: &CommandContext) -> CommandResult {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn lock_mode_ignores_case() {
+        use ObjectLockRetentionMode::{Compliance, Governance};
+        assert_eq!(lock_mode(Some("GOVERNANCE"), Compliance), Some(Governance));
+        assert_eq!(lock_mode(Some("governance"), Compliance), Some(Governance));
+        assert_eq!(lock_mode(Some("COMPLIANCE"), Governance), Some(Compliance));
+        assert_eq!(lock_mode(Some("Compliance"), Governance), Some(Compliance));
+        assert_eq!(lock_mode(None, Compliance), Some(Compliance));
+        assert_eq!(lock_mode(None, Governance), Some(Governance));
+        assert_eq!(lock_mode(Some("legal"), Governance), None);
+    }
 
     #[test]
     fn dates_with_offsets_are_exact() {

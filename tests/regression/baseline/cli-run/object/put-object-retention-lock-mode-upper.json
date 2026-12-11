@@ -2,7 +2,7 @@
   "exitCode": 0,
   "requests": [
     {
-      "body": "<Retention><Mode>COMPLIANCE</Mode><RetainUntilDate>2030-01-02T03:04:05Z</RetainUntilDate></Retention>",
+      "body": "<Retention><Mode>GOVERNANCE</Mode><RetainUntilDate>2030-01-02T03:04:05Z</RetainUntilDate></Retention>",
       "headers": [],
       "method": "PUT",
       "path": "/bucket1/key1",

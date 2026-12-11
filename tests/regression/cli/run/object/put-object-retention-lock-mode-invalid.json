@@ -1,0 +1,18 @@
+{
+  "args": [
+    "object",
+    "retention",
+    "put",
+    "-b",
+    "bucket1",
+    "-k",
+    "key1",
+    "--date",
+    "2030-01-02T03:04:05Z",
+    "--lock-mode",
+    "legal"
+  ],
+  "default": {
+    "status": 200
+  }
+}

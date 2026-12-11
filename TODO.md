@@ -4,9 +4,6 @@
 
 ## ps3 쪽(고칠지 결정 필요)
 
--   `--lock-mode` 값을 대소문자 구분해 비교한다(`crates/cli/src/dispatch/object/settings.rs`). 도움말은 `COMPLIANCE, GOVERNANCE`인데 코드는 `"Compliance"`·`"Governance"`만 알아본다. 그래서 안내대로 대문자를 주면 반대 모드가 된다.
-    -   `object retention put --lock-mode GOVERNANCE` → COMPLIANCE로 보냄
-    -   `bucket object-lock put --lock-mode COMPLIANCE` → GOVERNANCE로 보냄
 -   `bucket acl put --acl <canned>`: `--acl` 값을 요청에 넣지 않아(원본 버그, `crates/cli/src/dispatch/acl/mod.rs`) 본문도 `x-amz-acl` 헤더도 없는 요청이 나가고 서버가 `MissingSecurityHeader`로 거부한다. `object acl put`은 `--acl`을 보낸다.
 -   `bucket analytics list`: KSAN이 응답 루트를 `ListBucketAnalyticsConfigurationsResult`(복수)로 보내는데 규격은 `ListBucketAnalyticsConfigurationResult`다. Rust SDK가 해석에 실패해 `Error Code OK and Http Status Code OK`가 난다. 서버 쪽 차이지만 ps3에서 루트 이름을 받아 주게 할 수 있다.
 -   도움말 예제 중 이 서버에서 그대로 쓰면 실패하는 것. 예제를 바꿀지 결정 필요.
@@ -21,8 +18,8 @@
 -   `bucket analytics put`: `StorageClassAnalysis`가 비어 있으면(`Destination` 없음) `InternalServerError`. `Destination`을 주면 put·get·delete가 된다.
 -   `object change-storage-class`(KSAN `POST ?storagemove`): 직접 서명한 요청도 `403 InvalidAccessKeyId`. 이 사용자에게 권한이 없거나 서버 설정 문제로 보인다.
 -   `test used-size`: MySQL 접속 필요(테스트 환경에 없음).
--   `object retention put`: 2026-12-09의 `Forbidden`은 다시 나지 않았다(2026-12-10에는 성공. 다만 위의 대소문자 문제로 모드가 바뀌어 나갔다).
+-   `object retention put`: 2026-12-09의 `Forbidden`은 다시 나지 않았다(2026-12-10에는 성공).
 
 ## 남은 정리
 
--   `ps3-smoke-probe-l` 버킷: 2026-12-10 조사 중 `l.txt`가 위 대소문자 문제로 COMPLIANCE로 잠겼다. 2026-12-11 08:42:14Z(17:42 KST) 뒤에 객체 버전과 버킷을 지운다.
+-   `ps3-smoke-probe-l` 버킷: 2026-12-10 조사 중 `l.txt`가 `--lock-mode` 대소문자 문제(2026-12-11 수정)로 COMPLIANCE로 잠겼다. 2026-12-11 08:42:14Z(17:42 KST) 뒤에 객체 버전과 버킷을 지운다.
