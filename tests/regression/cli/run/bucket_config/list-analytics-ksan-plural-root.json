@@ -1,0 +1,17 @@
+{
+  "args": [
+    "bucket",
+    "analytics",
+    "list",
+    "-b",
+    "bucket1"
+  ],
+  "default": {
+    "responseBody": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><ListBucketAnalyticsConfigurationsResult xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\"><IsTruncated>false</IsTruncated><AnalyticsConfiguration><Id>a1</Id><StorageClassAnalysis><DataExport><OutputSchemaVersion>V_1</OutputSchemaVersion><Destination><S3BucketDestination><Format>CSV</Format><Bucket>arn:aws:s3:::dest</Bucket></S3BucketDestination></Destination></DataExport></StorageClassAnalysis></AnalyticsConfiguration></ListBucketAnalyticsConfigurationsResult>",
+    "responseHeaders": {
+      "Content-Type": "application/xml"
+    },
+    "status": 200
+  },
+  "dump": true
+}

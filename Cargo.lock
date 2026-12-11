@@ -2356,6 +2356,7 @@ dependencies = [
  "hex",
  "hmac 0.13.0",
  "http 1.5.0",
+ "http-body 1.1.0",
  "http-body-util",
  "hyper 1.11.1",
  "hyper-rustls 0.27.10",

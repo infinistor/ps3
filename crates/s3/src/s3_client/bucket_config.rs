@@ -636,7 +636,11 @@ impl S3Client {
             self.client
                 .list_bucket_analytics_configurations()
                 .bucket(bucket_name),
-            empty_body = "ListBucketAnalyticsConfigurationResult"
+            empty_body = "ListBucketAnalyticsConfigurationResult",
+            interceptor = super::interceptors::RenameRoot {
+                from: "ListBucketAnalyticsConfigurationsResult",
+                to: "ListBucketAnalyticsConfigurationResult",
+            }
         )
     }
 

@@ -9,6 +9,7 @@ use aws_sdk_s3::config::interceptors::{
 };
 use aws_sdk_s3::config::{ConfigBag, Intercept, RuntimeComponents};
 use aws_sdk_s3::error::BoxError;
+use aws_sdk_s3::primitives::SdkBody;
 
 /// 원본 `S3Headers.HEADER_BACKEND` 등.
 pub const HEADER_BACKEND: &str = "x-ifs-backend";
@@ -153,6 +154,118 @@ impl Intercept for EmptyBodyAsRoot {
     }
 }
 
+/// 성공 응답 XML의 루트 요소 이름을 바꾼다. KSAN은 `ListBucketAnalyticsConfigurations`에
+/// `ListBucketAnalyticsConfigurationsResult`(복수)로 답하는데 규격은 `ListBucketAnalyticsConfigurationResult`다.
+/// .NET SDK는 루트 이름을 보지 않지만 Rust SDK는 다르면 해석 오류(`Error Code OK`)로 본다.
+///
+/// 이 단계에서는 본문을 아직 읽지 않았으므로, 본문을 끝까지 모은 뒤 바꿔 내주는 래퍼로 감싼다.
+#[derive(Debug)]
+pub struct RenameRoot {
+    pub from: &'static str,
+    pub to: &'static str,
+}
+
+impl Intercept for RenameRoot {
+    fn name(&self) -> &'static str {
+        "RenameRoot"
+    }
+
+    fn modify_before_deserialization(
+        &self,
+        context: &mut BeforeDeserializationInterceptorContextMut<'_>,
+        _runtime_components: &RuntimeComponents,
+        _cfg: &mut ConfigBag,
+    ) -> Result<(), BoxError> {
+        let response = context.response_mut();
+        if !response.status().is_success() {
+            return Ok(());
+        }
+        let inner = std::mem::replace(response.body_mut(), SdkBody::taken());
+        *response.body_mut() = SdkBody::from_body_1_x(RenameRootBody {
+            inner,
+            buffer: Vec::new(),
+            from: self.from,
+            to: self.to,
+            done: false,
+        });
+        Ok(())
+    }
+}
+
+/// 안쪽 본문을 끝까지 모아 루트 이름을 바꾼 뒤 한 번에 내준다.
+struct RenameRootBody {
+    inner: SdkBody,
+    buffer: Vec<u8>,
+    from: &'static str,
+    to: &'static str,
+    done: bool,
+}
+
+impl http_body::Body for RenameRootBody {
+    type Data = bytes::Bytes;
+    type Error = BoxError;
+
+    fn poll_frame(
+        mut self: std::pin::Pin<&mut Self>,
+        cx: &mut std::task::Context<'_>,
+    ) -> std::task::Poll<Option<Result<http_body::Frame<Self::Data>, Self::Error>>> {
+        use std::task::Poll;
+        let this = &mut *self;
+        if this.done {
+            return Poll::Ready(None);
+        }
+        loop {
+            match std::pin::Pin::new(&mut this.inner).poll_frame(cx) {
+                Poll::Ready(Some(Ok(frame))) => {
+                    if let Ok(data) = frame.into_data() {
+                        this.buffer.extend_from_slice(&data);
+                    }
+                }
+                Poll::Ready(Some(Err(error))) => return Poll::Ready(Some(Err(error))),
+                Poll::Ready(None) => {
+                    this.done = true;
+                    let body = std::mem::take(&mut this.buffer);
+                    let renamed = rename_root(body, this.from, this.to);
+                    return Poll::Ready(Some(Ok(http_body::Frame::data(renamed.into()))));
+                }
+                Poll::Pending => return Poll::Pending,
+            }
+        }
+    }
+}
+
+/// 루트 요소(`<from>`·`<from ...>`와 마지막 `</from>`)의 이름을 `to`로 바꾼다. 없거나 UTF-8이 아니면 그대로 둔다.
+fn rename_root(body: Vec<u8>, from: &str, to: &str) -> Vec<u8> {
+    let text = match String::from_utf8(body) {
+        Ok(text) => text,
+        Err(error) => return error.into_bytes(),
+    };
+    let open = format!("<{from}");
+    let close = format!("</{from}>");
+    let start = text.match_indices(&open).map(|(at, _)| at).find(|&at| {
+        matches!(
+            text.as_bytes().get(at + open.len()),
+            Some(b' ' | b'>' | b'/' | b'\t' | b'\r' | b'\n')
+        )
+    });
+    let Some(start) = start else {
+        return text.into_bytes();
+    };
+    let mut out = String::with_capacity(text.len());
+    out.push_str(&text[..start + 1]);
+    out.push_str(to);
+    let rest = &text[start + open.len()..];
+    match rest.rfind(&close) {
+        Some(end) => {
+            out.push_str(&rest[..end]);
+            out.push_str(&format!("</{to}>"));
+            out.push_str(&rest[end + close.len()..]);
+        }
+        None => out.push_str(rest),
+    }
+    out.into_bytes()
+}
+
 /// 마지막으로 받은 응답의 HTTP 상태 코드를 기록한다(재시도하면 마지막 시도 값).
 #[derive(Debug, Default)]
 pub struct StatusCapture {
@@ -245,7 +358,30 @@ impl Intercept for NormalizeHttpDates {
 
 #[cfg(test)]
 mod tests {
-    use super::{normalize_http_date, strip_x_id, trim_key_slash};
+    use super::{normalize_http_date, rename_root, strip_x_id, trim_key_slash};
+
+    #[test]
+    fn rename_root_changes_only_root() {
+        let from = "ListBucketAnalyticsConfigurationsResult";
+        let to = "ListBucketAnalyticsConfigurationResult";
+        let body = format!(
+            "<?xml version=\"1.0\"?><{from} xmlns=\"x\"><IsTruncated>false</IsTruncated></{from}>"
+        );
+        let renamed = String::from_utf8(rename_root(body.into_bytes(), from, to)).unwrap();
+        assert_eq!(
+            renamed,
+            format!(
+                "<?xml version=\"1.0\"?><{to} xmlns=\"x\"><IsTruncated>false</IsTruncated></{to}>"
+            )
+        );
+        // 이미 규격 이름이면(접두어만 같으면) 그대로 둔다.
+        let ok = format!("<{to}><IsTruncated>false</IsTruncated></{to}>");
+        assert_eq!(
+            rename_root(ok.clone().into_bytes(), from, to),
+            ok.into_bytes()
+        );
+        assert_eq!(rename_root(vec![0xff, 0xfe], from, to), vec![0xff, 0xfe]);
+    }
 
     #[test]
     fn pads_single_digit_http_dates() {

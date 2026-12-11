@@ -4,7 +4,6 @@
 
 ## ps3 쪽(고칠지 결정 필요)
 
--   `bucket analytics list`: KSAN이 응답 루트를 `ListBucketAnalyticsConfigurationsResult`(복수)로 보내는데 규격은 `ListBucketAnalyticsConfigurationResult`다. Rust SDK가 해석에 실패해 `Error Code OK and Http Status Code OK`가 난다. 서버 쪽 차이지만 ps3에서 루트 이름을 받아 주게 할 수 있다.
 -   도움말 예제 중 이 서버에서 그대로 쓰면 실패하는 것. 예제를 바꿀지 결정 필요.
     -   `bucket lifecycle put`: `Filter: null`. KSAN은 규칙마다 `Filter`가 있어야 한다(`"Filter": {"Prefix": ""}`).
     -   `bucket policy put`: `Allow` + `Principal: "*"` 공개 정책. KSAN은 공개 정책을 `AccessDenied`로 막는다.
